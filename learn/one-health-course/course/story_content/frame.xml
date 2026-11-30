@@ -1,0 +1,1888 @@
+<?xml version="1.0" encoding="utf-8"?>
+<bwFrame xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:xsd="http://www.w3.org/2001/XMLSchema" default_layout="pxabnsnfns10111000101" textdirection="ltr" textengine="DirectWrite" device="false" fontscale="100" captionFontScale="100" kbshortcuts="false" skip_nav_enabled="true" chromeless="false" preventUpscale="true" outputtype="undefined" theme="unified" themeAccentColor="0x123B81">
+  <layouts>
+    <layout name="npnxnanbsnfns10111000101" font="Public Sans Light" controllayout="npnxnanbsnfns10111000101" colorscheme="pxabnsnfns10111000101" string_table="pxabnsnfns10111000101" />
+    <layout name="pxabnsnfns10111000101" font="Public Sans Light" controllayout="pxabnsnfns10111000101" colorscheme="pxabnsnfns10111000101" string_table="pxabnsnfns10111000101" />
+    <layout name="npxnabnsnfns10111000101" font="Public Sans Light" controllayout="npxnabnsnfns10111000101" colorscheme="pxabnsnfns10111000101" string_table="pxabnsnfns10111000101" />
+    <layout name="npnxnanbnsnfns10111000101" font="Public Sans Light" controllayout="npnxnanbnsnfns10111000101" colorscheme="pxabnsnfns10111000101" string_table="pxabnsnfns10111000101" />
+    <layout name="pxabnsnfns10111000100" font="Public Sans Light" controllayout="pxabnsnfns10111000100" colorscheme="pxabnsnfns10111000101" string_table="pxabnsnfns10111000101" />
+    <layout name="pnxanbnsnfns10111000101" font="Public Sans Light" controllayout="pnxanbnsnfns10111000101" colorscheme="pxabnsnfns10111000101" string_table="pxabnsnfns10111000101" />
+    <layout name="pxnabnsnfns10111000101" font="Public Sans Light" controllayout="pxnabnsnfns10111000101" colorscheme="pxabnsnfns10111000101" string_table="pxabnsnfns10111000101" />
+  </layouts>
+  <control_options>
+    <optiongroups>
+      <optiongroup name="sidebaroptions">
+        <options>
+          <option name="title_enabled" value="true">
+            <options>
+              <option name="title_text" value="One Health Course" />
+            </options>
+          </option>
+          <option name="logo_enabled" value="false">
+            <options />
+          </option>
+          <option name="sidebar_enabled" value="true">
+            <options>
+              <option name="sidebarpos" value="left" />
+              <option name="closed" value="true" />
+            </options>
+          </option>
+          <optionlist name="tabs">
+            <listitems>
+              <listitem name="resources" value="false" group="linkright" />
+              <listitem name="outline" value="true" group="sidebar" />
+              <listitem name="glossary" value="false" group="sidebar" />
+              <listitem name="transcript" value="false" group="sidebar" />
+            </listitems>
+          </optionlist>
+          <option name="time_enabled" value="false">
+            <options>
+              <option name="time_format" value="none" />
+            </options>
+          </option>
+          <option name="video_enabled" value="false">
+            <options>
+              <option name="height" value="135" />
+            </options>
+          </option>
+          <option name="logoAltText" />
+          <option name="logoAltTextEnabled" value="true" />
+        </options>
+      </optiongroup>
+      <optiongroup name="menuoptions">
+        <options>
+          <option name="flow" value="free" />
+          <option name="wraplistitems" value="false" />
+          <option name="tooltips" value="true" />
+          <option name="autocollapse" value="true" />
+          <option name="autonumber" value="false" />
+          <option name="enableresultsicons" value="true" />
+        </options>
+      </optiongroup>
+      <optiongroup name="controls">
+        <options>
+          <option name="volume" value="true" />
+          <option name="seekbar" value="true">
+            <options>
+              <option name="readonly" value="false" />
+              <option name="readonlyOnce" value="false" />
+            </options>
+          </option>
+          <option name="pauseplay" value="true" />
+          <option name="replay" value="true" />
+          <option name="search" value="false" />
+          <option name="closed_captions" value="true" />
+          <option name="settings" value="true" />
+          <option name="playbackSpeedControl" value="true" />
+          <option name="fullScreenToggle" value="false" />
+        </options>
+      </optiongroup>
+      <optiongroup name="bottombaroptions">
+        <options>
+          <option name="bottombar_enabled" value="true" />
+        </options>
+      </optiongroup>
+      <optiongroup name="buttonoptions">
+        <options>
+          <option name="next" value="icontext" />
+          <option name="previous" value="icontext" />
+          <option name="submit" value="icontext" />
+        </options>
+      </optiongroup>
+      <optiongroup name="ccOptions">
+        <options>
+          <option name="font" value="Public Sans Medium" />
+          <option name="size" value="100" />
+          <option name="placement" value="100" />
+          <option name="backgroundColor" value="#000000FF" />
+          <option name="color" value="#FFFFFFFF" />
+          <option name="textShadow" value="1" />
+        </options>
+      </optiongroup>
+    </optiongroups>
+  </control_options>
+  <control_layouts>
+    <control_layout name="npnxnanbsnfns10111000101">
+      <control name="volume" enabled="true" />
+      <control name="seekbar" enabled="true" />
+      <control name="replay" enabled="true" />
+      <control name="pauseplay" enabled="true" />
+      <control name="logo" enabled="false" />
+      <control name="previous" enabled="false" />
+      <control name="next" enabled="false" />
+      <control name="swipeleft" enabled="false" />
+      <control name="swiperight" enabled="false" />
+      <control name="fullScreenToggle" enabled="false" />
+      <control name="playbackSpeedControl" enabled="true" />
+      <control name="submit" enabled="true" />
+      <control name="finish" enabled="false" />
+      <control name="submitall" enabled="false" />
+      <control name="resources" enabled="false" />
+      <control name="glossary" enabled="false" />
+      <control name="transcript" enabled="false" />
+      <control name="outline" enabled="true">
+        <controls>
+          <control name="search" enabled="false" />
+        </controls>
+      </control>
+      <control name="close_btn" enabled="true" />
+    </control_layout>
+    <control_layout name="pxabnsnfns10111000101">
+      <control name="volume" enabled="true" />
+      <control name="seekbar" enabled="true" />
+      <control name="replay" enabled="true" />
+      <control name="pauseplay" enabled="true" />
+      <control name="logo" enabled="false" />
+      <control name="previous" enabled="true" />
+      <control name="next" enabled="true" />
+      <control name="swipeleft" enabled="true" />
+      <control name="swiperight" enabled="true" />
+      <control name="fullScreenToggle" enabled="false" />
+      <control name="playbackSpeedControl" enabled="true" />
+      <control name="submit" enabled="false" />
+      <control name="finish" enabled="false" />
+      <control name="submitall" enabled="false" />
+      <control name="resources" enabled="false" />
+      <control name="glossary" enabled="false" />
+      <control name="transcript" enabled="false" />
+      <control name="outline" enabled="true">
+        <controls>
+          <control name="search" enabled="false" />
+        </controls>
+      </control>
+      <control name="close_btn" enabled="true" />
+    </control_layout>
+    <control_layout name="npxnabnsnfns10111000101">
+      <control name="volume" enabled="true" />
+      <control name="seekbar" enabled="true" />
+      <control name="replay" enabled="true" />
+      <control name="pauseplay" enabled="true" />
+      <control name="logo" enabled="false" />
+      <control name="previous" enabled="false" />
+      <control name="next" enabled="true" />
+      <control name="swipeleft" enabled="false" />
+      <control name="swiperight" enabled="true" />
+      <control name="fullScreenToggle" enabled="false" />
+      <control name="playbackSpeedControl" enabled="true" />
+      <control name="submit" enabled="false" />
+      <control name="finish" enabled="false" />
+      <control name="submitall" enabled="false" />
+      <control name="resources" enabled="false" />
+      <control name="glossary" enabled="false" />
+      <control name="transcript" enabled="false" />
+      <control name="outline" enabled="true">
+        <controls>
+          <control name="search" enabled="false" />
+        </controls>
+      </control>
+      <control name="close_btn" enabled="true" />
+    </control_layout>
+    <control_layout name="npnxnanbnsnfns10111000101">
+      <control name="volume" enabled="true" />
+      <control name="seekbar" enabled="true" />
+      <control name="replay" enabled="true" />
+      <control name="pauseplay" enabled="true" />
+      <control name="logo" enabled="false" />
+      <control name="previous" enabled="false" />
+      <control name="next" enabled="false" />
+      <control name="swipeleft" enabled="false" />
+      <control name="swiperight" enabled="false" />
+      <control name="fullScreenToggle" enabled="false" />
+      <control name="playbackSpeedControl" enabled="true" />
+      <control name="submit" enabled="false" />
+      <control name="finish" enabled="false" />
+      <control name="submitall" enabled="false" />
+      <control name="resources" enabled="false" />
+      <control name="glossary" enabled="false" />
+      <control name="transcript" enabled="false" />
+      <control name="outline" enabled="true">
+        <controls>
+          <control name="search" enabled="false" />
+        </controls>
+      </control>
+      <control name="close_btn" enabled="true" />
+    </control_layout>
+    <control_layout name="pxabnsnfns10111000100">
+      <control name="volume" enabled="true" />
+      <control name="seekbar" enabled="true" />
+      <control name="replay" enabled="true" />
+      <control name="pauseplay" enabled="true" />
+      <control name="logo" enabled="false" />
+      <control name="previous" enabled="true" />
+      <control name="next" enabled="true" />
+      <control name="swipeleft" enabled="true" />
+      <control name="swiperight" enabled="true" />
+      <control name="fullScreenToggle" enabled="false" />
+      <control name="playbackSpeedControl" enabled="true" />
+      <control name="submit" enabled="false" />
+      <control name="finish" enabled="false" />
+      <control name="submitall" enabled="false" />
+      <control name="resources" enabled="false" />
+      <control name="glossary" enabled="false" />
+      <control name="transcript" enabled="false" />
+      <control name="outline" enabled="true">
+        <controls>
+          <control name="search" enabled="false" />
+        </controls>
+      </control>
+      <control name="close_btn" enabled="false" />
+    </control_layout>
+    <control_layout name="pnxanbnsnfns10111000101">
+      <control name="volume" enabled="true" />
+      <control name="seekbar" enabled="true" />
+      <control name="replay" enabled="true" />
+      <control name="pauseplay" enabled="true" />
+      <control name="logo" enabled="false" />
+      <control name="previous" enabled="true" />
+      <control name="next" enabled="false" />
+      <control name="swipeleft" enabled="true" />
+      <control name="swiperight" enabled="false" />
+      <control name="fullScreenToggle" enabled="false" />
+      <control name="playbackSpeedControl" enabled="true" />
+      <control name="submit" enabled="false" />
+      <control name="finish" enabled="false" />
+      <control name="submitall" enabled="false" />
+      <control name="resources" enabled="false" />
+      <control name="glossary" enabled="false" />
+      <control name="transcript" enabled="false" />
+      <control name="outline" enabled="true">
+        <controls>
+          <control name="search" enabled="false" />
+        </controls>
+      </control>
+      <control name="close_btn" enabled="true" />
+    </control_layout>
+    <control_layout name="pxnabnsnfns10111000101">
+      <control name="volume" enabled="true" />
+      <control name="seekbar" enabled="true" />
+      <control name="replay" enabled="true" />
+      <control name="pauseplay" enabled="true" />
+      <control name="logo" enabled="false" />
+      <control name="previous" enabled="true" />
+      <control name="next" enabled="true" />
+      <control name="swipeleft" enabled="false" />
+      <control name="swiperight" enabled="true" />
+      <control name="fullScreenToggle" enabled="false" />
+      <control name="playbackSpeedControl" enabled="true" />
+      <control name="submit" enabled="false" />
+      <control name="finish" enabled="false" />
+      <control name="submitall" enabled="false" />
+      <control name="resources" enabled="false" />
+      <control name="glossary" enabled="false" />
+      <control name="transcript" enabled="false" />
+      <control name="outline" enabled="true">
+        <controls>
+          <control name="search" enabled="false" />
+        </controls>
+      </control>
+      <control name="close_btn" enabled="true" />
+    </control_layout>
+  </control_layouts>
+  <colorschemes>
+    <colorscheme name="pxabnsnfns10111000101">
+      <color_group name="accessibility">
+        <group_colors>
+          <color name="focus_rect">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xFFFF00" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="focus_rect_secondary">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x002060" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+        </group_colors>
+      </color_group>
+      <color_group name="HTML">
+        <group_colors>
+          <color name="htmlpage_bg_color">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x254061" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="preloader">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x8C8C8C" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+        </group_colors>
+      </color_group>
+      <color_group name="infopanel">
+        <group_colors>
+          <color name="link_text">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x585858" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="link_hover">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xFFFFFF" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="shadow">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="bg">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xFFFFFF" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="name_text">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x444444" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="title_text">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x999999" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+        </group_colors>
+      </color_group>
+      <color_group name="infopanelpopup">
+        <group_colors>
+          <color name="link_text">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xFF0000" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="link_hover">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xFFFFFF" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="bg">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="shadow">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="name_text">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xFFFFFF" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="bio_text">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x585858" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+        </group_colors>
+      </color_group>
+      <color_group name="timer">
+        <group_colors>
+          <color name="duration">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xDCDCDC" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="elapsed">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xFEE347" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="stroke">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xC7C7C7" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="inner">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xFFFFFF" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="text">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x585858" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+        </group_colors>
+      </color_group>
+      <color_group name="window">
+        <group_colors>
+          <color name="text">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x464646" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="btn_text">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x464646" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="inner">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x316300" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="bg">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xD9DCE2" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="diva">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="divb">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="shadow">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="20" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="border">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xD9DCE2" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="separator">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x464646" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="selected_border">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x464646" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+        </group_colors>
+      </color_group>
+      <color_group name="editor">
+        <group_colors>
+          <color name="slide_text">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xFFFFFF" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="html_text">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x464646" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="btn_text_shadow">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="btn_text">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xFFFFFF" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="btn_border">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x214400" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="btn_hover">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x428E00" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="btn_down">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x2E5D00" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="btn_bg">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x3C7C00" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+        </group_colors>
+      </color_group>
+      <color_group name="listitem">
+        <group_colors>
+          <color name="scene_text">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x2C2F30" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="selected_text">
+            <fill type="linear" rotation="90" />
+          </color>
+          <color name="shadow">
+            <fill type="linear" rotation="90" />
+          </color>
+          <color name="selected">
+            <fill type="linear" rotation="90" />
+          </color>
+          <color name="text">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x464646" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="viewed">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x464646" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="hover">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="5" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="lines">
+            <fill type="linear" rotation="90" />
+          </color>
+          <color name="selected_hover_border">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x8E8F8E" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+        </group_colors>
+      </color_group>
+      <color_group name="glossary">
+        <group_colors>
+          <color name="selected_text">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xFFFFFF" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="selected">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xFFFFFF" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="text">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x464646" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="hover">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x464646" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="heading_text">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x2C2F30" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="diva">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="divb">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="divc">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="bg">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+        </group_colors>
+      </color_group>
+      <color_group name="notes">
+        <group_colors>
+          <color name="text">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x464646" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+        </group_colors>
+      </color_group>
+      <color_group name="resource">
+        <group_colors>
+          <color name="separator">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="hover">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="5" stop="0" />
+              </colors>
+            </fill>
+          </color>
+        </group_colors>
+      </color_group>
+      <color_group name="outline">
+        <group_colors>
+          <color name="search_hover">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="search_text">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x2D2D2D" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="divc">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="divb">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="diva">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+        </group_colors>
+      </color_group>
+      <color_group name="transcript">
+        <group_colors>
+          <color name="heading_text">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xFFFFFF" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="div">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+        </group_colors>
+      </color_group>
+      <color_group name="tabs">
+        <group_colors>
+          <color name="shadow">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="hover">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x272B2C" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="selected">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x272B2C" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="text">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x585858" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="bg">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="panel_bg">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xD9DCE2" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="bottom_border">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x8E8F8E" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+        </group_colors>
+      </color_group>
+      <color_group name="seekcontrol">
+        <group_colors>
+          <color name="btn_icon_color">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x8C8C8C" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="seek_position">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xFFFFFF" alpha="60" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="seek_bg">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x8E8F8E" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="seek_border">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="border">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="bg">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="btn_icon_hover">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xFFFFFF" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="btn_icon_shadow">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+        </group_colors>
+      </color_group>
+      <color_group name="searchinput">
+        <group_colors>
+          <color name="text_active">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x2C2F30" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="bg_active">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x292929" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="search_text">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x464646" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="hover_glow">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x457E13" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="button_hover">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x3F8500" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="icon">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x585858" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="border">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="outer_border">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x8E8F8E" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="bg">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="5" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="bg_in_tab">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xEAEAEA" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+        </group_colors>
+      </color_group>
+      <color_group name="scrollarea">
+        <group_colors>
+          <color name="detailb">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x6AA242" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="detaila">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x2A5400" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="shadow">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x275000" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="icons">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xFFFFFF" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="button_border">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x2A5500" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="button_inner">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x4B8A16" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="button_bg">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x585858" alpha="80" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="button_bg_hover">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x585858" alpha="80" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="border">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x479901" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="bg">
+            <fill type="linear" rotation="0">
+              <colors>
+                <color rgb="0x366F00" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+        </group_colors>
+      </color_group>
+      <color_group name="menu">
+        <group_colors>
+          <color name="shadow">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="bg">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xD9DCE2" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="generic_shadow">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x373737" alpha="77" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="right_shadow">
+            <fill type="linear" rotation="0">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+                <color rgb="0x000000" alpha="1" stop="89" />
+                <color rgb="0x000000" alpha="6" stop="255" />
+              </colors>
+            </fill>
+          </color>
+          <color name="border">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xD9DCE2" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+        </group_colors>
+      </color_group>
+      <color_group name="logo">
+        <group_colors>
+          <color name="shadow">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x254B00" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="bg">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xFFFFFF" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+        </group_colors>
+      </color_group>
+      <color_group name="checkbox">
+        <group_colors>
+          <color name="hover">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xAFDD82" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="text">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xFFFFFF" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="check">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x2BC400" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="bg">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xFFFFFF" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="border">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x2A5300" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+        </group_colors>
+      </color_group>
+      <color_group name="button">
+        <group_colors>
+          <color name="btn_icon_color">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x585858" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="btn_text_shadow">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="btn_text">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x585858" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="btn_border">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="btn_hover">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x272B2C" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="btn_down">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="btn_bg">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="btn_glow">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="btn_on_dark_background">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xBABBBA" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="btn_on_dark_background_hover">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xF8F8F8" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+        </group_colors>
+      </color_group>
+      <color_group name="base">
+        <group_colors>
+          <color name="brandhighlight">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x123B81" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="brandhighlight_secondary">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x123B81" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="text">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x585858" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="text_hover">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x272B2C" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="text_selected">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x272B2C" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="diva">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xD9DCE2" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="divb">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="menu_shade">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xD9DCE2" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="border">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xDFE1E6" alpha="0" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="bg">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xDFE1E6" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="slide_bg">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xDFE1E6" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="overlay_message">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="85" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="selected_bg">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="5" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="selected_border">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x8E8F8E" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="separator">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x8E8F8E" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="control_border">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x8E8F8E" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+        </group_colors>
+      </color_group>
+      <color_group name="settings">
+        <group_colors>
+          <color name="panel_bg">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xD9DCE2" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="panel_shadow">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="35" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="toggle_border">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x919191" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="toggle_thumb_off">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x585858" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="toggle_track_on">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x123B81" alpha="30" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="toggle_track_off">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xC6CBD4" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="toggle_label">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x464646" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="settings_border_color">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xD9DCE2" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+        </group_colors>
+      </color_group>
+      <color_group name="volume">
+        <group_colors>
+          <color name="panel_bg">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xD9DCE2" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="thumb_border">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x2B5500" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="thumb_inner">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x2B5500" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="thumb_bg">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xFFFFFF" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="slider_border">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x428C01" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="slider_bg">
+            <fill type="linear" rotation="0">
+              <colors>
+                <color rgb="0x8E8F8E" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="slider_shadow">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0x000000" alpha="20" stop="0" />
+              </colors>
+            </fill>
+          </color>
+          <color name="volume_border_color">
+            <fill type="linear" rotation="90">
+              <colors>
+                <color rgb="0xD9DCE2" alpha="100" stop="0" />
+              </colors>
+            </fill>
+          </color>
+        </group_colors>
+      </color_group>
+    </colorscheme>
+  </colorschemes>
+  <string_tables>
+    <string_table name="pxabnsnfns10111000101">
+      <string id="acc_cc_hide">Hide captions (Ctrl+Alt+C)</string>
+      <string id="acc_cc_show">Show captions (Ctrl+Alt+C)</string>
+      <string id="acc_correct_choice">%answer% (correct choice)</string>
+      <string id="acc_enter_fullscreen">Enter full-screen (Ctrl+Alt+F)</string>
+      <string id="acc_exit_fullscreen">Exit full-screen (Ctrl+Alt+F)</string>
+      <string id="acc_locked">locked</string>
+      <string id="acc_modern_video_captions">video captions</string>
+      <string id="acc_modern_video_fullscreen">full-screen video</string>
+      <string id="acc_modern_video_mute">mute video</string>
+      <string id="acc_modern_video_pause">pause video</string>
+      <string id="acc_modern_video_pip">picture-in-picture</string>
+      <string id="acc_modern_video_play">play video</string>
+      <string id="acc_modern_video_playback_speed">playback speed</string>
+      <string id="acc_modern_video_settings">video settings</string>
+      <string id="acc_modern_video_transcript">Transcripts</string>
+      <string id="acc_modern_video_volume">video volume</string>
+      <string id="acc_mute">Mute (Ctrl+Alt+M)</string>
+      <string id="acc_next">Next (Ctrl+Alt+Period)</string>
+      <string id="acc_next_visual">Next (Ctrl+Alt+.)</string>
+      <string id="acc_ordinal_eighth">eighth</string>
+      <string id="acc_ordinal_fifth">fifth</string>
+      <string id="acc_ordinal_first">first</string>
+      <string id="acc_ordinal_fourth">fourth</string>
+      <string id="acc_ordinal_ninth">ninth</string>
+      <string id="acc_ordinal_second">second</string>
+      <string id="acc_ordinal_seventh">seventh</string>
+      <string id="acc_ordinal_sixth">sixth</string>
+      <string id="acc_ordinal_tenth">tenth</string>
+      <string id="acc_ordinal_third">third</string>
+      <string id="acc_pause">Pause (Ctrl+Alt+P)</string>
+      <string id="acc_play">Play (Ctrl+Alt+P)</string>
+      <string id="acc_playback_speed">Playback speed</string>
+      <string id="acc_played">%time% played</string>
+      <string id="acc_previous">Previous (Ctrl+Alt+Comma)</string>
+      <string id="acc_previous_visual">Previous (Ctrl+Alt+,)</string>
+      <string id="acc_replay">Replay (Ctrl+Alt+R)</string>
+      <string id="acc_search_input">search</string>
+      <string id="acc_search_result_status">%count% result found for %term%</string>
+      <string id="acc_search_results_status">%count% results found for %term%</string>
+      <string id="acc_select_an_option">Select an option</string>
+      <string id="acc_settings">Settings</string>
+      <string id="acc_skipnavigation">Back to top</string>
+      <string id="acc_slide_progress">slide progress</string>
+      <string id="acc_submit">Submit (Ctrl+Alt+S)</string>
+      <string id="acc_three_image_count_of_total_item_visited">%count% of %total% item visited</string>
+      <string id="acc_three_image_count_of_total_items_visited">%count% of %total% items visited</string>
+      <string id="acc_three_image_step_count_of_total">step %count% of %total%</string>
+      <string id="acc_unmute">Unmute (Ctrl+Alt+M)</string>
+      <string id="acc_video_transcript_list">Transcript</string>
+      <string id="acc_visited">visited</string>
+      <string id="acc_window_close">Close</string>
+      <string id="acc_window_move">Move window</string>
+      <string id="acc_window_options">Options</string>
+      <string id="acc_window_resize">Resize window</string>
+      <string id="accessible_text">Accessible text</string>
+      <string id="acctext_shortcut">Toggle accessible text</string>
+      <string id="action">Action</string>
+      <string id="alt_key">Alt</string>
+      <string id="background_audio">Background audio</string>
+      <string id="background_audio_shortcut">Toggle background audio</string>
+      <string id="clear">Clear and return to menu</string>
+      <string id="close">Close</string>
+      <string id="closed_captions">Captions</string>
+      <string id="closedcaptions_shortcut">Toggle captions</string>
+      <string id="comma_key">Comma</string>
+      <string id="continueresponsive">Continue</string>
+      <string id="ctrl_key">Ctrl</string>
+      <string id="desktop_start">Start Course</string>
+      <string id="disabled_orientation">Please rotate your device</string>
+      <string id="enable_keyboardshortcuts">Enable keyboard shortcuts</string>
+      <string id="filter">Filter</string>
+      <string id="fullscreen_shortcut">Toggle full-screen</string>
+      <string id="glossary">Glossary</string>
+      <string id="keyboardshortcuts">Keyboard Shortcuts</string>
+      <string id="keyboardshortcuts_lower">Keyboard shortcuts</string>
+      <string id="mobile_start">Start Course</string>
+      <string id="modern_video_captions_label">Captions</string>
+      <string id="modern_video_captions_off">Hide</string>
+      <string id="modern_video_captions_on">Show</string>
+      <string id="modern_video_normal_speed">Normal</string>
+      <string id="modern_video_playback_settings">Video Playback Settings</string>
+      <string id="modern_video_playback_speed_title">Playback Speed</string>
+      <string id="modern_video_settings_close">close video settings</string>
+      <string id="mute_shortcut">Mute / unmute</string>
+      <string id="next">NEXT</string>
+      <string id="next_shortcut">Next</string>
+      <string id="outline">Menu</string>
+      <string id="outline_container">Menu</string>
+      <string id="period_key">Period</string>
+      <string id="playback_speed_normal">Normal</string>
+      <string id="playback_speed_title">Playback Speed</string>
+      <string id="playpause_shortcut">Play / pause</string>
+      <string id="prev">PREV</string>
+      <string id="previous_shortcut">Previous</string>
+      <string id="progress_hour">hour</string>
+      <string id="progress_hours">hours</string>
+      <string id="progress_minute">minute</string>
+      <string id="progress_minutes">minutes</string>
+      <string id="progress_second">second</string>
+      <string id="progress_seconds">seconds</string>
+      <string id="question_mark_key">Question mark</string>
+      <string id="replay_shortcut">Replay</string>
+      <string id="resources">Resources</string>
+      <string id="restart">Restart</string>
+      <string id="resume">Resume</string>
+      <string id="search">Search:</string>
+      <string id="search_in">Search in:</string>
+      <string id="search_results">Search Results</string>
+      <string id="search_toggle">Search</string>
+      <string id="shift_key">Shift</string>
+      <string id="shortcut">Shortcut</string>
+      <string id="shortcuthelp">List keyboard shortcuts</string>
+      <string id="sidebar_toggle">Sidebar Toggle</string>
+      <string id="slide_text_chk">Slide Text</string>
+      <string id="streaming_video_local_playback_learn_more">Learn More</string>
+      <string id="streaming_video_local_playback_republish">To watch this video, use the preview feature in Storyline 360, upload your published output to a server, publish to Review 360, or switch to static video quality.</string>
+      <string id="streaming_video_local_playback_title">Streaming video is unavailable for local playback.</string>
+      <string id="submit">SUBMIT</string>
+      <string id="submit_shortcut">Submit</string>
+      <string id="terms">Terms</string>
+      <string id="three_image_audio">audio</string>
+      <string id="three_image_camera_down">camera moved down</string>
+      <string id="three_image_camera_left">camera moved left</string>
+      <string id="three_image_camera_right">camera moved right</string>
+      <string id="three_image_camera_up">camera moved up</string>
+      <string id="three_image_count_of_total">%count% of %total%</string>
+      <string id="three_image_count_of_total_visited">%count% of %total% visited</string>
+      <string id="three_image_hotspot">hotspot</string>
+      <string id="three_image_instructions">Use the w, a, s, and d keys to move around the 360 degree image. Press the tab key to jump to interactive markers and hotspots.</string>
+      <string id="three_image_interaction">360 degree image interaction</string>
+      <string id="three_image_interaction_free">free exploration mode</string>
+      <string id="three_image_interaction_guided">guided tour mode</string>
+      <string id="three_image_interaction_next">next</string>
+      <string id="three_image_interaction_prev">previous</string>
+      <string id="three_image_label">label</string>
+      <string id="three_image_marker">marker</string>
+      <string id="three_image_pause_audio">pause audio</string>
+      <string id="three_image_pause_video">pause video</string>
+      <string id="three_image_play_audio">play audio</string>
+      <string id="three_image_play_video">play video</string>
+      <string id="three_image_progress_audio">progress</string>
+      <string id="three_image_progress_video">progress</string>
+      <string id="three_image_tooltip">tooltip</string>
+      <string id="three_image_total_item">%total% item</string>
+      <string id="three_image_total_items">%total% items</string>
+      <string id="three_image_video">video</string>
+      <string id="three_image_video_volume">video volume</string>
+      <string id="togglezoom">Toggle zoom to fit</string>
+      <string id="transcript">Notes</string>
+      <string id="transcript_auto_scroll">Autoscroll</string>
+      <string id="transcript_chk">Notes</string>
+      <string id="transcript_show_timestamp">Show timestamps</string>
+      <string id="video_transcript_mobile_label">Transcript</string>
+      <string id="video_transcript_resume_autoscroll">Resume autoscroll</string>
+      <string id="video_transcript_select_track">Select track</string>
+      <string id="video_transcript_title">Transcript</string>
+      <string id="zoom_to_fit">Zoom to fit</string>
+      <string id="continue">Continue</string>
+      <string id="invalid_prompt_button">OK</string>
+      <string id="invalid_prompt_message">You must complete the question before submitting.</string>
+      <string id="invalid_prompt_title">Invalid Answer</string>
+      <string id="print_prompt_button">OK</string>
+      <string id="print_prompt_title">Enter name</string>
+      <string id="print_prompt_message">Enter your name in the field below:</string>
+      <string id="timer_prompt_button">OK</string>
+      <string id="timer_prompt_title">Time Limit Exceeded</string>
+      <string id="timer_prompt_message">You have reached the time limit set for the quiz. Press 'OK' to continue.</string>
+    </string_table>
+  </string_tables>
+  <fonts>
+    <font name="Public Sans Light">
+      <files>
+        <file bold="false" italic="false" />
+        <file bold="false" italic="false" />
+      </files>
+    </font>
+    <font name="Public Sans Medium">
+      <files>
+        <file bold="false" italic="false" />
+      </files>
+    </font>
+  </fonts>
+  <sounds enabled="true" />
+  <nav_data>
+    <outline>
+      <links>
+        <slidelink slideid="_player.6cAYivcbriA" displaytext="Welcome" expand="false" type="slide" translationId="6VjFaKi8MsT">
+          <links>
+            <slidelink slideid="_player.6cAYivcbriA.5b5FImVZd7k" displaytext="Welcome" expand="false" type="slide" translationId="5tk2P90ic1B" />
+            <slidelink slideid="_player.6cAYivcbriA.5fS2Rj2pH62" displaytext="Introduction" expand="false" type="slide" translationId="64dS8UuqMys" />
+            <slidelink slideid="_player.6cAYivcbriA.6GgyggSS3Cq" displaytext="How this course works" expand="false" type="slide" translationId="5cS55QSpFtY" />
+            <slidelink slideid="_player.6cAYivcbriA.5rh3ktnxKCp" displaytext="Learning Outcomes" expand="false" type="slide" translationId="5tJ7STYkqaq" />
+            <slidelink slideid="_player.6cAYivcbriA.65CCrtfx7xB" displaytext="What is One Health?" expand="false" type="slide" translationId="5o3cV4xjz6m" />
+            <slidelink slideid="_player.6cAYivcbriA.633gsodBSto" displaytext="Zoonosis" expand="false" type="slide" translationId="5dis35636Ej" />
+            <slidelink slideid="_player.6cAYivcbriA.6jiMU409wgc" displaytext="Why AMR?" expand="false" type="slide" translationId="6qndE8WwpPX" />
+            <slidelink slideid="_player.6cAYivcbriA.6MY5zbgOgw7" displaytext="The E. coli Thread" expand="false" type="slide" translationId="6IsEY4BFK9V" />
+          </links>
+        </slidelink>
+        <slidelink slideid="_player.5zytgAYuq1j.5nyGlzk0Ob1" displaytext="The One Health Hub" expand="false" type="slide" translationId="6TWIEUVTLZt" />
+        <slidelink slideid="_player.6n8mdPwvAU7" displaytext="Animal Sciences" expand="false" type="slide" translationId="6n2ebjlFCFs">
+          <links>
+            <slidelink slideid="_player.6n8mdPwvAU7.6diOzkbj5EQ" displaytext="Animal Sciences Hub" expand="false" type="slide" translationId="6l3QeDEt2R6">
+              <links>
+                <slidelink slideid="_player.6n8mdPwvAU7.6q68TCmTex0" displaytext="Prevention and Biosecurity" expand="false" type="slide" translationId="5vloYaI8QGB">
+                  <links>
+                    <slidelink slideid="_player.6n8mdPwvAU7.5rmDH6KLD1J" displaytext="External and Internal Biosecurity" expand="false" type="slide" translationId="5mdxTVW4GJD" />
+                    <slidelink slideid="_player.6n8mdPwvAU7.5xYcL9txfWn" displaytext="Prevention in Practice: Surveillance, Vaccination and Real Cases" expand="false" type="slide" translationId="6mIrbxFwT4F" />
+                    <slidelink slideid="_player.6n8mdPwvAU7.5coQ0Tmlqtd" displaytext="Emerging Risks" expand="false" type="slide" translationId="6KQ1vUG2PtS" />
+                    <slidelink slideid="_player.6n8mdPwvAU7.5nALXVhEFeG" displaytext="Why Prevention Matters" expand="false" type="slide" translationId="5hXR7IvnVDw" />
+                  </links>
+                </slidelink>
+                <slidelink slideid="_player.6n8mdPwvAU7.6PxRx3UezRb" displaytext="Pathogens Across Species" expand="false" type="slide" translationId="6kBKThUFD2Q">
+                  <links>
+                    <slidelink slideid="_player.6n8mdPwvAU7.6ZrNrJL0lb7" displaytext="Multi-Host Disease Systems" expand="false" type="slide" translationId="5baugZ2XtLe" />
+                    <slidelink slideid="_player.6n8mdPwvAU7.5rYz3zkPoQp" displaytext="Spillover and Spillback" expand="false" type="slide" translationId="6X8JzoCA3D2" />
+                    <slidelink slideid="_player.6n8mdPwvAU7.5VlSXXs3UOF" displaytext="Case Studies: Rabies and Avian Influenza" expand="false" type="slide" translationId="5nxNVWngGyZ" />
+                    <slidelink slideid="_player.6n8mdPwvAU7.5uxAJ9qU6ya" displaytext="An Interconnected Approach" expand="false" type="slide" translationId="6B5PQV2MmaU" />
+                  </links>
+                </slidelink>
+                <slidelink slideid="_player.6n8mdPwvAU7.649FzJUXP1D" displaytext="Working Together to Support One Health" expand="false" type="slide" translationId="5VKlomcM8Cf">
+                  <links>
+                    <slidelink slideid="_player.6n8mdPwvAU7.5do2Uc13neL" displaytext="European Agencies Supporting One Health" expand="false" type="slide" translationId="6Ezm2Kl9tl2" />
+                    <slidelink slideid="_player.6n8mdPwvAU7.5lBTvdmuAUC" displaytext="Tackling AMR Together" expand="false" type="slide" translationId="5cn86EMZ4r7" />
+                  </links>
+                </slidelink>
+                <slidelink slideid="_player.6n8mdPwvAU7.5t3lfIPq9qI" displaytext="Preventive Animal Nutrition" expand="false" type="slide" translationId="6buasotYRIN">
+                  <links>
+                    <slidelink slideid="_player.6n8mdPwvAU7.6FjX0Gt3OuW" displaytext="The Preventive Feeding Hierarchy" expand="false" type="slide" translationId="6DfNUP9ZRx3" />
+                    <slidelink slideid="_player.6n8mdPwvAU7.6WZUbtZo3Yg" displaytext="Case Study: Post-Weaning E. coli in Piglets" expand="false" type="slide" translationId="62RMuo9Kdih" />
+                    <slidelink slideid="_player.6n8mdPwvAU7.5hFmAsePHkw" displaytext="One Health Relevance" expand="false" type="slide" translationId="5suy9ATvH5q" />
+                  </links>
+                </slidelink>
+                <slidelink slideid="_player.6n8mdPwvAU7.5ZFDirHlhEZ" displaytext="The Scenario" expand="false" type="slide" translationId="5W4sUxDc9jK">
+                  <links>
+                    <slidelink slideid="_player.6n8mdPwvAU7.5h5FglLiImE" displaytext="The Game: Allocate Your Coins" expand="false" type="slide" translationId="5baMrzuqnKr" />
+                  </links>
+                </slidelink>
+                <slidelink slideid="_player.6n8mdPwvAU7.6M955JAmuPE" displaytext="Knowledge Check" expand="false" type="slide" translationId="6ClFF52c9R7">
+                  <links>
+                    <slidelink slideid="_player.6n8mdPwvAU7.63bYaBGnr9h" displaytext="Question 1 of 5" expand="false" type="slide" translationId="5as5ijgBHv4" />
+                    <slidelink slideid="_player.6n8mdPwvAU7.60r3Ddi6gvv" displaytext="Question 2 of 5" expand="false" type="slide" translationId="65sSDDJKZzg" />
+                    <slidelink slideid="_player.6n8mdPwvAU7.6Y3f0pM5zov" displaytext="Question 3 of 5" expand="false" type="slide" translationId="6BNEtZku6cl" />
+                    <slidelink slideid="_player.6n8mdPwvAU7.6aP7y2HcdIK" displaytext="Question 4 of 5" expand="false" type="slide" translationId="6ij1tj1ZfB8" />
+                    <slidelink slideid="_player.6n8mdPwvAU7.5dTtF1yeLWv" displaytext="Question 5 of 5" expand="false" type="slide" translationId="5m8oFvReW9r" />
+                  </links>
+                </slidelink>
+              </links>
+            </slidelink>
+            <slidelink slideid="_player.5koZIWxzwMH.6HsTYLIkcjh" displaytext="Animal Sciences (Your Discipine)" expand="false" type="slide" translationId="6fjnlFN8IOX">
+              <links>
+                <slidelink slideid="_player.5koZIWxzwMH.5fym3XvMtix" displaytext="Where Your Role Sits" expand="false" type="slide" translationId="6CduzZFns9z">
+                  <links>
+                    <slidelink slideid="_player.5koZIWxzwMH.6dIOEv7I0Sq" displaytext="Responsibilities" expand="false" type="slide" translationId="5lGyBTyv2yw" />
+                    <slidelink slideid="_player.5koZIWxzwMH.6r5hVklL98R" displaytext="Your Role: Beyond the Farm" expand="false" type="slide" translationId="5UgMo6SzMWO" />
+                  </links>
+                </slidelink>
+                <slidelink slideid="_player.5koZIWxzwMH.64Oj99vnonW" displaytext="Surveillance Approaches" expand="false" type="slide" translationId="5r2aQSwT6ED">
+                  <links>
+                    <slidelink slideid="_player.5koZIWxzwMH.6T9z3yQ4SrA" displaytext="Detecting the Signal: Labs and the Environment" expand="false" type="slide" translationId="6fPLVZKjUax" />
+                    <slidelink slideid="_player.5koZIWxzwMH.62FGhpYOe5x" displaytext="Surveillance in Practice" expand="false" type="slide" translationId="6749kJL2Mcm" />
+                    <slidelink slideid="_player.5koZIWxzwMH.5nTfutISDJO" displaytext="Where Surveillance is Heading" expand="false" type="slide" translationId="5toGOWiqxpT" />
+                  </links>
+                </slidelink>
+                <slidelink slideid="_player.5koZIWxzwMH.6pBdwcAsEeY" displaytext="From collaboration to shared knowledge" expand="false" type="slide" translationId="62JwsuFH4FV">
+                  <links>
+                    <slidelink slideid="_player.5koZIWxzwMH.6aB6zSxioaQ" displaytext="Integrating methods, not just disciplines" expand="false" type="slide" translationId="6bfZl06984A" />
+                    <slidelink slideid="_player.5koZIWxzwMH.5oFgjdLr9yx" displaytext="Case Study: Antimicrobial Resistance" expand="false" type="slide" translationId="6EvZAtupaQr" />
+                    <slidelink slideid="_player.5koZIWxzwMH.5f1Oh5Skwqy" displaytext="Where Should Researchers Start?" expand="false" type="slide" translationId="6gJOW3Bm2cV" />
+                    <slidelink slideid="_player.5koZIWxzwMH.6F6uuhUKXlF" displaytext="Summary" expand="false" type="slide" translationId="5VkFzvEA1uJ" />
+                  </links>
+                </slidelink>
+              </links>
+            </slidelink>
+          </links>
+        </slidelink>
+        <slidelink slideid="_player.5bb7sfAWuXG" displaytext="Human Medicine" expand="false" type="slide" translationId="5VwxqYxX1oY">
+          <links>
+            <slidelink slideid="_player.5bb7sfAWuXG.67hF325si0F" displaytext="Human Medicine Hub" expand="false" type="slide" translationId="64iwtzpiVrq">
+              <links>
+                <slidelink slideid="_player.5bb7sfAWuXG.697oMBXpBAA" displaytext="E. coli: The Everyday Organism" expand="false" type="slide" translationId="5zyQoXofiqw">
+                  <links>
+                    <slidelink slideid="_player.5bb7sfAWuXG.6Ifs4XIk47p" displaytext="Six Faces of One Species" expand="false" type="slide" translationId="5heb3BQGa5G" />
+                    <slidelink slideid="_player.5bb7sfAWuXG.5xwecHOFojG" displaytext="When It Turns Severe: STEC and HUS" expand="false" type="slide" translationId="5wTj3moD3BH" />
+                    <slidelink slideid="_player.5bb7sfAWuXG.6Q2DlbZUSt7" displaytext="Where It Lives, How It Spreads" expand="false" type="slide" translationId="6mgxAJTOUUa" />
+                    <slidelink slideid="_player.5bb7sfAWuXG.6016L1vwiof" displaytext="Tackling AMR Together" expand="false" type="slide" translationId="6WPG6dn8E7S" />
+                  </links>
+                </slidelink>
+                <slidelink slideid="_player.5bb7sfAWuXG.6VD1WIz4a6N" displaytext="Why Does AMR Matter in Human Medicine?" expand="false" type="slide" translationId="6WBvodFhr91">
+                  <links>
+                    <slidelink slideid="_player.5bb7sfAWuXG.6OTIaO0XCNL" displaytext="How Resistance Happens" expand="false" type="slide" translationId="5rJSpsxBn0r" />
+                    <slidelink slideid="_player.5bb7sfAWuXG.5tT5lXfgQkX" displaytext="Where the Pressure Comes From" expand="false" type="slide" translationId="6QZNss9SoPe" />
+                    <slidelink slideid="_player.5bb7sfAWuXG.5mnNbe7poT6" displaytext="The Global Response" expand="false" type="slide" translationId="6fcC0JTIlNL" />
+                    <slidelink slideid="_player.5bb7sfAWuXG.6dHvk5MyU8c" displaytext="A Coordinated and Multidisciplinary Approach" expand="false" type="slide" translationId="6mSg1vr0uFo" />
+                  </links>
+                </slidelink>
+                <slidelink slideid="_player.5bb7sfAWuXG.67MFh2MJgdO" displaytext="Two Different Threats" expand="false" type="slide" translationId="6Y3IJpMuhy4">
+                  <links>
+                    <slidelink slideid="_player.5bb7sfAWuXG.6bpdtvSoEnx" displaytext="Virulence in Practice" expand="false" type="slide" translationId="5pqJbZQLsOz" />
+                    <slidelink slideid="_player.5bb7sfAWuXG.5d1RxRjiW86" displaytext="AMR: A Different Kind of Threat" expand="false" type="slide" translationId="61SZw5Nrbhg" />
+                    <slidelink slideid="_player.5bb7sfAWuXG.5bXJtwhxLYq" displaytext="Why the Distinction Matters" expand="false" type="slide" translationId="63Qo8n4qCO2" />
+                    <slidelink slideid="_player.5bb7sfAWuXG.6JmJqS4bRbf" displaytext="Summary" expand="false" type="slide" translationId="6kUa8lvdwAY" />
+                  </links>
+                </slidelink>
+                <slidelink slideid="_player.5bb7sfAWuXG.6HRRRLi6hzm" displaytext="Why One Health Matters" expand="false" type="slide" translationId="607m3EHd5Sw" />
+                <slidelink slideid="_player.5bb7sfAWuXG.6b22aHIn5ly" displaytext="The Scenario" expand="false" type="slide" translationId="6ONyuzOeHFQ">
+                  <links>
+                    <slidelink slideid="_player.5bb7sfAWuXG.6CzvxvoLQUb" displaytext="Stage 1: Clinical Management" expand="false" type="slide" translationId="6ik9itABAcP" />
+                    <slidelink slideid="_player.5bb7sfAWuXG.6CnW5WBVZEz" displaytext="Stage 2 — Diagnostic Microbiology" expand="false" type="slide" translationId="630z3gkx6tK" />
+                    <slidelink slideid="_player.5bb7sfAWuXG.6S1h29FpuuJ" displaytext="Stage 3 - Antimicrobial Therapy" expand="false" type="slide" translationId="6GwvkwJnnI5" />
+                    <slidelink slideid="_player.5bb7sfAWuXG.6Kn2Nu8Ndoi" displaytext="Stage 4 — Outbreak Investigation" expand="false" type="slide" translationId="6RYW7ig8yu1" />
+                    <slidelink slideid="_player.5bb7sfAWuXG.6cSI8E4eVya" displaytext="Summary" expand="false" type="slide" translationId="6XZUXvkZ44V" />
+                  </links>
+                </slidelink>
+                <slidelink slideid="_player.5bb7sfAWuXG.5ovxpAVd2JG" displaytext="Knowledge Check" expand="false" type="slide" translationId="5zxAZMPCLYL">
+                  <links>
+                    <slidelink slideid="_player.5bb7sfAWuXG.6VNZfmPHvn4" displaytext="Question 1 of 5" expand="false" type="slide" translationId="5yVRo4tLZKR" />
+                    <slidelink slideid="_player.5bb7sfAWuXG.6MOqSdNsgTP" displaytext="Question 2 of 5" expand="false" type="slide" translationId="5VmnxT2KMGn" />
+                    <slidelink slideid="_player.5bb7sfAWuXG.6rYZToBskOM" displaytext="Question 3 of 5" expand="false" type="slide" translationId="67B5vEA2Zuq" />
+                    <slidelink slideid="_player.5bb7sfAWuXG.5e538ek2Ivw" displaytext="Question 4 of 5" expand="false" type="slide" translationId="5mPKTjGeCCk" />
+                    <slidelink slideid="_player.5bb7sfAWuXG.69gegGmkxpc" displaytext="Question 5 of 5" expand="false" type="slide" translationId="5V1ov17hjdD" />
+                  </links>
+                </slidelink>
+              </links>
+            </slidelink>
+            <slidelink slideid="_player.6F4CILl9MIA.5yhmMJLji58" displaytext="Human Medicine (Your Discipine)" expand="false" type="slide" translationId="5gzQilD5W5g">
+              <links>
+                <slidelink slideid="_player.6F4CILl9MIA.6hN2K2K2t66" displaytext="Where the microbiologist&amp;apos;s role sits" expand="false" type="slide" translationId="6mQmRfRKQ2a">
+                  <links>
+                    <slidelink slideid="_player.6F4CILl9MIA.61ZzaFJ2zMJ" displaytext="Responsibilities" expand="false" type="slide" translationId="5iHMO2yhxZ7" />
+                    <slidelink slideid="_player.6F4CILl9MIA.5krvIaLhvnd" displaytext="The One Health Connection" expand="false" type="slide" translationId="6VjAAjv91a8" />
+                  </links>
+                </slidelink>
+                <slidelink slideid="_player.6F4CILl9MIA.6qn3yhtsA5X" displaytext="AMR at the Human–Ecosystem Interface" expand="false" type="slide" translationId="69HkhgK0WO1" />
+                <slidelink slideid="_player.6F4CILl9MIA.6HaOUcXL0wI" displaytext="From collaboration to shared knowledge" expand="false" type="slide" translationId="5aeuLK9Xs1E">
+                  <links>
+                    <slidelink slideid="_player.6F4CILl9MIA.5YPXPnBVidg" displaytext="Integrating methods, not just disciplines" expand="false" type="slide" translationId="6NgT2wHM9XF" />
+                    <slidelink slideid="_player.6F4CILl9MIA.6PxCmrVc6ia" displaytext="Case Study: Antimicrobial Resistance" expand="false" type="slide" translationId="6Q107bsNcJa" />
+                    <slidelink slideid="_player.6F4CILl9MIA.5paisFbrewg" displaytext="Where Should Researchers Start?" expand="false" type="slide" translationId="6qPdMlK63jC" />
+                    <slidelink slideid="_player.6F4CILl9MIA.6RxmMph5JPx" displaytext="Summary" expand="false" type="slide" translationId="5adQEU2WNge" />
+                  </links>
+                </slidelink>
+              </links>
+            </slidelink>
+          </links>
+        </slidelink>
+        <slidelink slideid="_player.6Pa4p5htyTF" displaytext="Biology and Environmental Health" expand="false" type="slide" translationId="6Rp6zVRtSRh">
+          <links>
+            <slidelink slideid="_player.6Pa4p5htyTF.5j6d2QlWWNU" displaytext="Biology and Environmental Health Hub" expand="false" type="slide" translationId="5oRTrHgfhIc">
+              <links>
+                <slidelink slideid="_player.6Pa4p5htyTF.69HNierFtWZ" displaytext="Key Terminology" expand="false" type="slide" translationId="6cdR2CjL6PG">
+                  <links>
+                    <slidelink slideid="_player.6Pa4p5htyTF.6laWXJq9B66" displaytext="AMR, the Microbiome and the Resistome" expand="false" type="slide" translationId="5Yl86DNF0pN" />
+                  </links>
+                </slidelink>
+                <slidelink slideid="_player.6Pa4p5htyTF.6rodwmzyGh6" displaytext="AMR Hotspots Across Human Health, Agriculture and the Environment" expand="false" type="slide" translationId="5Uj7lqE2V5x">
+                  <links>
+                    <slidelink slideid="_player.6Pa4p5htyTF.67v5ThZRnqc" displaytext="Tracing Resistance Across Environments" expand="false" type="slide" translationId="5qEBdIEvF5n" />
+                  </links>
+                </slidelink>
+                <slidelink slideid="_player.6Pa4p5htyTF.6JNp5oqKnpu" displaytext="How E. coli and Its Resistance Genes Spread" expand="false" type="slide" translationId="6S3OZn85bPH">
+                  <links>
+                    <slidelink slideid="_player.6Pa4p5htyTF.6eB9CN73BCR" displaytext="Why E. coli Makes the Ideal Indicator" expand="false" type="slide" translationId="60APNpouZUS" />
+                  </links>
+                </slidelink>
+                <slidelink slideid="_player.6Pa4p5htyTF.6mG0yVUVChz" displaytext="Phenotypic vs. Genotypic" expand="false" type="slide" translationId="6C5IOhpeELk">
+                  <links>
+                    <slidelink slideid="_player.6Pa4p5htyTF.5tgelK7Y88C" displaytext="What Limits Resistance" expand="false" type="slide" translationId="6e36PXK686r" />
+                    <slidelink slideid="_player.6Pa4p5htyTF.5kkdk0f19mL" displaytext="What Drives Resistance" expand="false" type="slide" translationId="5g5EWd9SEfY" />
+                  </links>
+                </slidelink>
+                <slidelink slideid="_player.6Pa4p5htyTF.5xBkSZ9aAZH" displaytext="The Scenario" expand="false" type="slide" translationId="5hFKfvDTQOe">
+                  <links>
+                    <slidelink slideid="_player.6Pa4p5htyTF.5iBU2kV6q3z" displaytext="Criterion Sorter" expand="false" type="slide" translationId="6h6Z0s3EO3J" />
+                    <slidelink slideid="_player.6Pa4p5htyTF.642g9Nsb5tb" displaytext="Summary" expand="false" type="slide" translationId="6a5yJYAR0fi" />
+                  </links>
+                </slidelink>
+                <slidelink slideid="_player.6Pa4p5htyTF.5nQI0GClA3M" displaytext="Knowledge Check" expand="false" type="slide" translationId="5WqZrBOuCiH">
+                  <links>
+                    <slidelink slideid="_player.6Pa4p5htyTF.5YZaUSE7q03" displaytext="Question 1 of 5" expand="false" type="slide" translationId="67assWYx2Dt" />
+                    <slidelink slideid="_player.6Pa4p5htyTF.6a2u4OYOBoU" displaytext="Question 2 of 5" expand="false" type="slide" translationId="5g6ayF2OSKN" />
+                    <slidelink slideid="_player.6Pa4p5htyTF.6CAzMgGaa9s" displaytext="Question 3 of 5" expand="false" type="slide" translationId="6a2g0L2eOgZ" />
+                    <slidelink slideid="_player.6Pa4p5htyTF.6E2OkLUpXli" displaytext="Question 4 of 5" expand="false" type="slide" translationId="6XJK0uav57A" />
+                    <slidelink slideid="_player.6Pa4p5htyTF.5q8ZkDdEyxq" displaytext="Question 5 of 5" expand="false" type="slide" translationId="6FiLOJ43Wzf" />
+                  </links>
+                </slidelink>
+              </links>
+            </slidelink>
+            <slidelink slideid="_player.610PN6PZ4lO" displaytext="Biology and Environmental Health (Your Discipline)" expand="false" type="slide" translationId="69qvSfaJLOU">
+              <links>
+                <slidelink slideid="_player.610PN6PZ4lO.5j53LEMiazB" displaytext="Your Role in One Health" expand="false" type="slide" translationId="5WTUjtvIwXB">
+                  <links>
+                    <slidelink slideid="_player.610PN6PZ4lO.6Zde83y5bge" displaytext="Key Responsibilities" expand="false" type="slide" translationId="5yTzuw5zTZK" />
+                    <slidelink slideid="_player.610PN6PZ4lO.6cWwmZrQiAI" displaytext="Summary" expand="false" type="slide" translationId="6Kvk23qiPF1" />
+                  </links>
+                </slidelink>
+                <slidelink slideid="_player.610PN6PZ4lO.6BW9WcnjmYu" displaytext="From collaboration to shared knowledge" expand="false" type="slide" translationId="6MzS0W9AYCw">
+                  <links>
+                    <slidelink slideid="_player.610PN6PZ4lO.64JszVhniPw" displaytext="Integrating methods, not just disciplines" expand="false" type="slide" translationId="6YlfCplqJ66" />
+                    <slidelink slideid="_player.610PN6PZ4lO.6UM8B70mPAY" displaytext="Case Study: Antimicrobial Resistance" expand="false" type="slide" translationId="62icciWg64D" />
+                    <slidelink slideid="_player.610PN6PZ4lO.66FDyuOQrQl" displaytext="Where Should Researchers Start?" expand="false" type="slide" translationId="6r0WzxaH4R2" />
+                    <slidelink slideid="_player.610PN6PZ4lO.5wfuyNsK1sD" displaytext="Summary" expand="false" type="slide" translationId="5g3H1y1eEP4" />
+                  </links>
+                </slidelink>
+              </links>
+            </slidelink>
+          </links>
+        </slidelink>
+        <slidelink slideid="_player.5tnF2ZZ4f7f" displaytext="Case Study" expand="false" type="slide" translationId="5X8s2v5nDUo">
+          <links>
+            <slidelink slideid="_player.5tnF2ZZ4f7f.65kjYoiiUJr" displaytext="Case Study" expand="false" type="slide" translationId="6qKnXhPu7Hh" />
+            <slidelink slideid="_player.5tnF2ZZ4f7f.6gWjbA39ELk" displaytext="Summary" expand="false" type="slide" translationId="6I2ZwKKefs4" />
+            <slidelink slideid="_player.5tnF2ZZ4f7f.6adxRRaos6p" displaytext="Close" expand="false" type="slide" translationId="6Cxyllc9qi4" />
+          </links>
+        </slidelink>
+        <slidelink slideid="_player.6fXeavCKdfJ" displaytext="References &amp;amp; Resources" expand="false" type="slide" translationId="6MeESNyJNAa">
+          <links>
+            <slidelink slideid="_player.6fXeavCKdfJ.6hu2TkBRHDH" displaytext="Supporting Resources" expand="false" type="slide" translationId="6Wh23RAW6sp" />
+            <slidelink slideid="_player.6fXeavCKdfJ.6d4sHeGliHg" displaytext="Learning Outcomes" expand="false" type="slide" translationId="5c1paHf182M" />
+            <slidelink slideid="_player.6fXeavCKdfJ.66CP2YpwYSy" displaytext="Contributors" expand="false" type="slide" translationId="6SbegTcivYo" />
+          </links>
+        </slidelink>
+      </links>
+    </outline>
+  </nav_data>
+  <resource_data description="" />
+  <transcript_data />
+  <glossary_data />
+</bwFrame>

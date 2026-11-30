@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>One Health Course | eXcelerate Learning</title>
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rowdies:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #16162A; --surface: #1E1E38;
+    --pink: #FF00FB; --blue: #02A9EB;
+    --fg1: #FFFFFF; --fg2: #9B9BC4;
+    --border: rgba(255,255,255,0.07);
+  }
+  html, body { height: 100%; background: var(--bg); font-family: 'Open Sans', sans-serif; overflow: hidden; }
+
+  .bar {
+    display: flex; align-items: center; gap: 12px;
+    height: 56px; padding: 0 20px;
+    background: var(--surface); border-bottom: 1px solid var(--border);
+  }
+  .bar img { height: 28px; }
+  .bar .title { color: var(--fg1); font-size: 14px; font-weight: 600; }
+  .bar .tag {
+    margin-left: auto; font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+    text-transform: uppercase; color: var(--fg2); border: 1px solid var(--border);
+    border-radius: 999px; padding: 4px 10px;
+  }
+
+  .frame-wrap { position: relative; width: 100%; height: calc(100% - 56px); background: #000; }
+  iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+  .loading {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    color: var(--fg2); font-size: 13px; letter-spacing: 0.02em;
+  }
+
+  /* End-of-course overlay — triggered directly off the SCORM API's Terminate()   */
+  /* call (intercepted below), which is what actually fires when the learner      */
+  /* clicks the course's own "Exit course" button. Replaces the SCORM package's   */
+  /* native "close this window" message (meaningless here — it's an iframe, not   */
+  /* a popup) with a mandatory rating, then two clear next-step buttons. Same     */
+  /* blocking-modal pattern as the sign-up gate above. */
+  .exit-overlay {
+    position: absolute; inset: 0; z-index: 25;
+    background: rgba(13,13,26,0.92); backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center; padding: 24px;
+    font-family: 'Open Sans', sans-serif;
+  }
+  .exit-overlay.show { display: flex; }
+  .exit-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+    padding: 36px 32px; max-width: 400px; width: 100%; text-align: center;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5);
+  }
+  .exit-title { font-family: 'Rowdies', cursive; font-size: 22px; color: var(--fg1); margin-bottom: 8px; }
+  .exit-sub { font-size: 13px; color: var(--fg2); line-height: 1.5; margin-bottom: 20px; }
+  .exit-stars { display: flex; gap: 8px; justify-content: center; margin-bottom: 4px; }
+  .rate-star { font-size: 32px; line-height: 1; color: rgba(255,255,255,0.2); background: none; border: none; cursor: pointer; padding: 0; transition: color 0.15s; }
+  .rate-star:hover, .rate-star.hover { color: #F7D445; }
+  .exit-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+  .exit-btn {
+    font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap;
+    border-radius: 999px; padding: 12px 20px; transition: all 0.2s;
+  }
+  .exit-btn-primary {
+    color: #0D0D1A; background: linear-gradient(135deg, #4FE0C9, #1E8F7E);
+  }
+  .exit-btn-primary:hover { filter: brightness(1.08); }
+  .exit-btn-secondary {
+    color: var(--fg1); background: transparent; border: 1px solid var(--border);
+  }
+  .exit-btn-secondary:hover { border-color: rgba(255,255,255,0.3); }
+
+  /* Sign-up gate — shown before the course loads, required to proceed */
+  .signup-gate {
+    position: absolute; inset: 0; z-index: 20;
+    background: var(--bg); display: flex; align-items: center; justify-content: center;
+    padding: 24px;
+  }
+  .signup-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
+    padding: 36px 32px; max-width: 380px; width: 100%; text-align: center;
+  }
+  .signup-title { font-family: 'Rowdies', cursive; font-size: 22px; color: var(--fg1); margin-bottom: 8px; }
+  .signup-sub { font-size: 13px; color: var(--fg2); line-height: 1.5; margin-bottom: 22px; }
+  .signup-field { margin-bottom: 12px; text-align: left; }
+  .signup-field label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg2); margin-bottom: 6px; }
+  .signup-field input {
+    width: 100%; padding: 11px 14px; border-radius: 10px; font-size: 14px;
+    background: var(--bg); border: 1px solid var(--border); color: var(--fg1);
+    font-family: 'Open Sans', sans-serif;
+  }
+  .signup-field input:focus { outline: none; border-color: #28BAA9; }
+  .signup-error { color: #FF0063; font-size: 12px; margin-bottom: 10px; min-height: 16px; text-align: left; }
+  .signup-submit {
+    width: 100%; padding: 13px; border-radius: 999px; border: none; cursor: pointer;
+    background: linear-gradient(135deg, #4FE0C9, #1E8F7E); color: #0D0D1A;
+    font-size: 14px; font-weight: 700; font-family: 'Open Sans', sans-serif; margin-top: 4px;
+  }
+  .signup-submit:disabled { opacity: 0.6; cursor: default; }
+  .signup-privacy { font-size: 11px; color: var(--fg2); margin-top: 14px; line-height: 1.4; }
+  .signup-privacy a { color: #5BAAE7; }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <img src="../../assets/eXcelerate_Learning_white_text_logo.png" alt="eXcelerate Learning">
+  <span class="title">One Health Course</span>
+</div>
+
+<div class="frame-wrap">
+  <div class="loading" id="loading" style="display:none;">Loading course&hellip;</div>
+  <iframe id="course-frame" data-src="course/index_lms.html" allow="autoplay" onload="document.getElementById('loading').style.display='none'"></iframe>
+
+  <!-- Required before the course loads. Details go straight to Supabase — -->
+  <!-- nothing is shown on the site itself, this is purely for our own records. -->
+  <div class="signup-gate" id="signup-gate">
+    <div class="signup-card">
+      <div class="signup-title">Before you start</div>
+      <p class="signup-sub">Just a few details, so we know who's using this course. No password, no account.</p>
+      <form id="signup-form">
+        <div class="signup-field">
+          <label for="signup-name">Name</label>
+          <input type="text" id="signup-name" autocomplete="name" required>
+        </div>
+        <div class="signup-field">
+          <label for="signup-email">Email</label>
+          <input type="email" id="signup-email" autocomplete="email" required>
+        </div>
+        <div class="signup-field">
+          <label for="signup-organisation">Organisation</label>
+          <input type="text" id="signup-organisation" autocomplete="organization" required>
+        </div>
+        <div class="signup-error" id="signup-error"></div>
+        <button class="signup-submit" type="submit" id="signup-submit">Start course</button>
+      </form>
+      <div class="signup-privacy">By continuing you agree to our <a href="../../privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>.</div>
+    </div>
+  </div>
+
+  <!-- Fires directly off the SCORM API's Terminate() call — see the script      -->
+  <!-- block below — which is what actually runs when the learner clicks the     -->
+  <!-- course's own "Exit course" button. Rating is mandatory before the two      -->
+  <!-- next-step buttons appear. Ratings feed learn/index.html's course-card      -->
+  <!-- aggregate display. -->
+  <div class="exit-overlay" id="exit-overlay">
+    <div class="exit-card">
+      <div id="exit-step-rate">
+        <div class="exit-title">How was this course?</div>
+        <p class="exit-sub">Just tap a star to let us know — it only takes a second.</p>
+        <div class="exit-stars" id="exit-stars">
+          <button class="rate-star" type="button" data-value="1">★</button>
+          <button class="rate-star" type="button" data-value="2">★</button>
+          <button class="rate-star" type="button" data-value="3">★</button>
+          <button class="rate-star" type="button" data-value="4">★</button>
+          <button class="rate-star" type="button" data-value="5">★</button>
+        </div>
+      </div>
+      <div id="exit-step-actions" style="display:none;">
+        <div class="exit-title">Thanks for the feedback!</div>
+        <p class="exit-sub">Where next?</p>
+        <div class="exit-actions">
+          <a class="exit-btn exit-btn-primary" href="../index.html">Back to Learn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- scorm-again: provides a SCORM 2004 API so the course runs without console errors.
+     Memory-only mode — progress/resume isn't wired up yet, this is just enough of an
+     API for the course to run cleanly and for us to detect completion for the rating
+     prompt below. -->
+<script src="https://cdn.jsdelivr.net/npm/scorm-again@latest/dist/scorm-again.min.js"></script>
+<script>
+  window.API_1484_11 = new Scorm2004API({
+    autocommit: false,
+    logLevel: 4
+  });
+</script>
+
+<script src="../supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+
+<!-- Sign-up gate: required before the course iframe loads at all -->
+<script>
+  (function () {
+    var COURSE_SLUG = 'one-health-course';
+    var SIGNUP_KEY = 'exl_signedup_' + COURSE_SLUG;
+    var gate = document.getElementById('signup-gate');
+    var form = document.getElementById('signup-form');
+    var nameInput = document.getElementById('signup-name');
+    var emailInput = document.getElementById('signup-email');
+    var orgInput = document.getElementById('signup-organisation');
+    var errorEl = document.getElementById('signup-error');
+    var submitBtn = document.getElementById('signup-submit');
+    var frame = document.getElementById('course-frame');
+    var loading = document.getElementById('loading');
+
+    function loadCourse() {
+      gate.style.display = 'none';
+      loading.style.display = 'flex';
+      frame.src = frame.dataset.src;
+    }
+
+    if (localStorage.getItem(SIGNUP_KEY)) {
+      loadCourse();
+      return;
+    }
+
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = nameInput.value.trim();
+      var email = emailInput.value.trim();
+      var organisation = orgInput.value.trim();
+
+      if (!name) { errorEl.textContent = 'Please enter your name.'; return; }
+      if (!EMAIL_RE.test(email)) { errorEl.textContent = 'Please enter a valid email address.'; return; }
+      if (!organisation) { errorEl.textContent = 'Please enter your organisation.'; return; }
+      errorEl.textContent = '';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Starting…';
+
+      if (!window.supabase || !window.SUPABASE_URL) {
+        // Supabase failed to load — don't block access to a free course over it,
+        // just proceed without recording the signup.
+        loadCourse();
+        return;
+      }
+
+      var client = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+      client.from('course_signups').insert({ course_slug: COURSE_SLUG, name: name, email: email, organisation: organisation })
+        .then(function () {
+          localStorage.setItem(SIGNUP_KEY, '1');
+          loadCourse();
+        })
+        .catch(function () {
+          loadCourse(); // don't trap someone behind a broken network call
+        });
+    });
+  })();
+</script>
+
+<!-- End-of-course overlay logic -->
+<script>
+  (function () {
+    try {
+      var COURSE_SLUG = 'one-health-course';
+      var STORAGE_KEY = 'exl_rated_' + COURSE_SLUG;
+
+      var overlay = document.getElementById('exit-overlay');
+      var stepRate = document.getElementById('exit-step-rate');
+      var stepActions = document.getElementById('exit-step-actions');
+      var starsWrap = document.getElementById('exit-stars');
+      var shown = false;
+      var alreadyRated = !!localStorage.getItem(STORAGE_KEY);
+
+      console.log('[exl-exit] script init. overlay found:', !!overlay, 'API_1484_11 present:', !!window.API_1484_11);
+
+      function showOverlay() {
+        console.log('[exl-exit] showOverlay() called, already shown:', shown);
+        if (shown) return;
+        shown = true;
+        // If this browser has already rated the course before (e.g. replaying
+        // it), skip straight to the action buttons instead of asking again.
+        if (alreadyRated) {
+          stepRate.style.display = 'none';
+          stepActions.style.display = 'block';
+        }
+        overlay.classList.add('show');
+        console.log('[exl-exit] overlay .show class added, current classes:', overlay.className);
+      }
+
+      function submitRating(value) {
+        console.log('[exl-exit] rating submitted:', value);
+        if (window.supabase && window.SUPABASE_URL) {
+          var client = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+          client.from('course_ratings').insert({ course_slug: COURSE_SLUG, rating: value })
+            .then(function (res) { console.log('[exl-exit] rating insert result:', res); })
+            .catch(function (err) { console.error('[exl-exit] rating insert threw:', err); });
+        } else {
+          console.warn('[exl-exit] supabase not available, rating not sent');
+        }
+        localStorage.setItem(STORAGE_KEY, '1');
+        stepRate.style.display = 'none';
+        stepActions.style.display = 'block';
+      }
+
+      starsWrap.querySelectorAll('.rate-star').forEach(function (btn) {
+        btn.addEventListener('click', function () { submitRating(parseInt(btn.dataset.value, 10)); });
+      });
+
+      // Only trigger: intercept the SCORM API's own Terminate() call directly.
+      // This is exactly what Storyline calls when the learner clicks its built-in
+      // "Exit course" button — deliberately NOT tied to completion_status/success_status,
+      // because this course's timeline marks completion as soon as the final slide
+      // starts playing (not when the learner actually leaves), and the final slide
+      // has its own restart/review options that the overlay would otherwise block.
+      if (window.API_1484_11 && typeof window.API_1484_11.Terminate === 'function') {
+        var originalTerminate = window.API_1484_11.Terminate.bind(window.API_1484_11);
+        window.API_1484_11.Terminate = function (param) {
+          console.log('[exl-exit] Terminate() intercepted, param:', param);
+          var result = originalTerminate(param);
+          showOverlay();
+          return result;
+        };
+        console.log('[exl-exit] Terminate() override installed successfully');
+      } else {
+        console.warn('[exl-exit] could not install Terminate override — API_1484_11 or .Terminate missing');
+      }
+    } catch (err) {
+      console.error('[exl-exit] script error:', err);
+    }
+  })();
+</script>
+
+</body>
+</html>

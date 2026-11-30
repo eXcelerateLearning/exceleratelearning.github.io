@@ -1,0 +1,5 @@
+
+(function() {
+    const data = {"transcripts":[{"name":"captions","cues":[{"start":589,"text":"Well done."},{"start":1990,"text":"This activity is designed to prepare you for the first collaborative session,"},{"start":6469,"text":"during which you will be asked to evaluate 3 proposed scenarios of the case study"},{"start":11779,"text":"addressing antimicrobial resistance in a transboundary river basin in Poland,"},{"start":16870,"text":"the Czech Republic,"},{"start":17909,"text":"and Germany."},{"start":19309,"text":"During the upcoming session,"},{"start":20909,"text":"you will compare the proposed approaches,"},{"start":23590,"text":"considering their respective strengths and limitations."},{"start":26930,"text":"You will be expected to identify which scenario offers the"},{"start":30250,"text":"most appropriate and comprehensive response to the presented case study,"},{"start":34770,"text":"and justify your choice using evidence-based arguments."}]}]};
+    window.globalLoadJsAsset('story_content/5qdtjreeAfp_transcripts.js', JSON.stringify(data));
+})();

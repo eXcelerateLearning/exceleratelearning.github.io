@@ -1,0 +1,5 @@
+
+(function() {
+    const data = {"transcripts":[{"name":"captions","cues":[{"start":289,"text":"The distinction we have covered in this section illustrates"},{"start":3319,"text":"an important principle of modern infectious disease epidemiology."},{"start":8180,"text":"The greatest threat is not always the microorganism itself,"},{"start":12060,"text":"but rather the genetic elements that it carries."},{"start":15539,"text":"These determinants not only spread between bacterial populations,"},{"start":19709,"text":"but also compromise the effectiveness of antimicrobial treatment,"},{"start":23709,"text":"making infections increasingly difficult to manage."},{"start":27350,"text":"In the context of one health,"},{"start":30030,"text":"understanding the emergence,"},{"start":31479,"text":"persistence,"},{"start":32590,"text":"and dissemination of virulence factors and resistance determinants"},{"start":36549,"text":"is essential for developing effective surveillance,"},{"start":39430,"text":"prevention"},{"start":40310,"text":"and control strategies."}]}]};
+    window.globalLoadJsAsset('story_content/6rXPJuWhEkA_transcripts.js', JSON.stringify(data));
+})();
