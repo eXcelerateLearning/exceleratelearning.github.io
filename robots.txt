@@ -7,4 +7,8 @@ Allow: /
 # Don't index local backups (also excluded from the repo via .gitignore — belt and braces)
 Disallow: /_backups/
 
+# Keep raw course players out of search results, so learners always come in
+# through the course page and its sign-up form (learn/<course>/index.html)
+Disallow: /learn/*/course/
+
 Sitemap: https://exceleratelearning.co.uk/sitemap.xml
