@@ -148,7 +148,7 @@
     wrap.innerHTML =
       '<button class="exl-consent-close" type="button" aria-label="Close">\u2715</button>' +
       '<div class="exl-consent-title">Cookies on this site</div>' +
-      '<p>We use a small number of cookies to make this site work. With your permission, we\u2019d also like to set optional analytics cookies to help us understand how the site is used. Read our <a href="cookie-policy.html">Cookie Policy</a>.</p>' +
+      '<p>We use a small number of cookies to make this site work. With your permission, we\u2019d also like to set optional analytics cookies to help us understand how the site is used. Read our <a href="/cookie-policy.html">Cookie Policy</a>.</p>' +
       '<div class="exl-consent-actions">' +
         '<button class="exl-consent-btn primary" type="button" data-action="accept">Accept all</button>' +
         '<button class="exl-consent-btn secondary" type="button" data-action="reject">Reject optional</button>' +

@@ -1936,3 +1936,15 @@ body.cs-modal-open { overflow: hidden; }
   text-transform: uppercase;
   color: rgba(255,255,255,0.4);
 }
+
+/* ── Blog post call-to-action panel (added 2026-12-08) ── */
+.post-cta { margin: 40px 0; padding: 28px 30px; border-radius: 18px; background: linear-gradient(135deg, rgba(255,0,251,0.10), rgba(2,169,235,0.08)); border: 1px solid rgba(255,0,251,0.25); }
+.post-cta-title { font-family: 'Rowdies', cursive; font-size: clamp(20px, 2.2vw, 24px); line-height: 1.3; color: var(--fg1); margin: 0 0 10px; }
+.post-body .post-cta p { margin: 0 0 20px; font-size: 16px; }
+.post-cta-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+.post-body .post-cta a.btn-primary, .post-body .post-cta a.btn-secondary { border-bottom: none; padding: 12px 24px; font-size: 14px; }
+.post-body .post-cta a.btn-primary { color: #fff; }
+.post-body .post-cta a.btn-secondary { color: var(--blue); border: 1.5px solid rgba(2,169,235,0.35); }
+.post-cta.slim { padding: 18px 24px; margin: 32px 0; }
+.post-body .post-cta.slim p { margin: 0; font-size: 15px; }
+@media (max-width: 640px) { .post-cta { padding: 22px 20px; } .post-cta-buttons a { width: 100%; } }
