@@ -69,4 +69,24 @@
   }
 
   window.addEventListener('exl:consent', onConsent);
+
+  // ---- Enquiry tracking (added 2026-12-08) --------------------
+  // window.exlTrack(name, params) sends a GA4 event. gtag only exists
+  // once the visitor has accepted analytics, so nothing is sent
+  // without consent. enquiry.js uses this for "generate_lead".
+  window.exlTrack = function (name, params) {
+    if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+  };
+
+  // Clicks on any email link or the Calendly booking link, every page.
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var href = a.getAttribute('href') || '';
+    if (href.indexOf('mailto:') === 0) {
+      window.exlTrack('email_click', { link_location: window.location.pathname });
+    } else if (href.indexOf('calendly.com') !== -1) {
+      window.exlTrack('calendly_click', { link_location: window.location.pathname });
+    }
+  }, true);
 })();
