@@ -1948,3 +1948,11 @@ body.cs-modal-open { overflow: hidden; }
 .post-cta.slim { padding: 18px 24px; margin: 32px 0; }
 .post-body .post-cta.slim p { margin: 0; font-size: 15px; }
 @media (max-width: 640px) { .post-cta { padding: 22px 20px; } .post-cta-buttons a { width: 100%; } }
+
+/* Ready-made course band (links service pages to /learn/) */
+.ready-band { max-width: 980px; margin: 40px auto 0; padding: 28px 32px; border-radius: 18px; background: linear-gradient(135deg, rgba(255,0,251,0.10), rgba(2,169,235,0.08)); border: 1px solid rgba(255,0,251,0.25); display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; }
+.ready-band-eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--pink); margin-bottom: 6px; }
+.ready-band-title { font-family: 'Rowdies', cursive; font-size: clamp(20px, 2.2vw, 24px); line-height: 1.3; color: var(--fg1); margin: 0 0 8px; }
+.ready-band p { margin: 0; font-size: 15px; color: var(--fg2); line-height: 1.65; }
+.ready-band-buttons { display: flex; flex-direction: column; gap: 10px; }
+@media (max-width: 760px) { .ready-band { grid-template-columns: 1fr; padding: 22px 20px; margin-top: 28px; } .ready-band-buttons a { width: 100%; } }
