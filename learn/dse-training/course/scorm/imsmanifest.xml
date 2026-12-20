@@ -1,0 +1,494 @@
+<?xml version="1.0" standalone="no" ?>
+<manifest
+  identifier="eTlw68vb-Yv33p9vOignDMfJA4N6YQirJik9UGZy"
+  version="1.3"
+  xmlns="http://www.imsglobal.org/xsd/imscp_v1p1"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xmlns:adlcp="http://www.adlnet.org/xsd/adlcp_v1p3"
+  xmlns:adlseq="http://www.adlnet.org/xsd/adlseq_v1p3"
+  xmlns:adlnav="http://www.adlnet.org/xsd/adlnav_v1p3"
+  xmlns:imsss="http://www.imsglobal.org/xsd/imsss"
+  xsi:schemaLocation="http://www.imsglobal.org/xsd/imscp_v1p1 imscp_v1p1.xsd
+                      http://www.adlnet.org/xsd/adlcp_v1p3 adlcp_v1p3.xsd
+                      http://www.adlnet.org/xsd/adlseq_v1p3 adlseq_v1p3.xsd
+                      http://www.adlnet.org/xsd/adlnav_v1p3 adlnav_v1p3.xsd
+                      http://www.imsglobal.org/xsd/imsss imsss_v1p0.xsd"
+>
+  <metadata>
+    <schema>ADL SCORM</schema>
+    <schemaversion>2004 4th Edition</schemaversion>
+    <adlcp:location>metadata.xml</adlcp:location>
+  </metadata>
+  <organizations default="B0">
+    <organization identifier="B0" adlseq:objectivesGlobalToSystem="false">
+      <title>DSE: Working Safely with Screens</title>
+      <item identifier="i1" identifierref="r1" isvisible="true">
+        <title>DSE: Working Safely with Screens</title>
+        <adlcp:dataFromLMS>dataFromLMS</adlcp:dataFromLMS>
+        
+        <imsss:sequencing>
+          <imsss:deliveryControls tracked="true" completionSetByContent="true" objectiveSetByContent="true" />
+        </imsss:sequencing>
+      </item>
+      <metadata>
+        <adlcp:location>metadata.xml</adlcp:location>
+      </metadata>
+      <imsss:sequencing>
+        <imsss:controlMode choice="true" flow="true" />
+      </imsss:sequencing>
+    </organization>
+  </organizations>
+  <resources>
+    <resource identifier="r1" type="webcontent" adlcp:scormType="sco" href="scormdriver/indexAPI.html">
+      
+        <file href="scormcontent/lib/sandbox/sandbox.html" />
+      
+        <file href="scormcontent/lib/sandbox/7da31c8f.js" />
+      
+        <file href="scormcontent/lib/sandbox/4adfab46.css" />
+      
+        <file href="scormcontent/lib/mondrian/entry.js" />
+      
+        <file href="scormcontent/lib/ai-scenario/entry.js" />
+      
+        <file href="scormcontent/lib/learn_dist/entry.js" />
+      
+        <file href="scormcontent/lib/ai-scenario/57960b97.js" />
+      
+        <file href="scormcontent/lib/mondrian/67ca90d9.js" />
+      
+        <file href="scormcontent/lib/ai-scenario/841684f2.js" />
+      
+        <file href="scormcontent/lib/mondrian/696a7ebe.js" />
+      
+        <file href="scormcontent/lib/ai-scenario/6237cfa3.js" />
+      
+        <file href="scormcontent/lib/ai-scenario/312c66b0.js" />
+      
+        <file href="scormcontent/lib/learn_dist/9b1f8619.js" />
+      
+        <file href="scormcontent/lib/ai-scenario/5e51779a.js" />
+      
+        <file href="scormcontent/lib/learn_dist/9b7d6e9a.css" />
+      
+        <file href="scormcontent/lib/learn_dist/cfcf292d.js" />
+      
+        <file href="scormcontent/lib/ai-scenario/c4a62a30.js" />
+      
+        <file href="scormcontent/lib/mondrian/37514259.js" />
+      
+        <file href="scormcontent/lib/ai-scenario/9139208e.js" />
+      
+        <file href="scormcontent/lib/mondrian/ae66c3ec.js" />
+      
+        <file href="scormcontent/lib/mondrian/3868877e.js" />
+      
+        <file href="scormcontent/lib/mondrian/5d56aa22.js" />
+      
+        <file href="scormcontent/lib/rise/84731904.js" />
+      
+        <file href="scormcontent/lib/rise/dff4e2dd.css" />
+      
+        <file href="scormcontent/lib/rise/82533b70.js" />
+      
+        <file href="scormcontent/lib/rise/3ddc1baf.css" />
+      
+        <file href="scormcontent/lib/rise/9cc6df19.js" />
+      
+        <file href="scormcontent/lib/rise/9aede266.ttf" />
+      
+        <file href="scormcontent/lib/rise/bff47411.woff" />
+      
+        <file href="scormcontent/lib/rise/bd22f14a.js" />
+      
+        <file href="scormcontent/lib/rise/92a687bc.js" />
+      
+        <file href="scormcontent/lib/rise/293fe2d6.js" />
+      
+        <file href="scormcontent/lib/rise/a92a71a0.js" />
+      
+        <file href="scormcontent/lib/rise/666b9e7c.js" />
+      
+        <file href="scormcontent/lib/rise/2898a387.js" />
+      
+        <file href="scormcontent/lib/rise/076ea487.js" />
+      
+        <file href="scormcontent/lib/rise/769d5f71.js" />
+      
+        <file href="scormcontent/lib/rise/069d6516.js" />
+      
+        <file href="scormcontent/lib/rise/b1cca425.js" />
+      
+        <file href="scormcontent/lib/rise/4c910333.js" />
+      
+        <file href="scormcontent/lib/rise/fbaeb7b1.js" />
+      
+        <file href="scormcontent/lib/rise/1a7e8a87.js" />
+      
+        <file href="scormcontent/lib/rise/a0183a5c.js" />
+      
+        <file href="scormcontent/lib/rise/4d09d8de.js" />
+      
+        <file href="scormcontent/lib/rise/f296322d.js" />
+      
+        <file href="scormcontent/lib/rise/6fa54187.js" />
+      
+        <file href="scormdriver/driverOptions.js" />
+      
+        <file href="scormdriver/indexAPI.html" />
+      
+        <file href="scormdriver/goodbye.html" />
+      
+        <file href="scormcontent/index.html" />
+      
+        <file href="scormdriver/lib/dist/75b507a5.js" />
+      
+        <file href="scormcontent/lib/dist/efe07b98.js" />
+      
+        <file href="scormcontent/assets/CebTvtsVmRvM6oIjSvdTMiEOst.png" />
+      
+        <file href="scormcontent/assets/ElevenLabs_image_seedream-.jpg" />
+      
+        <file href="scormcontent/assets/Midland_Bank_Newquay_Cornw.jpg" />
+      
+        <file href="scormcontent/assets/ElevenLabs_image_seedream--1.jpg" />
+      
+        <file href="scormcontent/assets/ElevenLabs_image_seedream--2.jpg" />
+      
+        <file href="scormdriver/scormdriver.js" />
+      
+        <file href="scormcontent/assets/ElevenLabs_image_seedream--3.jpg" />
+      
+        <file href="scormdriver/lms-interface.js" />
+      
+        <file href="scormdriver/browsersniff.js" />
+      
+        <file href="scormcontent/assets/ElevenLabs_image_seedream--4.jpg" />
+      
+        <file href="scormdriver/blank.html" />
+      
+        <file href="scormcontent/assets/ElevenLabs_image_seedream--5.jpg" />
+      
+        <file href="scormdriver/AICCComm.html" />
+      
+        <file href="scormcontent/assets/ElevenLabs_image_seedream--6.jpg" />
+      
+        <file href="scormdriver/auto-scripts/AutoBookmark.js" />
+      
+        <file href="scormcontent/assets/DSE_IMG-PICK-1.jpg" />
+      
+        <file href="scormcontent/assets/DSE_IMG-PICK-2.jpg" />
+      
+        <file href="scormdriver/auto-scripts/AutoCompleteSCO.js" />
+      
+        <file href="scormdriver/auto-scripts/CourseExit.js" />
+      
+        <file href="scormcontent/assets/DSE_IMG-EYE-2.jpg" />
+      
+        <file href="scormcontent/assets/DSE_IMG-08b.jpg" />
+      
+        <file href="scormcontent/assets/ElevenLabs_2026-12-03T09_2.mp3" />
+      
+        <file href="scormcontent/assets/ElevenLabs_2026-12-03T14_0.mp3" />
+      
+        <file href="scormcontent/assets/DSE_IMG-08a.jpg" />
+      
+        <file href="scormcontent/assets/ElevenLabs_image_seedream--7.jpg" />
+      
+        <file href="scormcontent/assets/DSE_IMG-08c.jpg" />
+      
+        <file href="scormcontent/assets/DSE_IMG-09b.jpg" />
+      
+        <file href="scormcontent/assets/DSE_IMG-EYE-3.jpg" />
+      
+        <file href="scormcontent/assets/ElevenLabs_2026-12-20T16_0.mp3" />
+      
+        <file href="scormcontent/assets/ElevenLabs_2026-12-02T23_0.mp3" />
+      
+        <file href="scormcontent/assets/DSE_IMG-08d.jpg" />
+      
+        <file href="scormcontent/assets/DSE_IMG-09e.jpg" />
+      
+        <file href="scormcontent/assets/DSE_IMG-09d.jpg" />
+      
+        <file href="scormcontent/assets/ElevenLabs_2026-12-02T22_3.mp3" />
+      
+        <file href="scormcontent/assets/DSE_IMG-09c.jpg" />
+      
+        <file href="scormcontent/assets/ElevenLabs_image_seedream--8.jpg" />
+      
+        <file href="scormcontent/assets/DSE_AUD_L4_WhatsInThisLess.mp3" />
+      
+        <file href="scormcontent/assets/ElevenLabs_2026-12-03T14_2.mp3" />
+      
+        <file href="scormcontent/assets/ElevenLabs_2026-12-03T14_2-1.mp3" />
+      
+        <file href="scormcontent/assets/DSE_AUD_06_SpotItEarly_v2.mp3" />
+      
+        <file href="scormcontent/assets/DSE_AUD_11_Summary_v2.mp3" />
+      
+        <file href="scormcontent/assets/DSE_AUD_08_ReportIt_v2.mp3" />
+      
+        <file href="scormcontent/assets/DSE_IMG-09a.jpg" />
+      
+        <file href="scormcontent/assets/X-_DSE_VID_01_Welcome_1080.mp4" />
+      
+        <file href="scormcontent/assets/ai-captions-1796250236244.vtt" />
+      
+        <file href="scormcontent/lib/fonts/Lato2-Bold.woff" />
+      
+        <file href="scormcontent/assets/DSE_AUD_L5_WhatsInThisLess.mp3" />
+      
+        <file href="scormcontent/lib/fonts/Lato2-Regular.woff" />
+      
+        <file href="scormcontent/assets/DSE_AUD_07_Pickford.mp3" />
+      
+        <file href="scormcontent/assets/DSE_AUD_10_WayOfWorking.mp3" />
+      
+        <file href="scormcontent/assets/DSE_Handout.pdf" />
+      
+        <file href="scormcontent/assets/ai-captions-1797768443127.vtt" />
+      
+        <file href="scormcontent/lib/fonts/Lato2-Italic.woff" />
+      
+        <file href="scormcontent/lib/fonts/Lato2-Light.woff" />
+      
+        <file href="scormcontent/lib/fonts/OpenSans-Regular.woff" />
+      
+        <file href="scormcontent/lib/fonts/Lato2-Black.woff" />
+      
+        <file href="scormcontent/lib/fonts/OpenSans-Light.woff" />
+      
+        <file href="scormcontent/lib/fonts/OpenSans-Bold.woff" />
+      
+        <file href="scormcontent/assets/ElevenLabs_2026-12-03T14_1.mp3" />
+      
+        <file href="scormcontent/assets/DSE_AUD_09_EyeTest_v2.mp3" />
+      
+        <file href="scormcontent/lib/fonts/OpenSans-Italic.woff" />
+      
+        <file href="scormcontent/lib/fonts/nLYXbrleuDjUtxt_.woff" />
+      
+        <file href="scormcontent/assets/5b09408f-9f6c-453e-843b-0eaeb54ea64f/images/IMG-14a.jpg" />
+      
+        <file href="scormcontent/assets/X-_DSE_VID_02_Close_1080p.mp4" />
+      
+        <file href="scormcontent/assets/e60a2943-5111-4fc5-be82-5a8be4194005/images/IMG-06a.jpg" />
+      
+        <file href="scormcontent/assets/0eefdbe7-d0e5-43fd-ada1-2fffbde2e0b1/images/IMG-01.jpg" />
+      
+        <file href="scormcontent/assets/f8b7d6db-9a74-461e-87dc-b2feca2844d3/images/IMG-07.jpg" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HD-1030E.webp" />
+      
+        <file href="scormcontent/assets/5b09408f-9f6c-453e-843b-0eaeb54ea64f/images/IMG-14b.jpg" />
+      
+        <file href="scormcontent/assets/e60a2943-5111-4fc5-be82-5a8be4194005/images/IMG-06b.jpg" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HD-1030G.webp" />
+      
+        <file href="scormcontent/assets/0eefdbe7-d0e5-43fd-ada1-2fffbde2e0b1/images/IMG-02.jpg" />
+      
+        <file href="scormcontent/assets/f8b7d6db-9a74-461e-87dc-b2feca2844d3/index.html" />
+      
+        <file href="scormcontent/assets/5b09408f-9f6c-453e-843b-0eaeb54ea64f/images/IMG-14c.jpg" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HD-1030P.webp" />
+      
+        <file href="scormcontent/assets/0eefdbe7-d0e5-43fd-ada1-2fffbde2e0b1/images/IMG-03.jpg" />
+      
+        <file href="scormcontent/assets/5b09408f-9f6c-453e-843b-0eaeb54ea64f/images/IMG-14d.jpg" />
+      
+        <file href="scormcontent/assets/e60a2943-5111-4fc5-be82-5a8be4194005/images/IMG-06c.jpg" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HD-1230E.webp" />
+      
+        <file href="scormcontent/assets/0eefdbe7-d0e5-43fd-ada1-2fffbde2e0b1/images/IMG-04.jpg" />
+      
+        <file href="scormcontent/assets/5b09408f-9f6c-453e-843b-0eaeb54ea64f/images/IMG-14e.jpg" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HD-1230G.webp" />
+      
+        <file href="scormcontent/assets/0eefdbe7-d0e5-43fd-ada1-2fffbde2e0b1/index.html" />
+      
+        <file href="scormcontent/assets/e60a2943-5111-4fc5-be82-5a8be4194005/images/IMG-06d.jpg" />
+      
+        <file href="scormcontent/assets/5b09408f-9f6c-453e-843b-0eaeb54ea64f/images/IMG-14f.jpg" />
+      
+        <file href="scormcontent/assets/e60a2943-5111-4fc5-be82-5a8be4194005/index.html" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HD-1230P.webp" />
+      
+        <file href="scormcontent/assets/5b09408f-9f6c-453e-843b-0eaeb54ea64f/index.html" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HD-1400E.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HD-1400G.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HD-1400P.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HD-1530E.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HD-1530G.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HD-1530P.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HD-END-G.webp" />
+      
+        <file href="scormcontent/assets/X-_DSE_VID_01_Welcome_1080.jpg" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HD-END-P.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HD-S0.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HD-S1.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HD-S2.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HD-S3.webp" />
+      
+        <file href="scormcontent/assets/X-_DSE_VID_02_Close_1080p.jpg" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HD-S4.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HD-S5.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HD-S6.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HM-1030C.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HM-1030E.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HM-1030G.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HM-1030P.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HM-1230E.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HM-1230G.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HM-1230P.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HM-1400C.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HM-1400E.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HM-1400G.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HM-1400P.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HM-1530E.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HM-1530G.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HM-1530P.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HM-END-G.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HM-END-P.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HM-S0.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HM-S1.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HM-S2.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HM-S3.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HM-S4.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HM-S5.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-HM-S6.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-MB-1030E.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-MB-1030G.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-MB-1030P.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-MB-1230E.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-MB-1230G.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-MB-1230P.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-MB-1400E.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-MB-1400G.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-MB-1400P.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-MB-1530E.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-MB-1530G.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-MB-1530P.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-MB-END-G.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-MB-END-P.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-MB-S0.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-MB-S1.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-MB-S2.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-MB-S3.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-MB-S4.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-MB-S5.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-MB-S6.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-OF-1030E.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-OF-1030G.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-OF-1030P.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-OF-1230E.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-OF-1230G.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-OF-1230P.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-OF-1400E.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-OF-1400G.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-OF-1400P.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-OF-1530E.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-OF-1530G.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-OF-1530P.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-OF-END-G.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-OF-END-P.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-OF-S0.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-OF-S1.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-OF-S2.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-OF-S3.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-OF-S4.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-OF-S5.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/images/DD-OF-S6.webp" />
+      
+        <file href="scormcontent/assets/71004df5-ff57-4452-af0a-93639c7d0e7e/index.html" />
+      
+        <file href="scormcontent/runtime-data.js" />
+      
+    </resource>
+  </resources>
+</manifest>

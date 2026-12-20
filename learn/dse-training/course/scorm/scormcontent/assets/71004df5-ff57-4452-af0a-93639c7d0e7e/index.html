@@ -1,0 +1,303 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Desk Day</title><style>/* ===== BRAND TOKENS: the only place colours live. White-label = edit these two lines. ===== */
+:root{--primary:#FF00FB;--secondary:#02A9EB;
+--navy:#16162A;--ink:#16162A;--paper:#FFFFFF;--soft:#F4F4F8;--line:#C9C9D6;--ok:#1E7F72;--focus:#02A9EB}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:transparent}
+body{font-family:"Open Sans",Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.55;font-size:17px}
+.wrap{max-width:860px;margin:0 auto;padding:8px 4px 16px}
+h2,h3{font-family:Rowdies,"Open Sans",Arial,sans-serif;font-weight:700;line-height:1.25;margin:0 0 8px}
+h2{font-size:22px}h3{font-size:19px}
+button{font:inherit;min-height:48px;min-width:48px;padding:10px 18px;border-radius:12px;border:2px solid var(--navy);background:var(--paper);color:var(--navy);cursor:pointer;text-align:left}
+button:hover{background:var(--soft)}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.btn-main{background:var(--navy);color:#fff}.btn-main:hover{background:#2a2a48}
+.band{background:var(--navy);color:#fff;border-radius:14px;padding:18px 20px}
+.band .accent{color:var(--primary)}
+.panel{border:2px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--paper)}
+.feedback{border-left:6px solid var(--primary);background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:12px}
+.feedback.good{border-left-color:var(--ok)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:600px){.grid2{grid-template-columns:1fr}body{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+[hidden]{display:none!important}
+
+.hdr{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:10px}
+.time{font-family:Rowdies,"Open Sans",sans-serif;font-weight:700;font-size:22px;background:var(--navy);color:#fff;border-radius:10px;padding:6px 14px;min-width:92px;text-align:center}
+.meters{display:flex;gap:12px;flex-wrap:wrap;flex:1 1 320px}
+.meter{flex:1 1 110px;font-size:14px}.meter b{font-weight:700}
+.meter .bar{height:10px;background:var(--soft);border:1px solid var(--line);border-radius:6px;overflow:hidden;margin-top:3px}
+.meter .fill{height:100%;background:var(--navy);transition:width .6s ease}
+.meter.w .fill{background:var(--ok)}.meter.c .fill{background:var(--secondary)}
+.ctl{display:flex;gap:8px;flex-wrap:wrap}
+.small{font-size:15px;padding:6px 12px;min-height:44px}
+.scene{position:relative;border-radius:14px;overflow:hidden;border:2px solid var(--line);background:var(--soft);aspect-ratio:16/9}
+.scene .layer{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .6s ease;transform-origin:50% 45%}
+.scene .layer.on{opacity:1;animation:drift 20s ease-in-out infinite alternate}
+@keyframes drift{from{transform:scale(1)}to{transform:scale(1.03)}}
+.paused .scene .layer.on{animation-play-state:paused}
+.ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;text-align:center;padding:20px;
+ background:repeating-linear-gradient(45deg,var(--soft),var(--soft) 14px,#ECECF2 14px,#ECECF2 28px);color:var(--ink)}
+.ph b{font-family:Rowdies,"Open Sans",sans-serif;font-size:20px}.ph span{font-size:15px;max-width:520px}
+.ph code{font-size:14px;background:#fff;border:1px solid var(--line);border-radius:6px;padding:2px 8px}
+.act{margin-top:12px}.act .lead{font-weight:700;margin:0 0 6px}
+.opts{display:grid;gap:10px;margin-top:10px}
+.opt{width:100%}.opt[disabled]{opacity:.55;cursor:default}
+.prog{font-size:14px;margin:0 0 4px}
+.tk{margin:10px 0 0;padding-left:20px}.tk li{margin:4px 0}
+.res{margin-bottom:12px}.res h3{margin-bottom:6px}
+.pick{margin-bottom:10px}
+</style></head><body><div class="wrap" id="root">
+<div class="hdr"><div class="time" id="time" aria-label="Time 08:00">08:00</div>
+<div class="meters" id="meters" hidden>
+<div class="meter w"><span>Wellbeing <b id="mw">50</b></span><div class="bar"><div class="fill" id="fw" style="width:50%"></div></div></div>
+<div class="meter o"><span>Output <b id="mo">50</b></span><div class="bar"><div class="fill" id="fo" style="width:50%"></div></div></div>
+<div class="meter c"><span>Compliance <b id="mc">50</b></span><div class="bar"><div class="fill" id="fc" style="width:50%"></div></div></div></div>
+<div class="ctl"><button class="small" id="chg" aria-expanded="false">Change role</button><button class="small" id="pause">Pause motion</button></div></div>
+<div class="row pick" id="pick" hidden></div>
+<div class="scene" id="scene"></div>
+<div class="act" id="act" aria-live="off"></div>
+<p id="live" class="sr" aria-live="polite"></p><p id="alert" class="sr" role="alert"></p></div>
+<script>/* ===== Shared library: role store, completion, announcements. No audio, no external requests. ===== */
+var ROLE_KEY='dse_role';
+var ROLES={office:'Office-based',home:'Home or hybrid',hotdesk:'Hot-desker',mobile:'Mobile worker'};
+function getRole(){try{var r=localStorage.getItem(ROLE_KEY);return ROLES[r]?r:null}catch(e){return null}}
+function setRole(r){try{localStorage.setItem(ROLE_KEY,r);return true}catch(e){return false}}
+function onRoleChange(fn){var last=getRole();function c(){var r=getRole();if(r!==last){last=r;fn(r)}}
+ window.addEventListener('storage',function(e){if(e.key===ROLE_KEY)c()});window.addEventListener('focus',c);
+ document.addEventListener('visibilitychange',c);window.addEventListener('pageshow',c);setInterval(c,1500)}
+var _done=false;function complete(){if(_done)return;_done=true;try{window.parent.postMessage({type:'complete'},'*')}catch(e){}}
+function say(t,assertive){var el=document.getElementById(assertive?'alert':'live');if(!el)return;el.textContent='';setTimeout(function(){el.textContent=t},50)}
+function img(src,alt,cls){var i=document.createElement('img');i.src=src;i.alt=alt||'';if(cls)i.className=cls;i.onerror=function(){i.style.display='none'};return i}
+
+/* ===================== CONTENT (all on-screen copy, from the Course Content) ===================== */
+var SAVE_KEY='dse_deskday';
+var UI={start:'Start my day',fixPrompt:'Choose the best fix.',wrong:'Not quite. Have another go.',fixed:'Desk fixed. Now let\'s see how the day goes.',
+resume:'Pick up your day at ',again:'Start the day again',change:'Change role',pause:'Pause motion',play:'Play motion'};
+function F(key,label,problem,opts,right,wrong,hot){return{key:key,label:label,problem:problem,opts:opts,right:right,wrong:wrong,hot:hot}}
+function S(t,ev,props,opts){return{t:t,ev:ev,props:props,opts:opts}}
+function O(t,d,r,after){return{t:t,d:d,r:r,after:after||[]}}
+var ROLE_DATA={
+office:{scene:'Office desk',fixes:[
+F('screen','Screen','The screen is too low and too far away.',['Raise it so the top is level with your eyes, about an arm\'s length away','Tilt it back','Lean in closer'],'Good. Top of the screen level with your eyes, about an arm\'s length away. Your neck can relax.','Tilting or leaning just moves the strain somewhere else. Raise the screen and set it back.',[560,190]),
+F('chair','Chair','The seat is too low for the desk.',['Raise the seat until your keyboard sits just below elbow height','Leave it and reach up','Perch on the front edge'],'That\'s it. Seat raised, thighs supported, and your keyboard just below elbow height.','Reaching up or perching tires your shoulders and back. Adjust the seat so the desk comes to you.',[200,320]),
+F('back','Back support','You\'re sitting forward, away from the backrest.',['Sit back and set the backrest to support your lower back','Sit forward, away from the backrest','Put your coat over the back'],'Better. Your lower back is supported, so your muscles don\'t have to hold you up all day.','Your back needs support, not a gap. Sit back and adjust the backrest.',[158,230]),
+F('feet','Feet','Your feet are tucked under the chair.',['Feet flat on the floor, or on a footrest','Tuck them under the chair','Leave them dangling'],'Good. Feet flat and supported. Your legs stop doing the work your chair should.','Dangling or tucked feet pull on your legs and back. Get them flat, or ask for a footrest.',[262,362]),
+F('kbm','Keyboard and mouse','The keyboard and mouse are at the back of the desk.',['Bring them in front of you, mouse in line with your elbow','Leave them at the back of the desk','Put the mouse out to the side'],'That\'s it. Keyboard central, mouse in line with your elbow. No stretching, no twisting.','Reaching for them all day strains your shoulders. Bring them in close and central.',[470,262]),
+F('glare','Glare','Sunlight from the window is glaring on the screen.',['Close the blind or angle the screen side-on to the window','Turn the brightness right up','Squint and carry on'],'Much better. No glare, so your eyes aren\'t fighting the screen.','Brightness and squinting don\'t beat glare. Deal with the light source instead.',[600,120])],
+stages:[
+S('10:30','You\'re back from coffee. Someone\'s moved your monitor, and there\'s a pile of paperwork on your keyboard.',['moved','paper'],[
+O('Move the paperwork and reset the monitor before carrying on.',[5,-2,10],'Two minutes well spent. Your set-up is back where it should be, so the rest of the morning won\'t cost you.'),
+O('Work around it. You\'ll sort it later.',[-10,5,-10],'You got straight back to it, but you\'re peering past the paperwork at a screen that\'s in the wrong place. Later rarely comes.',['moved','paper']),
+O('Log a request with facilities and wait.',[0,-10,5],'Reporting things is good, but this one\'s yours to fix in two minutes. Waiting just cost you the morning.',['moved','paper'])]),
+S('12:30','It\'s been a busy morning. Lunch is calling, but so is your inbox.',['lunch'],[
+O('Step away from the desk for thirty minutes.',[10,-3,10],'A proper break. You come back fresher, and your eyes and back get a real rest.'),
+O('Eat at the desk and keep going.',[-10,8,-10],'You cleared some emails, but your body hasn\'t moved since half past ten. That catches up with you.',['lunch']),
+O('Take a quick ten-minute walk, then get back to it.',[6,3,6],'Short and sharp. A change of activity is exactly what you need, and the inbox survived.')]),
+S('14:00','You\'ve got a ninety-minute call coming up.',['ring'],[
+O('Use a headset, and stand or move for part of it.',[8,5,8],'Good thinking. A call is a natural change of activity. Standing for part of it gives your back a break too.',['headset']),
+O('Cradle the desk phone on your shoulder.',[-12,2,-10],'Ninety minutes with your neck bent to one side. You\'ll feel that tomorrow.',['phone','ache:neck']),
+O('Sit with a headset for the first half, then stand.',[5,5,5],'A decent balance. Any change of position helps.',['headset'])]),
+S('15:30','Your wrist is aching, and your eyes feel tired.',['ache:wrist'],[
+O('Push on. You\'re nearly done for the day.',[-15,5,-15],'This is how small aches become big problems. Pain is your body asking for a change.',['ache:wrist']),
+O('Stretch, adjust your set-up, and keep an eye on it.',[5,0,3],'Better than ignoring it. But if it keeps coming back, it\'s time to tell someone.'),
+O('Tell your line manager, and ask for a fresh assessment and an eye test.',[10,-2,15],'Right call. Reporting discomfort triggers a fresh assessment, and your employer has to arrange an eye test if you ask.',['note:Assessment and eye test requested'])])]},
+home:{scene:'Kitchen table at home',fixes:[
+F('laptop','Laptop','The laptop is flat on the table, so you\'re looking down.',['Raise it on a riser or books and add a separate keyboard and mouse','Leave it flat and look down','Tilt the screen back'],'That\'s the fix. Screen raised to eye level, with a separate keyboard and mouse. A laptop on its own isn\'t built for a full day.','A flat laptop keeps your head bent all day. Raise the screen and use a separate keyboard and mouse.',[470,215]),
+F('cushion','Chair','The kitchen chair is too low and gives your back no support.',['Add a firm cushion for height and your lower back','Swap to the sofa','Sit on the edge'],'Good. A cushion can do a lot. Height and lower back support, sorted.','The sofa and the edge of a chair both leave your back unsupported. Add a cushion instead.',[175,280]),
+F('window','Window','Sunlight from the window behind you is glaring on your screen.',['Lower the blind, or turn the table so the window is to your side','Turn the screen brightness right up','Close the curtains and sit in the dark'],'Much better. No glare, so your eyes aren\'t fighting the screen.','Brightness won\'t beat glare, and a dark room isn\'t the answer. Lower the blind or move the table.',[600,120]),
+F('feet','Feet','Your feet are hooked round the chair legs.',['Feet flat on the floor, or on a sturdy box','Keep them hooked round the chair legs','Tuck them under the chair'],'Good. Feet flat and supported take the strain off your legs and back.','Hooked or tucked feet pull on your back. Get them flat and supported.',[270,355]),
+F('clutter','Clutter','Mugs and post crowd the space in front of you.',['Clear space so the keyboard and mouse sit in front of you','Work around the clutter','Put the mouse on your knee'],'That\'s it. Space in front of you means no reaching and no twisting.','Working around clutter means reaching and twisting all day. Clear the space.',[370,255]),
+F('ask','What\'s missing','You don\'t have everything you need at home.',['Tell your employer what you need and ask for a home workstation assessment','Buy everything yourself and say nothing','Make do'],'Right call. Your employer must assess your home set-up, and if you need equipment they can\'t charge you for it.','Your employer should be part of this. Ask for an assessment of your home set-up and tell them what you need.',[90,150])],
+stages:[
+S('10:30','You\'re back from making a coffee. The family\'s spread across the kitchen table, and the sofa looks very tempting.',['mess','sofa'],[
+O('Clear your space and set up properly at the table again.',[5,-2,10],'Worth the two minutes. Your riser, keyboard and cushion are back where they work.',['sofa']),
+O('Laptop on your knees on the sofa, just for this morning.',[-12,3,-12],'Comfortable for ten minutes. After that, your neck is bent and your back\'s unsupported.',['sofa','mess','ache:neck']),
+O('Stand at the kitchen counter with the laptop flat.',[-3,2,-5],'A change of position helps, but a flat laptop still has you looking down.',['mess'])]),
+S('12:30','It\'s lunchtime. There\'s a pile of work, and nobody can see whether you take a break.',['lunch'],[
+O('Get outside for twenty minutes.',[10,-3,8],'Fresh air and a proper move. Working from home makes breaks easy to skip, and you didn\'t.'),
+O('Work through it at the table.',[-10,8,-10],'At home, nobody nudges you to stop. That\'s exactly why you have to.',['lunch']),
+O('Eat away from the laptop, then back in fifteen minutes.',[6,3,6],'Short, but real. Your eyes and back got the break they needed.')]),
+S('14:00','A ninety-minute video call is coming up.',['ring'],[
+O('Laptop on the riser, headset on, and stand for part of it.',[8,5,8],'Camera at eye level, screen where it should be, and you moved. That\'s a good call in every sense.',['headset']),
+O('Take it on the sofa with the laptop on your lap.',[-12,2,-10],'Everyone gets a great view up your nose, and your neck pays for it.',['sofa','ache:neck']),
+O('Stay at the table, but leave the laptop flat.',[-5,4,-5],'You\'re at the table, which helps. But the screen\'s too low, so you\'re looking down for ninety minutes.',['flat'])]),
+S('15:30','Your neck\'s stiff after this morning on the sofa.',['ache:neck'],[
+O('Push on. You\'re nearly done for the day.',[-15,5,-15],'Pushing through pain at home is still pushing through pain. It won\'t fix itself.',['ache:neck']),
+O('Stretch, adjust your set-up, and keep an eye on it.',[5,0,3],'A good start. If it keeps happening, tell your employer.'),
+O('Tell your line manager, and ask for an assessment of your home set-up.',[10,-2,15],'Right call. Your home workstation is covered too, and reporting discomfort means it gets looked at properly.',['note:Home assessment requested'])])]},
+hotdesk:{scene:'Shared desk in an open-plan office',fixes:[
+F('chair','Chair','The chair is still set for the last person.',['Adjust the height and backrest for you','Use it as the last person left it','Swap chairs with the next desk'],'Good. Every chair needs setting for whoever\'s sitting in it. Today, that\'s you.','The last person\'s settings fit the last person. Take thirty seconds to adjust it for you.',[175,290]),
+F('screen','Screen','The monitor is pushed off to one side.',['Pull the monitor arm in front of you, top level with your eyes','Leave it to the side and turn your head','Use only the laptop screen'],'That\'s it. Screen straight in front, top level with your eyes.','Turning your head all day strains your neck. Bring the screen in front of you.',[590,170]),
+F('laptop','Laptop','Your laptop is out on its own, not docked.',['Dock it and use the monitor, keyboard and mouse','Work on the laptop alone','Prop it on a notepad'],'Good. Docked, so you get a proper screen, keyboard and mouse.','A laptop on its own leaves you looking down all day. Dock it and use the full set-up.',[400,250]),
+F('lamp','Lamp glare','The desk lamp is reflecting off the screen.',['Move or angle the desk lamp off the screen','Turn the screen brightness up','Ignore it'],'Better. No reflection, so your eyes can relax.','Glare doesn\'t go away by ignoring it. Move the light.',[520,140]),
+F('kbm','Keyboard and mouse','The keyboard is at the far edge of the desk.',['Bring them in front of you, mouse in line with your elbow','Leave the keyboard at the desk edge','Use the laptop trackpad'],'That\'s it. Central keyboard, mouse in line with your elbow.','Reaching or hunching over a trackpad adds strain. Bring the keyboard and mouse in close.',[480,262]),
+F('feet','Feet','Your feet don\'t reach the floor properly.',['Feet flat on the floor, or grab a footrest','Tuck them under','Leave them dangling'],'Good. Two minutes, and this desk is yours. Do the same check at every new desk.','Get your feet flat and supported. If the desk has a footrest, use it.',[270,355])],
+stages:[
+S('10:30','Back from coffee, and someone\'s taken your desk. You\'ll need another one.',['away','coat'],[
+O('Find a new desk and do the two-minute set-up check again.',[5,-2,10],'Exactly right. New desk, quick check. It\'s become a habit.'),
+O('Sit down and start. You\'ll adjust it later.',[-10,5,-10],'Later usually means never. You\'re working in someone else\'s set-up again.',['unset']),
+O('Perch on a break-out sofa with the laptop.',[-8,3,-8],'Fine for five minutes, not for a morning. No support and a screen far too low.',['sofa','unset'])]),
+S('12:30','Lunchtime. If you leave the desk, someone might take it.',['lunch'],[
+O('Book the desk for the afternoon, if your workplace lets you, and take a proper break.',[10,0,10],'Best of both. Your desk\'s waiting and you\'ve had a real break.',['note:Desk booked: 13:00 to 17:00']),
+O('Eat at the desk to keep it.',[-10,6,-8],'You kept the desk, but your body hasn\'t had a break all morning.',['lunch']),
+O('Take the break and accept you may need a new desk.',[8,-2,8],'Good priorities. A two-minute check at a new desk is a small price for a proper break.')]),
+S('14:00','A ninety-minute call, and you\'re in a busy open area.',['ring'],[
+O('Book a quiet room, use a headset, and stand for part of it.',[8,5,8],'Quieter, better posture, and a change of position. Good call.',['headset']),
+O('Stay hunched at the open desk over the laptop speakers.',[-8,0,-8],'Leaning in to hear for ninety minutes is hard on your neck and back.',['ache:neck']),
+O('Take it on your phone while walking around the floor.',[3,2,2],'Moving is good, but you can\'t take notes properly. A mixed result.',['phone'])]),
+S('15:30','Your shoulder\'s sore after a week of different desks.',['ache:shoulder'],[
+O('Push on. You\'re nearly done for the day.',[-15,5,-15],'A sore shoulder after a week of desks is a signal, not a nuisance.',['ache:shoulder']),
+O('Stretch, adjust your set-up, and keep an eye on it.',[5,0,3],'Helpful today. If it keeps coming back, your set-up checks aren\'t enough on their own.'),
+O('Tell your line manager, and ask for a workstation assessment.',[10,-2,15],'Right call. Reporting discomfort triggers a fresh assessment, and hot-desking set-ups get looked at too.',['note:Assessment requested'])])]},
+mobile:{scene:'Working on the move',fixes:[
+F('seat','Where you sit','You\'re in the driver\'s seat with the laptop on the steering wheel.',['Move out of the driver\'s seat to somewhere with space, or find a table','Work in the driver\'s seat with the laptop on the wheel','Balance it on your knees'],'Good. The driver\'s seat isn\'t a workstation. More space means a better posture.','The steering wheel and your knees both force a hunched posture. Find more space.',[330,215]),
+F('glare','Glare','The sun is glaring on your screen.',['Angle the screen away from the sun, or find shade','Turn brightness right up','Squint'],'Better. No glare, so your eyes aren\'t working overtime.','Brightness and squinting don\'t beat glare. Move the screen or yourself.',[640,100]),
+F('mouse','Mouse','You\'re using the trackpad for everything.',['Carry a compact mouse and use it','Stick with the trackpad all day','Use a finger on the screen'],'Good. A small mouse takes a lot of strain off your wrist and hand.','A trackpad all day is hard on your wrist. Carry a compact mouse.',[420,262]),
+F('posture','Posture','You\'re hunched forward with nothing behind your lower back.',['Sit back and support your lower back with a rolled jacket','Hunch forward over the screen','Twist to the side'],'That\'s it. Lower back supported, shoulders relaxed.','Hunching and twisting load your back. Sit back and support it.',[165,240]),
+F('breaks','Breaks','A long block of admin is planned with no breaks.',['Plan short spells on the laptop, with a stretch between sites','Do all the admin in one long block','Skip breaks to get home earlier'],'Right. Short spells, with time to move between them, beat one long session.','One long block in a cramped space is where aches start. Break it up.',[90,150]),
+F('bag','Bag','Your laptop and kit are in one heavy shoulder bag.',['Use a backpack or wheeled case for the laptop and kit','One heavy shoulder bag','Carry it all in your hands'],'Good. Spreading the load saves your shoulders before you\'ve even opened the laptop.','A heavy bag on one shoulder all day adds to the strain. Spread the load.',[110,355])],
+stages:[
+S('10:30','Your next site visit. The only place to work is a low coffee table in reception.',['low'],[
+O('Ask for a proper table or a meeting room.',[5,-2,10],'Most clients will find you somewhere. It\'s worth asking.'),
+O('Hunch over the coffee table and get on with it.',[-10,5,-10],'You got it done, but bent nearly double. That\'s a lot of strain for one report.',['low','ache:back']),
+O('Make quick notes now, and write up later at a proper desk.',[5,-3,6],'Smart. Short bursts on the move, proper work at a proper workspace.')]),
+S('12:30','Lunch. You\'re parked up between visits.',['van','lunch'],[
+O('Stop properly, get out of the car, and stretch.',[10,-3,8],'Out of the car and moving. That\'s the break your back needed.'),
+O('Eat in the car with the laptop on the steering wheel.',[-12,6,-12],'Two jobs at once, both badly. Your back and neck are paying for it.',['van','lunch','ache:neck']),
+O('Eat first, then twenty minutes on the laptop in the passenger seat.',[0,4,0],'Better than the steering wheel, but still cramped. Keep it short.',['van'])]),
+S('14:00','A ninety-minute call while you\'re on the train.',['ring'],[
+O('Use a headset, listen and talk, and make notes later.',[6,3,6],'Good balance. You can take a call on the move without hunching over a laptop.',['headset']),
+O('Laptop on the train table, typing the whole way through.',[-8,5,-8],'A cramped table and a low screen for ninety minutes. Your neck noticed.',['ache:neck']),
+O('Ask to move the call until you reach your next site.',[5,-3,5],'Fair choice. Not always possible, but a proper workspace makes a long call easier.')]),
+S('15:30','Your lower back is sore after all the driving and laptop work.',['ache:back'],[
+O('Push on. You\'re nearly done for the day.',[-15,5,-15],'On the road, it\'s easy to keep going. That\'s how aches settle in.',['ache:back']),
+O('Stretch, adjust your set-up, and keep an eye on it.',[5,0,3],'Good for now. If it keeps happening, tell your employer.'),
+O('Tell your line manager, and ask for an assessment of how you work on the move.',[10,-2,15],'Right call. Mobile workers are covered too, and reporting discomfort gets your set-up looked at properly.',['note:Assessment requested'])])]}};
+var RESULTS={balanced:['Balanced day','You set up properly, took real breaks and spoke up when something hurt. You still got the work done.'],
+burnout:['Burning out','You got through plenty, but your body paid for it. Aches like these don\'t reset overnight.'],
+behind:['Falling behind','You looked after yourself, but some choices cost you more time than they needed to.'],
+mixed:['Mixed day','Some good habits, some shortcuts. The shortcuts are where tomorrow\'s aches start.']};
+var DEBRIEF='Remember the Midland Bank workers? Nobody chose to get hurt. Their days were set up in a way that made it likely. Four things that made the difference today:';
+var TAKEAWAYS=['Set up before you start, every time the desk changes','Short, frequent breaks beat long, rare ones','Calls, printing and walking to a colleague all count as a change of activity','Report aches early. It triggers a fresh assessment.'];
+
+/* ===================== IMAGES (map and alt text from _generator/deskday.js) ===================== */
+var CODE={office:'OF',home:'HM',hotdesk:'HD',mobile:'MB'};
+var ALT={"DD-OF-S6":"Office-based set-up finished: everything adjusted and comfortable at 08:00.","DD-OF-S5":"08:00: screen, chair, back support, feet, keyboard and mouse fixed; still to fix: glare.","DD-OF-S4":"08:00: screen, chair, back support, feet fixed; still to fix: keyboard and mouse, glare.","DD-OF-S3":"08:00: screen, chair, back support fixed; still to fix: feet, keyboard and mouse, glare.","DD-OF-S2":"08:00: screen, chair fixed; still to fix: back support, feet, keyboard and mouse, glare.","DD-OF-S1":"08:00: screen fixed; still to fix: chair, back support, feet, keyboard and mouse, glare.","DD-OF-S0":"08:00 before the set-up: screen, chair, back support, feet, keyboard and mouse, glare all need fixing.","DD-OF-1030E":"He's back from coffee to find his monitor moved and paperwork piled on the keyboard.","DD-OF-1030G":"Paperwork cleared and the monitor back in place; he's working comfortably again.","DD-OF-1030P":"He's hunched, peering past the paperwork at a monitor still out of place.","DD-OF-1230E":"Lunchtime, with an unopened lunch box beside him and a full inbox on screen.","DD-OF-1230G":"His desk sits empty and tidy while he's away on a proper break.","DD-OF-1230P":"He's eating at the keyboard, hunched forward, crumbs on the desk.","DD-OF-1400E":"His desk phone rings for a long call, with a headset hanging beside the screen.","DD-OF-1400G":"He's standing beside the desk on the call, wearing a headset.","DD-OF-1400P":"He's cradling the phone on his shoulder, neck bent to one side.","DD-OF-1530E":"Mid-afternoon, he's rubbing a sore wrist and looks tired.","DD-OF-1530G":"He's talking to his line manager about his wrist; she's taking notes.","DD-OF-1530P":"He's pushing on, hunched and grimacing, typing with a sore wrist.","DD-OF-END-G":"Five o'clock: he's heading home relaxed, the desk tidy.","DD-OF-END-P":"Five o'clock: he's still slumped at a cluttered desk, rubbing his neck.","DD-HM-S6":"Home or hybrid set-up finished: everything adjusted and comfortable at 08:00.","DD-HM-S5":"08:00: laptop, chair, window, feet, clutter fixed; still to fix: what's missing.","DD-HM-S4":"08:00: laptop, chair, window, feet fixed; still to fix: clutter, what's missing.","DD-HM-S3":"08:00: laptop, chair, window fixed; still to fix: feet, clutter, what's missing.","DD-HM-S2":"08:00: laptop, chair fixed; still to fix: window, feet, clutter, what's missing.","DD-HM-S1":"08:00: laptop fixed; still to fix: chair, window, feet, clutter, what's missing.","DD-HM-S0":"08:00 before the set-up: laptop, chair, window, feet, clutter, what's missing all need fixing.","DD-HM-1030E":"He's back with a coffee to find the family's things spread across his table.","DD-HM-1030G":"Table cleared and the set-up back in place; he's working comfortably.","DD-HM-1030P":"He's slumped on the sofa with the laptop on his knees.","DD-HM-1030C":"He's standing over the cluttered table, bent down to look at his laptop.","DD-HM-1230E":"Lunchtime, with an untouched sandwich beside his keyboard.","DD-HM-1230G":"His chair is empty and his coat is gone; he's out for a walk past the window.","DD-HM-1230P":"He's eating while working, hunched over the table.","DD-HM-1400E":"A video call is about to start; his headset waits on the table.","DD-HM-1400G":"He's standing for the video call with his headset on.","DD-HM-1400P":"He's on the sofa for the call, laptop on his lap, neck bent.","DD-HM-1400C":"He's at the table for the call, but the laptop is flat and he's looking down.","DD-HM-1530E":"He's rubbing a stiff neck at the kitchen table.","DD-HM-1530G":"He's on a call with his line manager, notepad ready.","DD-HM-1530P":"He's pushing on, hunched over, hand on his sore neck.","DD-HM-END-G":"Five o'clock: laptop closed, he's putting the kettle on.","DD-HM-END-P":"Five o'clock: still hunched at a cluttered table, rubbing his neck.","DD-HD-S6":"Hot-desker set-up finished: everything adjusted and comfortable at 08:00.","DD-HD-S5":"08:00: chair, screen, laptop, lamp, keyboard and mouse fixed; still to fix: feet.","DD-HD-S4":"08:00: chair, screen, laptop, lamp fixed; still to fix: keyboard and mouse, feet.","DD-HD-S3":"08:00: chair, screen, laptop fixed; still to fix: lamp glare, keyboard and mouse, feet.","DD-HD-S2":"08:00: chair, screen fixed; still to fix: laptop, lamp glare, keyboard and mouse, feet.","DD-HD-S1":"08:00: chair fixed; still to fix: screen, laptop, lamp glare, keyboard and mouse, feet.","DD-HD-S0":"08:00 before the set-up: chair, screen, laptop, lamp glare, keyboard and mouse, feet all need fixing.","DD-HD-1030E":"Back from coffee, someone else has taken her desk.","DD-HD-1030G":"She's at the next desk along, set up properly.","DD-HD-1030P":"She's at a new desk she hasn't adjusted, hunched over her laptop.","DD-HD-1230E":"Lunchtime; she's weighing up leaving the desk.","DD-HD-1230G":"Her desk sits empty with a reserved card while she's on a break.","DD-HD-1230P":"She's eating at the desk while she works.","DD-HD-1400E":"A long call is coming in while the floor is busy and noisy.","DD-HD-1400G":"She's taking the call standing up in a quiet room, wearing a headset.","DD-HD-1400P":"She's hunched over her laptop, straining to hear the call.","DD-HD-1530E":"She's rubbing a sore shoulder at her desk.","DD-HD-1530G":"She's telling her line manager about her shoulder.","DD-HD-1530P":"She's pushing on, hunched and grimacing.","DD-HD-END-G":"Five o'clock: she's leaving the shared desk clear for the next person.","DD-HD-END-P":"Five o'clock: she's still slumped at the desk on an emptying floor.","DD-MB-S6":"Mobile worker set-up finished: everything adjusted and comfortable at 08:00.","DD-MB-S5":"08:00: where you sit, glare, mouse, posture, breaks fixed; still to fix: bag.","DD-MB-S4":"08:00: where you sit, glare, mouse, posture fixed; still to fix: breaks, bag.","DD-MB-S3":"08:00: where you sit, glare, mouse fixed; still to fix: posture, breaks, bag.","DD-MB-S2":"08:00: where you sit, glare fixed; still to fix: mouse, posture, breaks, bag.","DD-MB-S1":"08:00: where you sit fixed; still to fix: glare, mouse, posture, breaks, bag.","DD-MB-S0":"08:00 before the set-up: where you sit, glare, mouse, posture, breaks, bag all need fixing.","DD-MB-1030E":"At her next site, the only place to work is a low coffee table in reception.","DD-MB-1030G":"She's been given a meeting room table and is working comfortably.","DD-MB-1030P":"She's bent double over a laptop on the low coffee table.","DD-MB-1230E":"Lunch, parked up between visits in her van.","DD-MB-1230G":"She's out of the van, stretching in the car park.","DD-MB-1230P":"She's eating with her laptop on the steering wheel, hunched.","DD-MB-1400E":"A long call while she's on the train.","DD-MB-1400G":"She's sitting back on the train, talking through her headset.","DD-MB-1400P":"She's hunched over her laptop on the cramped train table.","DD-MB-1530E":"Back in the van, she's pressing a hand into her sore lower back.","DD-MB-1530G":"She's on the phone to her line manager, laptop closed.","DD-MB-1530P":"She's pushing on in the van, hunched over the laptop.","DD-MB-END-G":"Five o'clock: she's home, bag down, day done.","DD-MB-END-P":"Five o'clock: still working at her kitchen table, rubbing her back."};
+var OPT_IMG={"OF":{"10:30":["1030G","1030P","1030E"],"12:30":["1230G","1230P","1230G"],"14:00":["1400G","1400P","1400G"],"15:30":["1530P","1530E","1530G"]},"HM":{"10:30":["1030G","1030P","1030C"],"12:30":["1230G","1230P","1230G"],"14:00":["1400G","1400P","1400C"],"15:30":["1530P","1530E","1530G"]},"HD":{"10:30":["1030G","1030P","1030P"],"12:30":["1230G","1230P","1230G"],"14:00":["1400G","1400P","1400E"],"15:30":["1530P","1530E","1530G"]},"MB":{"10:30":["1030G","1030P","1030E"],"12:30":["1230G","1230P","1230E"],"14:00":["1400G","1400P","1400E"],"15:30":["1530P","1530E","1530G"]}};
+var RES_IMG={"balanced": "END-G", "behind": "END-G", "burnout": "END-P", "mixed": "END-P"};
+var EVENT_IMG={'10:30':'1030E','12:30':'1230E','14:00':'1400E','15:30':'1530E'};
+
+/* ===================== STATE ===================== */
+var st,ROLE,D,paused=false,cur=null,curId='',loaded={};
+var reduced=false;try{reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches}catch(e){}
+function fresh(r){return{role:r,phase:'intro',fix:0,fixed:{},stage:0,m:{w:50,o:50,c:50},choice:-1,time:'08:00'}}
+function save(){try{localStorage.setItem(SAVE_KEY,JSON.stringify(st))}catch(e){}}
+function load(){try{var s=JSON.parse(localStorage.getItem(SAVE_KEY));return s&&ROLE_DATA[s.role]?s:null}catch(e){return null}}
+function clamp(v){return Math.max(0,Math.min(100,v))}
+var $=function(id){return document.getElementById(id)};
+
+/* ===================== SCENE (one image per state, crossfade and slow drift) ===================== */
+var scene=$('scene');
+function imgId(){var c=CODE[ROLE];
+ if(st.phase==='intro')return'DD-'+c+'-S0';
+ if(st.phase==='fix')return'DD-'+c+'-S'+st.fix;
+ if(st.phase==='fixdone')return'DD-'+c+'-S6';
+ if(st.phase==='stage'){var t=D.stages[st.stage].t;return'DD-'+c+'-'+(st.choice<0?EVENT_IMG[t]:OPT_IMG[c][t][st.choice])}
+ if(st.phase==='result')return'DD-'+c+'-'+RES_IMG[outcome()];
+ return'DD-'+c+'-S0'}
+function src(id){return'images/'+id+'.webp'}
+function placeholder(id){var d=document.createElement('div');d.className='ph layer on';d.setAttribute('role','img');d.setAttribute('aria-label',ALT[id]||'');
+ d.innerHTML='<b>Image coming</b><span></span><code></code>';d.querySelector('span').textContent=ALT[id]||'';d.querySelector('code').textContent=id+'.webp';return d}
+function show(){var id=imgId();if(id===curId)return;curId=id;
+ var old=cur,n;
+ function swap(el){scene.appendChild(el);void el.offsetWidth;el.classList.add('on');cur=el;
+  if(old){old.setAttribute('aria-hidden','true');old.classList.remove('on');setTimeout(function(){if(old.parentNode)old.parentNode.removeChild(old)},reduced?0:650)}}
+ if(loaded[id]===false){swap(placeholder(id));return}
+ n=new Image();n.className='layer';n.alt=ALT[id]||'';
+ n.onload=function(){loaded[id]=true;if(curId===id)swap(n)};
+ n.onerror=function(){loaded[id]=false;if(curId===id)swap(placeholder(id))};
+ n.src=src(id);preload()}
+function warm(id){if(loaded[id]!==undefined)return;var i=new Image();i.onload=function(){loaded[id]=true};i.onerror=function(){loaded[id]=false};i.src=src(id)}
+function preload(){var c=CODE[ROLE],t;
+ if(st.phase==='intro'||st.phase==='fix'){warm('DD-'+c+'-S'+Math.min(6,st.fix+1))}
+ if(st.phase==='fixdone')warm('DD-'+c+'-'+EVENT_IMG['10:30']);
+ if(st.phase==='stage'){t=D.stages[st.stage].t;
+  if(st.choice<0)OPT_IMG[c][t].forEach(function(x){warm('DD-'+c+'-'+x)});
+  else if(st.stage<3)warm('DD-'+c+'-'+EVENT_IMG[D.stages[st.stage+1].t]);
+  else{warm('DD-'+c+'-END-G');warm('DD-'+c+'-END-P')}}}
+function resetScene(){scene.innerHTML='';cur=null;curId=''}
+
+/* ===================== FLOW ===================== */
+var act=$('act');
+function setTime(t){st.time=t;$('time').textContent=t;$('time').setAttribute('aria-label','Time '+t)}
+function meters(show){$('meters').hidden=!show;['w','o','c'].forEach(function(k){$('m'+k).textContent=st.m[k];$('f'+k).style.width=st.m[k]+'%'})}
+function btn(txt,cls,fn){var b=document.createElement('button');b.textContent=txt;if(cls)b.className=cls;b.addEventListener('click',fn);return b}
+function p(txt,cls){var e=document.createElement('p');e.textContent=txt;if(cls)e.className=cls;return e}
+function fb(txt,good){var d=document.createElement('div');d.className='feedback'+(good?' good':'');d.textContent=txt;return d}
+function startRole(r,resume){
+ ROLE=r;D=ROLE_DATA[r];loaded={};resetScene();var sv=resume?load():null;
+ st=(sv&&sv.role===r)?sv:fresh(r);
+ applyPause();setTime(st.time);meters(st.phase==='stage'||st.phase==='result');
+ if(sv&&sv.role===r&&sv.phase!=='intro'&&resume)resumeScreen();else intro();
+}
+function intro(){st=fresh(ROLE);setTime('08:00');meters(false);show();save();act.innerHTML='';
+ act.appendChild(p(D.scene+'. Six things need fixing before your day starts.','lead'));
+ var b=btn(UI.start,'btn-main',function(){st.phase='fix';st.fix=0;save();fixStep()});act.appendChild(b)}
+function resumeScreen(){show();act.innerHTML='';act.appendChild(p('Welcome back.','lead'));var r=act.appendChild(document.createElement('div'));r.className='row';
+ r.appendChild(btn(UI.resume+st.time,'btn-main',function(){continueSaved()}));r.appendChild(btn(UI.again,'',function(){intro()}))}
+function continueSaved(){meters(st.phase==='stage'||st.phase==='result');
+ if(st.phase==='fix')fixStep();else if(st.phase==='fixdone')fixDone();else if(st.phase==='stage'){if(st.choice>=0)stageAfter();else stageStep()}else if(st.phase==='result')result()}
+function fixStep(){
+ if(st.fix>=6){fixDone();return}
+ st.phase='fix';show();act.innerHTML='';
+ var fx=D.fixes[st.fix];
+ act.appendChild(p('Fix '+(st.fix+1)+' of 6: '+fx.label,'prog'));act.appendChild(p(fx.problem,'lead'));act.appendChild(p(UI.fixPrompt));
+ var order=[0,1,2],k=st.fix%3;order=order.slice(k).concat(order.slice(0,k));
+ var box=document.createElement('div');box.className='opts';act.appendChild(box);
+ var msg=document.createElement('div');act.appendChild(msg);
+ order.forEach(function(i){var b=btn(fx.opts[i],'opt',function(){
+  if(i===0){st.fixed[fx.key]=true;st.fix++;save();show();
+   Array.prototype.forEach.call(box.children,function(x){x.disabled=true});msg.innerHTML='';msg.appendChild(fb(fx.right,true));say(fx.right);
+   var n=btn(st.fix<6?'Next problem':'Finish the set-up','btn-main',function(){fixStep()});n.style.marginTop='12px';act.appendChild(n);n.focus()}
+  else{b.disabled=true;msg.innerHTML='';msg.appendChild(fb(UI.wrong+' '+fx.wrong,false));say(UI.wrong+' '+fx.wrong);
+   var nx=box.querySelector('button:not([disabled])');if(nx)nx.focus()}});box.appendChild(b)});
+ say('Fix '+(st.fix+1)+' of 6. '+fx.label+'. '+fx.problem);box.querySelector('button').focus()}
+function fixDone(){st.phase='fixdone';st.m={w:50,o:50,c:50};save();show();act.innerHTML='';
+ act.appendChild(fb(UI.fixed,true));say(UI.fixed);
+ var b=btn('Start the day','btn-main',function(){st.phase='stage';st.stage=0;st.choice=-1;save();meters(true);stageStep()});b.style.marginTop='12px';act.appendChild(b);b.focus()}
+function stageStep(){
+ var sg=D.stages[st.stage];st.phase='stage';st.choice=-1;setTime(sg.t);show();save();act.innerHTML='';
+ act.appendChild(p('Moment '+(st.stage+1)+' of 4','prog'));act.appendChild(p(sg.t+' '+sg.ev,'lead'));
+ var box=document.createElement('div');box.className='opts';act.appendChild(box);
+ sg.opts.forEach(function(o,i){box.appendChild(btn(o.t,'opt',function(){choose(i)}))});
+ say(sg.t+'. '+sg.ev);box.querySelector('button').focus()}
+function choose(i){var o=D.stages[st.stage].opts[i];st.choice=i;
+ st.m.w=clamp(st.m.w+o.d[0]);st.m.o=clamp(st.m.o+o.d[1]);st.m.c=clamp(st.m.c+o.d[2]);save();stageAfter()}
+function stageAfter(){var sg=D.stages[st.stage],o=sg.opts[st.choice],good=o.d[0]>=0;setTime(sg.t);meters(true);show();act.innerHTML='';
+ act.appendChild(p('Moment '+(st.stage+1)+' of 4','prog'));act.appendChild(p(sg.t+' '+sg.ev,'lead'));
+ var box=document.createElement('div');box.className='opts';act.appendChild(box);
+ sg.opts.forEach(function(x,i){var b=btn(x.t,'opt',function(){});b.disabled=true;if(i===st.choice){b.style.background='var(--navy)';b.style.color='#fff';b.style.opacity='1'}box.appendChild(b)});
+ act.appendChild(fb(o.r,good));
+ say(o.r+' Wellbeing '+st.m.w+'. Output '+st.m.o+'. Compliance '+st.m.c+'.');
+ var n=btn(st.stage<3?'On to '+D.stages[st.stage+1].t:'See how your day ends','btn-main',function(){if(st.stage<3){st.stage++;stageStep()}else{st.phase='result';save();result()}});
+ n.style.marginTop='12px';act.appendChild(n);n.focus()}
+function outcome(){var m=st.m;if(m.w<45)return'burnout';if(m.o<45)return'behind';if(m.w>=65&&m.c>=65)return'balanced';return'mixed'}
+function result(){var k=outcome(),r=RESULTS[k];st.phase='result';setTime('17:00');meters(true);show();save();act.innerHTML='';
+ var d=document.createElement('div');d.className='band res';d.innerHTML='<h3></h3><p></p>';d.querySelector('h3').textContent='17:00 '+r[0];d.querySelector('p').textContent=r[1]+' Wellbeing '+st.m.w+', Output '+st.m.o+', Compliance '+st.m.c+'.';act.appendChild(d);
+ act.appendChild(p(DEBRIEF));var ul=document.createElement('ul');ul.className='tk';TAKEAWAYS.forEach(function(t){var li=document.createElement('li');li.textContent=t;ul.appendChild(li)});act.appendChild(ul);
+ var row=document.createElement('div');row.className='row';row.style.marginTop='12px';row.appendChild(btn('Play again','btn-main',function(){intro()}));row.appendChild(btn('Try another role','',function(){togglePick(true)}));act.appendChild(row);
+ say('17:00. '+r[0]+'. '+r[1]);d.setAttribute('tabindex','-1');d.focus();complete()}
+
+/* ===================== CONTROLS ===================== */
+var pickEl=$('pick'),chg=$('chg');
+Object.keys(ROLES).forEach(function(k){pickEl.appendChild(btn(ROLES[k],'small',function(){setRole(k);togglePick(false);startRole(k,false);say(ROLES[k]+'. New scene. The day restarts.')}))});
+function togglePick(o){pickEl.hidden=!o;chg.setAttribute('aria-expanded',o?'true':'false');if(o)pickEl.querySelector('button').focus()}
+chg.addEventListener('click',function(){togglePick(pickEl.hidden)});
+function applyPause(){$('root').classList.toggle('paused',paused);$('pause').textContent=paused?UI.play:UI.pause}
+$('pause').addEventListener('click',function(){paused=!paused;applyPause()});
+paused=reduced;applyPause();
+var r0=getRole();
+if(r0)startRole(r0,true);else{ROLE='office';D=ROLE_DATA.office;st=fresh('office');show();act.innerHTML='';act.appendChild(p('Which fits you best? Choose your role to set the scene.','lead'));togglePick(true)}
+onRoleChange(function(r){if(r&&r!==ROLE){togglePick(false);startRole(r,false);say(ROLES[r]+'. New scene. The day restarts.')}});
+</script></body></html>

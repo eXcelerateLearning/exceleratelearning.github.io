@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check a Certificate of Completion | eXcelerate Learning</title>
+<meta name="description" content="Check that an eXcelerate Learning Certificate of Completion is genuine. Enter the certificate ID shown on the certificate.">
+<link rel="canonical" href="https://exceleratelearning.co.uk/learn/verify/">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rowdies:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/learn/learn.css">
+<style>
+  .v-shell { max-width: 760px; margin: 0 auto; padding: 130px 24px 90px; position: relative; z-index: 1; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 32px; }
+  .panel + .panel { margin-top: 20px; }
+  h1 { font-family: 'Rowdies', cursive; font-weight: 400; font-size: clamp(28px, 3.4vw, 40px); margin-bottom: 10px; }
+  .panel p { color: var(--fg2); line-height: 1.65; }
+  .row { display: flex; gap: 12px; margin-top: 18px; flex-wrap: wrap; }
+  .row input { flex: 1; min-width: 220px; padding: 13px 16px; border-radius: 999px; background: var(--bg); border: 1px solid rgba(255,255,255,0.2); color: var(--fg1); font-size: 16px; font-family: 'Open Sans', sans-serif; letter-spacing: 1px; text-transform: uppercase; }
+  .row input:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+  .result h2 { font-family: 'Rowdies', cursive; font-weight: 400; font-size: 24px; margin-bottom: 14px; }
+  .result.ok h2 { color: var(--green); }
+  .result.bad h2 { color: #FF7AA8; }
+  dl { display: grid; grid-template-columns: 170px 1fr; gap: 10px 16px; font-size: 15px; }
+  dt { color: var(--fg2); }
+  dd { color: var(--fg1); font-weight: 600; }
+  .note { font-size: 13px; color: var(--fg2); margin-top: 16px; line-height: 1.6; }
+  .hidden { display: none; }
+  @media (max-width: 560px) { dl { grid-template-columns: 1fr; gap: 2px 0; } dd { margin-bottom: 10px; } }
+</style>
+</head>
+<body>
+<nav class="nav" id="site-nav">
+  <a class="nav-logo" href="/">
+    <img src="/assets/eXcelerate_Learning_white_text_logo.png" alt="eXcelerate Learning" onerror="this.style.display='none'">
+    <span class="nav-logo-text">e<span>X</span>celerate Learning</span>
+  </a>
+  <div class="nav-menu">
+    <a class="nav-link learn active" href="/learn/">Learn</a>
+    <div class="nav-spacer"></div>
+    <a class="nav-cta" href="/#contact">Get in touch</a>
+  </div>
+</nav>
+
+<main class="v-shell">
+  <div class="panel">
+    <div class="sec-eyebrow green">Certificate check</div>
+    <h1>Check a certificate</h1>
+    <p>Enter the certificate ID shown at the top right of an eXcelerate Learning Certificate of Completion, for example EXL-DSE-ABCD-2345.</p>
+    <form class="row" id="vform">
+      <label for="cid" class="sr-only" style="position:absolute;left:-9999px;">Certificate ID</label>
+      <input id="cid" autocomplete="off" spellcheck="false" placeholder="EXL-DSE-ABCD-2345" required>
+      <button class="btn-green" type="submit">Check</button>
+    </form>
+  </div>
+
+  <div class="panel result hidden" id="result" role="status" aria-live="polite"></div>
+</main>
+
+<div class="footer">
+  <div class="footer-bottom">
+    <span>© 2026 eXcelerate Learning Ltd</span>
+    <span><a class="footer-link" href="/learn/terms/">Course licence and certificate terms</a></span>
+  </div>
+</div>
+
+<script src="/learn/supabase-config.js"></script>
+<script src="/learn/certificates.js"></script>
+<script src="/consent.js" defer></script>
+<script src="/analytics.js" defer></script>
+<script>
+(function () {
+  var out = document.getElementById('result');
+  var input = document.getElementById('cid');
+  function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+  function fmt(iso) { try { return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } }
+  function check(id) {
+    id = id.trim().toUpperCase();
+    if (!id) return;
+    out.className = 'panel result'; out.innerHTML = '<p>Checking&hellip;</p>';
+    history.replaceState(null, '', '?id=' + encodeURIComponent(id));
+    window.EXL_CERTS.call({ action: 'get', id: id }).then(function (r) {
+      if (!r.found) {
+        out.className = 'panel result bad';
+        out.innerHTML = '<h2>No certificate found</h2><p>There is no eXcelerate Learning certificate with the ID <strong>' + esc(id) + '</strong>. Check it has been typed exactly as shown, or email <a href="mailto:hello@exceleratelearning.co.uk" style="color:var(--blue)">hello@exceleratelearning.co.uk</a>.</p>';
+        return;
+      }
+      out.className = 'panel result ' + (r.valid ? 'ok' : 'bad');
+      out.innerHTML = '<h2>' + (r.valid ? '\u2713 Genuine certificate' : 'This certificate has been withdrawn') + '</h2>' +
+        '<dl><dt>Certificate ID</dt><dd>' + esc(r.id) + '</dd>' +
+        '<dt>Name</dt><dd>' + esc(r.learner_name) + '</dd>' +
+        (r.organisation ? '<dt>Organisation</dt><dd>' + esc(r.organisation) + '</dd>' : '') +
+        '<dt>Course</dt><dd>' + esc(r.course_title) + '</dd>' +
+        '<dt>Date</dt><dd>' + esc(fmt(r.issued_at)) + '</dd>' +
+        (typeof r.score === 'number' ? '<dt>Final assessment</dt><dd>' + esc(r.score) + ' per cent (pass mark 80 per cent)</dd>' : '') +
+        '</dl><p class="note">A Certificate of Completion confirms the learner completed the course and passed its final assessment. It isn\u2019t a judgement of their competence.</p>';
+    }, function (e) {
+      out.className = 'panel result bad'; out.innerHTML = '<h2>Couldn\u2019t check right now</h2><p>' + esc(e.message) + '</p>';
+    });
+  }
+  document.getElementById('vform').addEventListener('submit', function (e) { e.preventDefault(); check(input.value); });
+  var q = new URLSearchParams(location.search).get('id');
+  if (q) { input.value = q; check(q); }
+})();
+</script>
+</body>
+</html>

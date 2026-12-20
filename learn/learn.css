@@ -1,0 +1,168 @@
+/* ============================================================
+   Learn section styles (hub + course landing pages)
+   Loaded after ../styles.css. Kept separate from the shared
+   stylesheet so the Learn shop can evolve without touching the
+   rest of the site.
+   ============================================================ */
+
+/* ---------- Hero ---------- */
+.learn-hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+.btn-green { padding: 14px 30px; border-radius: 999px; background: linear-gradient(135deg, #4FE0C9, #1E8F7E); color: #0D0D1A; font-size: 15px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 0 28px rgba(40,186,169,0.35); transition: all 0.2s; border: none; cursor: pointer; font-family: 'Open Sans', sans-serif; }
+.btn-green:hover { transform: translateY(-2px); box-shadow: 0 0 44px rgba(40,186,169,0.5); }
+.btn-ghost { font-family: 'Open Sans', sans-serif; cursor: pointer; padding: 13px 26px; border-radius: 999px; color: var(--fg1); border: 1.5px solid rgba(255,255,255,0.18); font-size: 15px; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s; background: transparent; }
+.btn-ghost:hover { border-color: rgba(255,255,255,0.4); background: rgba(255,255,255,0.04); }
+.hero-img-wrap { position: relative; border-radius: 20px; overflow: hidden; border: 1px solid var(--border); box-shadow: 0 30px 60px rgba(0,0,0,0.45); }
+.hero-img-wrap img { display: block; width: 100%; height: auto; }
+.hero-img-tag { position: absolute; top: 14px; left: 14px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg1); background: rgba(22,22,42,0.85); border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; backdrop-filter: blur(6px); }
+
+/* The shared stylesheet declares .learn-hero-layout after its own mobile rules,
+   so the hero never stacked on phones. Re-applied here, and the layered stack
+   sized to the image rather than a fixed 16:11 box. */
+.learn-hero-stack { aspect-ratio: auto; }
+@media (max-width: 860px) {
+  .learn-hero-layout { grid-template-columns: 1fr; gap: 40px; }
+  .learn-hero-stack { margin-left: 0; max-width: 520px; justify-self: center; }
+}
+@media (max-width: 560px) {
+  .learn-hero-stack { max-width: 100%; margin-right: 20px; }
+}
+
+.fact-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.fact-pill { font-size: 12px; font-weight: 600; color: var(--fg1); background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; }
+.fact-pill strong { color: var(--green); }
+
+/* ---------- Course cards ---------- */
+.course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
+.course-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s; }
+.course-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.14); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
+.course-thumb-link, .course-title-link { text-decoration: none; color: inherit; display: block; }
+.course-thumb { position: relative; aspect-ratio: 16/9; background: var(--bg); overflow: hidden; }
+.course-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.course-badge { position: absolute; top: 12px; right: 12px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg1); background: rgba(22,22,42,0.85); border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; backdrop-filter: blur(6px); }
+.course-badge.green { color: #0D0D1A; background: #4FE0C9; border-color: #4FE0C9; }
+.course-body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+.course-title { font-family: 'Rowdies', cursive; font-size: 19px; font-weight: 400; color: var(--fg1); }
+.course-desc { font-size: 14px; color: var(--fg2); line-height: 1.6; flex: 1; }
+.course-meta { font-size: 12px; color: var(--fg2); display: flex; gap: 14px; flex-wrap: wrap; }
+.course-meta span::before { content: '\2022'; color: var(--green); margin-right: 6px; }
+.course-price { font-size: 13px; color: var(--fg1); }
+.course-price strong { color: var(--green); }
+.course-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 6px; flex-wrap: wrap; }
+.course-cta-link { font-size: 13px; font-weight: 700; color: var(--green); text-decoration: none; }
+.course-cta-link:hover { text-decoration: underline; }
+.course-buy { font-size: 12px; font-weight: 700; color: var(--green); background: rgba(40,186,169,0.1); border: 1px solid rgba(40,186,169,0.3); border-radius: 999px; padding: 7px 14px; text-decoration: none; white-space: nowrap; transition: all 0.2s; }
+.course-buy:hover { background: rgba(40,186,169,0.2); border-color: rgba(40,186,169,0.55); }
+.course-card-soon { opacity: 0.6; }
+.course-card-soon:hover { transform: none; box-shadow: none; }
+.course-thumb-soon { display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, rgba(255,0,251,0.08), rgba(2,169,235,0.08)); }
+.course-soon-label { font-family: 'Rowdies', cursive; font-size: 18px; color: var(--fg2); }
+
+/* Star rating */
+.course-rating { display: flex; align-items: center; gap: 8px; font-size: 13px; min-height: 20px; }
+.stars { position: relative; display: inline-block; font-size: 16px; line-height: 1; white-space: nowrap; }
+.stars-bg { color: rgba(255,255,255,0.28); }
+.stars-fg { position: absolute; top: 0; left: 0; overflow: hidden; color: var(--yellow); white-space: nowrap; }
+.rating-avg { color: var(--fg1); font-weight: 700; }
+.rating-count { color: var(--fg2); }
+
+/* ---------- How it works ---------- */
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; counter-reset: step; }
+.step { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 28px; position: relative; }
+.step::before { counter-increment: step; content: counter(step); display: inline-flex; align-items: center; justify-content: center; width: 34px; height: 34px; border-radius: 50%; background: rgba(40,186,169,0.14); color: var(--green); font-weight: 700; font-size: 15px; margin-bottom: 14px; }
+.step h3 { font-family: 'Rowdies', cursive; font-weight: 400; font-size: 19px; margin-bottom: 8px; }
+.step p { font-size: 14px; color: var(--fg2); line-height: 1.6; }
+
+/* ---------- Pricing ---------- */
+.price-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; align-items: stretch; }
+.price-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 28px 24px; display: flex; flex-direction: column; gap: 12px; position: relative; }
+.price-card.featured { border-color: rgba(255,0,251,0.45); box-shadow: 0 0 40px rgba(255,0,251,0.12); }
+.price-flag { position: absolute; top: -12px; left: 24px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #fff; background: linear-gradient(135deg, #FF00FB, #FF0063); border-radius: 999px; padding: 4px 12px; }
+.price-name { font-family: 'Rowdies', cursive; font-size: 20px; font-weight: 400; color: var(--fg1); }
+.price-for { font-size: 13px; color: var(--fg2); line-height: 1.5; min-height: 40px; }
+.price-amount { font-family: 'Rowdies', cursive; font-size: 38px; color: var(--fg1); line-height: 1; }
+.price-amount small { font-family: 'Open Sans', sans-serif; font-size: 13px; color: var(--fg2); font-weight: 600; }
+.price-renew { font-size: 12px; color: var(--green); font-weight: 600; min-height: 18px; }
+.price-list { list-style: none; display: flex; flex-direction: column; gap: 8px; font-size: 13px; color: var(--fg1); line-height: 1.5; flex: 1; margin: 6px 0 4px; }
+.price-list li { padding-left: 22px; position: relative; }
+.price-list li::before { content: ''; position: absolute; left: 0; top: 6px; width: 10px; height: 6px; border-left: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(-45deg); }
+.price-btn { margin-top: 8px; text-align: center; padding: 12px 18px; border-radius: 999px; font-size: 14px; font-weight: 700; text-decoration: none; transition: all 0.2s; border: 1.5px solid rgba(40,186,169,0.4); color: var(--green); background: rgba(40,186,169,0.1); }
+.price-btn:hover { background: rgba(40,186,169,0.2); border-color: rgba(40,186,169,0.7); }
+.price-card.featured .price-btn { color: #fff; border: none; background: linear-gradient(135deg, #FF00FB, #FF0063); box-shadow: 0 0 24px rgba(255,0,251,0.3); }
+.price-status { font-size: 12px; color: var(--yellow); font-weight: 600; text-align: center; }
+/* Brand colour per option: yellow, green, pink, blue */
+.price-card { --accent: #28BAA9; --accent-rgb: 40,186,169; }
+.price-card.c-yellow { --accent: #F7D445; --accent-rgb: 247,212,69; }
+.price-card.c-green  { --accent: #28BAA9; --accent-rgb: 40,186,169; }
+.price-card.c-pink   { --accent: #FF4DFC; --accent-rgb: 255,0,251; }
+.price-card.c-blue   { --accent: #3CC2F5; --accent-rgb: 2,169,235; }
+.price-card { border-top: 3px solid rgba(var(--accent-rgb), 0.75); }
+.price-renew { color: var(--accent); }
+.price-list li::before { border-color: var(--accent); }
+.price-btn { color: var(--accent); background: rgba(var(--accent-rgb), 0.1); border-color: rgba(var(--accent-rgb), 0.45); }
+.price-btn:hover { background: rgba(var(--accent-rgb), 0.2); border-color: rgba(var(--accent-rgb), 0.75); }
+.price-status { color: var(--accent); }
+.price-card.c-blue { border-color: rgba(2,169,235,0.45); box-shadow: 0 0 40px rgba(2,169,235,0.12); }
+.price-card.c-blue .price-btn { color: #0D0D1A; border: none; background: linear-gradient(135deg, #5CD0FF, #02A9EB); box-shadow: 0 0 24px rgba(2,169,235,0.3); }
+
+.price-foot { margin-top: 26px; font-size: 13px; color: var(--fg2); text-align: center; line-height: 1.7; }
+.price-foot a { color: var(--blue); }
+
+/* ---------- Content blocks ---------- */
+.split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+.split.reverse > :first-child { order: 2; }
+.split-img { border-radius: 20px; overflow: hidden; border: 1px solid var(--border); }
+.split-img img { display: block; width: 100%; height: auto; }
+.prose { font-size: 15px; color: var(--fg2); line-height: 1.75; }
+.prose p + p { margin-top: 14px; }
+.prose strong { color: var(--fg1); }
+.tick-list { list-style: none; display: grid; gap: 12px; margin-top: 18px; }
+.tick-list li { padding-left: 30px; position: relative; font-size: 15px; color: var(--fg1); line-height: 1.6; }
+.tick-list li::before { content: ''; position: absolute; left: 4px; top: 8px; width: 12px; height: 7px; border-left: 2.5px solid var(--green); border-bottom: 2.5px solid var(--green); transform: rotate(-45deg); }
+.outcome-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.outcome { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 20px 22px; font-size: 14px; line-height: 1.6; color: var(--fg1); display: flex; gap: 14px; }
+.outcome-num { flex: 0 0 28px; height: 28px; border-radius: 50%; background: rgba(2,169,235,0.14); color: var(--blue); font-weight: 700; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+.role-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.role-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; padding: 24px 22px; }
+.role-card h3 { font-family: 'Rowdies', cursive; font-weight: 400; font-size: 18px; margin-bottom: 8px; }
+.role-card p { font-size: 13px; color: var(--fg2); line-height: 1.6; }
+.note-card { background: rgba(247,212,69,0.06); border: 1px solid rgba(247,212,69,0.25); border-radius: 18px; padding: 22px 24px; font-size: 14px; color: var(--fg1); line-height: 1.65; }
+.note-card strong { color: var(--yellow); }
+
+/* ---------- FAQ ---------- */
+.faq { max-width: 860px; margin: 0 auto; display: grid; gap: 12px; }
+.faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 0 24px; }
+.faq summary { cursor: pointer; list-style: none; padding: 20px 28px 20px 0; font-weight: 700; font-size: 15px; color: var(--fg1); position: relative; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: '+'; position: absolute; right: 0; top: 16px; font-size: 22px; color: var(--green); font-weight: 400; }
+.faq details[open] summary::after { content: '\2212'; }
+.faq details p { padding: 0 0 20px; font-size: 14px; color: var(--fg2); line-height: 1.7; }
+.faq details p a { color: var(--blue); }
+
+/* ---------- Bottom CTA ---------- */
+.learn-cta { max-width: 880px; margin: 0 auto; text-align: center; padding: 52px 40px; }
+.learn-cta .cta-buttons { justify-content: center; }
+
+/* Visible keyboard focus across the Learn pages */
+.btn-green:focus-visible, .btn-ghost:focus-visible, .price-btn:focus-visible, .course-buy:focus-visible, .course-cta-link:focus-visible, .faq summary:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+
+@media (max-width: 1100px) {
+  .price-grid { grid-template-columns: repeat(2, 1fr); }
+  .role-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 900px) {
+  .steps { grid-template-columns: 1fr; }
+  .split { grid-template-columns: 1fr; gap: 32px; }
+  .split.reverse > :first-child { order: 0; }
+  .outcome-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .price-grid, .role-grid { grid-template-columns: 1fr; }
+  .course-actions { flex-direction: column; align-items: stretch; }
+  .course-buy { text-align: center; }
+  .learn-cta { padding: 32px 20px; }
+  .learn-hero-ctas a { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .course-card, .btn-green, .price-btn { transition: none; }
+  .course-card:hover, .btn-green:hover { transform: none; }
+}

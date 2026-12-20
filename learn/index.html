@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Learn | eXcelerate Learning</title>
-<meta name="description" content="Access your e-learning courses from eXcelerate Learning — bespoke SCORM courses built for higher education and corporate teams.">
+<title>Off-the-Shelf Compliance E-Learning Courses | Try Free | eXcelerate Learning</title>
+<meta name="description" content="Ready-made UK compliance e-learning you can try in full for free. Certificates £10 per learner, or license the SCORM file for your own LMS, unbranded, branded or bespoke.">
 <link rel="canonical" href="https://exceleratelearning.co.uk/learn/">
 
 <!-- Favicons -->
@@ -19,64 +19,33 @@
 <meta property="og:site_name" content="eXcelerate Learning">
 <meta property="og:locale" content="en_GB">
 <meta property="og:url" content="https://exceleratelearning.co.uk/learn/">
-<meta property="og:title" content="Learn | eXcelerate Learning">
-<meta property="og:description" content="Access your e-learning courses from eXcelerate Learning — bespoke SCORM courses built for higher education and corporate teams.">
-<meta property="og:image" content="https://exceleratelearning.co.uk/assets/eXcelerate_Learning_square.png">
-<meta property="og:image:alt" content="eXcelerate Learning logo">
+<meta property="og:title" content="Off-the-shelf compliance e-learning, free to try | eXcelerate Learning">
+<meta property="og:description" content="Ready-made UK compliance courses. Take any course in full for free, then buy certificates or license it for your own LMS.">
+<meta property="og:image" content="https://exceleratelearning.co.uk/learn/dse-training/hero.jpg">
+<meta property="og:image:alt" content="Illustration from the DSE course: an office worker at a well set-up desk">
 
 <!-- Twitter Card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Learn | eXcelerate Learning">
-<meta name="twitter:description" content="Access your e-learning courses from eXcelerate Learning — bespoke SCORM courses built for higher education and corporate teams.">
-<meta name="twitter:image" content="https://exceleratelearning.co.uk/assets/eXcelerate_Learning_square.png">
+<meta name="twitter:title" content="Off-the-shelf compliance e-learning, free to try | eXcelerate Learning">
+<meta name="twitter:description" content="Ready-made UK compliance courses. Take any course in full for free, then buy certificates or license it for your own LMS.">
+<meta name="twitter:image" content="https://exceleratelearning.co.uk/learn/dse-training/hero.jpg">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rowdies:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/learn/learn.css">
 
-<!-- Page-specific additions: course library cards + star ratings. Kept local to    -->
-<!-- this page rather than in the shared stylesheet until this section settles.      -->
-<style>
-  .course-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 24px; }
-  .course-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column; transition: all 0.3s; }
-  .course-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.14); box-shadow: 0 20px 40px rgba(0,0,0,0.4); }
-  .course-thumb-link, .course-title-link { text-decoration: none; color: inherit; display: block; }
-  .course-thumb { position: relative; aspect-ratio: 16/9; background: var(--bg); overflow: hidden; }
-  .course-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .course-badge { position: absolute; top: 12px; right: 12px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg1); background: rgba(22,22,42,0.85); border: 1px solid var(--border); border-radius: 999px; padding: 5px 12px; backdrop-filter: blur(6px); }
-  .course-body { padding: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
-  .course-title { font-family: 'Rowdies', cursive; font-size: 19px; font-weight: 400; color: var(--fg1); }
-  .course-desc { font-size: 14px; color: var(--fg2); line-height: 1.6; flex: 1; }
-
-  /* Star rating — adaptive: reads data-rating-avg / data-rating-count and renders   */
-  /* itself via JS at the bottom of the page. Swap the data attributes for real      */
-  /* figures (or set them from a fetch call) once ratings are actually captured.     */
-  .course-rating { display: flex; align-items: center; gap: 8px; font-size: 13px; min-height: 20px; margin-top: 2px; }
-  .stars { position: relative; display: inline-block; font-size: 16px; line-height: 1; white-space: nowrap; }
-  .stars-bg { color: rgba(255,255,255,0.28); }
-  .stars-fg { position: absolute; top: 0; left: 0; overflow: hidden; color: var(--yellow); white-space: nowrap; }
-  .rating-avg { color: var(--fg1); font-weight: 700; }
-  .rating-count { color: var(--fg2); }
-
-  .course-actions { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 4px; flex-wrap: wrap; }
-  .course-cta-link { font-size: 13px; font-weight: 700; color: var(--green); text-decoration: none; }
-  .course-cta-link:hover { text-decoration: underline; }
-  .course-buy { font-size: 12px; font-weight: 700; color: var(--green); background: rgba(40,186,169,0.1); border: 1px solid rgba(40,186,169,0.3); border-radius: 999px; padding: 6px 14px; text-decoration: none; white-space: nowrap; transition: all 0.2s; }
-  .course-buy:hover { background: rgba(40,186,169,0.2); border-color: rgba(40,186,169,0.55); }
-
-  .course-card-soon { opacity: 0.55; }
-  .course-thumb-soon { display: flex; align-items: center; justify-content: center; }
-  .course-soon-icon { font-size: 32px; color: var(--fg3); }
-
-  .lms-upsell-card { max-width: 820px; margin: 0 auto; text-align: center; padding: 48px 40px; }
-
-  @media (max-width: 640px) {
-    .course-actions { flex-direction: column; align-items: stretch; }
-    .course-buy { text-align: center; }
-    .lms-upsell-card { padding: 32px 20px; }
-  }
-</style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "eXcelerate Learning off-the-shelf courses",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "url": "https://exceleratelearning.co.uk/learn/dse-training/", "name": "DSE: Working Safely with Screens" }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -86,134 +55,242 @@
     <span></span><span></span><span></span>
   </button>
   <a class="nav-logo" href="/">
-    <img src="../assets/eXcelerate_Learning_white_text_logo.png" alt="eXcelerate Learning" onerror="this.style.display='none'">
+    <img src="/assets/eXcelerate_Learning_white_text_logo.png" alt="eXcelerate Learning" onerror="this.style.display='none'">
     <span class="nav-logo-text">e<span>X</span>celerate Learning</span>
   </a>
-
   <div class="nav-menu">
-    <a class="nav-link he" href="../higher-education.html">Higher Education</a>
-    <a class="nav-link corp" href="../corporate.html">Corporate</a>
+    <a class="nav-link he" href="/higher-education.html">Higher Education</a>
+    <a class="nav-link corp" href="/corporate.html">Corporate</a>
     <a class="nav-link learn active" href="/learn/">Learn</a>
     <a class="nav-link blog" href="/blog/">Blog</a>
     <a class="nav-link" href="/#services">Services</a>
     <a class="nav-link" href="/#our-work">Our Work</a>
-    <a class="nav-link" href="../about.html">About</a>
+    <a class="nav-link" href="/about.html">About</a>
     <div class="nav-spacer"></div>
     <a class="nav-li" href="https://www.linkedin.com/company/105195682" target="_blank" rel="noopener">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="#5BAAE7"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+      <svg width="14" height="14" viewBox="0 0 24 24" fill="#5BAAE7" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
       Follow on LinkedIn
     </a>
     <a class="nav-cta" href="/#contact">Get in touch</a>
   </div>
 </nav>
 
+<main>
 
-<!-- ═══════════════════════ PAGE: LEARN ═══════════════════════ -->
-
-<!-- HERO -->
+<!-- ═══════════════════════ HERO ═══════════════════════ -->
 <div class="hero learn-hero">
   <div class="hero-glow green"></div>
   <div class="hero-glow green2"></div>
   <div class="hero-content">
     <div class="learn-hero-layout">
       <div>
-        <div class="eyebrow green">eXcelerate Learning</div>
-        <h1 class="hero-h1">Free to try.<br><span class="grad-green">Yours to brand.</span></h1>
-        <p class="hero-sub">Every course in this library is free, just pop in your name and email to get started. Selected courses can also be white-labelled with your branding, so you can host them on your own LMS.</p>
+        <div class="eyebrow green">Off-the-shelf e-learning</div>
+        <h1 class="hero-h1">Ready-made courses.<br><span class="grad-green">Try them in full, free.</span></h1>
+        <p class="hero-sub">UK compliance training your staff will actually engage with, built by the same team that designs bespoke courses for universities and businesses. Take any course from start to finish, then choose how to roll it out: certificates for your team, or the course file for your own LMS, with your branding and policies if you want them.</p>
+        <div class="learn-hero-ctas">
+          <a class="btn-green" href="#courses">Browse courses</a>
+          <a class="btn-ghost" href="#pricing">How pricing works</a>
+        </div>
       </div>
-      <div class="learn-hero-stack" aria-hidden="true">
-        <div class="learn-hero-video-wrap">
-          <span class="learn-hero-tag">Live course preview</span>
-          <video id="learn-hero-video" muted loop playsinline preload="auto" disablePictureInPicture disableRemotePlayback controlsList="nodownload nofullscreen noremoteplayback" poster="../assets/case-studies/HE_Community_Engaged_Learning_Toolkit/Poster_image.png">
-            <source src="../assets/case-studies/HE_Community_Engaged_Learning_Toolkit/hero.mp4" type="video/mp4">
-          </video>
+      <div class="learn-hero-stack">
+        <div class="hero-img-wrap">
+          <span class="hero-img-tag">New: DSE Training</span>
+          <a href="/learn/dse-training/"><img src="/learn/dse-training/hero.jpg" width="1600" height="903" alt="Illustration from the DSE course: an office worker sitting well at an adjusted desk"></a>
         </div>
       </div>
     </div>
   </div>
 </div>
-<script>
-  (function () {
-    var v = document.getElementById('learn-hero-video');
-    if (!v) return;
-    v.muted = true;
-    var tryPlay = function () { v.play().catch(function () {}); };
-    if (v.readyState >= 2) { tryPlay(); } else { v.addEventListener('loadeddata', tryPlay, { once: true }); }
-  })();
-</script>
 
-<!-- COURSE LIBRARY -->
+<!-- ═══════════════════════ COURSES ═══════════════════════ -->
 <div class="divider-grad"></div>
-<div class="section">
+<section class="section" id="courses">
   <div class="sec-header">
-    <div class="sec-eyebrow green">Course library</div>
+    <div class="sec-eyebrow green">Compliance courses</div>
     <h2 class="sec-h2">Available now</h2>
-    <p class="sec-sub">This library is growing — new courses will appear here as they're built. Selected courses are also available white-label, with your logo, to host on your own LMS.</p>
+    <p class="sec-sub">Every course is free to take in full. New courses are added regularly.</p>
   </div>
 
   <div class="course-grid">
 
-    <!-- ✏️ EDIT: add a new .course-card block per course as the library grows -->
+    <!-- ✏️ EDIT: one .course-card per off-the-shelf course -->
     <div class="course-card">
-      <a class="course-thumb-link" href="community-engaged-learning-toolkit/index.html">
+      <a class="course-thumb-link" href="/learn/dse-training/">
         <div class="course-thumb">
-          <img src="community-engaged-learning-toolkit/course/story_content/thumbnail.jpg" alt="Community Engaged Learning Toolkit" onerror="this.style.display='none'">
-          <span class="course-badge">Early access</span>
+          <img src="/learn/dse-training/thumbnail.jpg" width="960" height="542" alt="" loading="lazy">
+          <span class="course-badge green">New</span>
         </div>
       </a>
       <div class="course-body">
-        <a class="course-title-link" href="community-engaged-learning-toolkit/index.html">
-          <div class="course-title">Community Engaged Learning Toolkit</div>
+        <a class="course-title-link" href="/learn/dse-training/">
+          <h3 class="course-title">DSE: Working Safely with Screens</h3>
         </a>
-        <div class="course-desc">A practical toolkit for embedding community-engaged learning into programme design — covering partnerships, planning and evaluation.</div>
-        <div class="course-rating" data-course-slug="community-engaged-learning-toolkit" data-rating-avg="0" data-rating-count="0"></div>
+        <div class="course-meta"><span>30 minutes</span><span>Office, home, hybrid, hot-desk, mobile</span></div>
+        <div class="course-desc">The DSE training your screen users need, built around a working day. Learners fix a desk, then make the calls that keep aches and eye strain away.</div>
+        <div class="course-rating" data-course-slug="dse-training" data-rating-avg="0" data-rating-count="0"></div>
+        <div class="course-price">Certificates <strong>£10</strong> per learner &nbsp;|&nbsp; Licences from <strong>£300</strong> a year</div>
         <div class="course-actions">
-          <a class="course-cta-link" href="community-engaged-learning-toolkit/index.html">Start course →</a>
+          <a class="course-cta-link" href="/learn/dse-training/">Course details →</a>
+          <a class="course-buy" href="/learn/dse-training/course/">Try it free</a>
         </div>
       </div>
     </div>
 
-    <div class="course-card">
-      <a class="course-thumb-link" href="one-health-course/index.html">
-        <div class="course-thumb">
-          <img src="one-health-course/thumbnail.jpg" alt="One Health Course" loading="lazy" onerror="this.style.display='none'">
-          <span class="course-badge">Early access</span>
-        </div>
-      </a>
+    <div class="course-card course-card-soon" aria-label="Coming soon: Preventing Sexual Harassment at Work">
+      <div class="course-thumb course-thumb-soon"><span class="course-soon-label">Coming soon</span></div>
       <div class="course-body">
-        <a class="course-title-link" href="one-health-course/index.html">
-          <div class="course-title">One Health Course</div>
-        </a>
-        <div class="course-desc">How human, animal and environmental health connect, told through antimicrobial resistance and E. coli. Pick your discipline and work through real case studies across human medicine, animal sciences and environmental health.</div>
-        <div class="course-rating" data-course-slug="one-health-course" data-rating-avg="0" data-rating-count="0"></div>
+        <h3 class="course-title">Preventing Sexual Harassment at Work</h3>
+        <div class="course-desc">For every employee and manager, built around the employer's duty to take reasonable steps to prevent sexual harassment.</div>
         <div class="course-actions">
-          <a class="course-cta-link" href="one-health-course/index.html">Start course →</a>
+          <a class="course-cta-link" href="mailto:hello@exceleratelearning.co.uk?subject=Tell%20me%20when%20the%20sexual%20harassment%20course%20launches">Tell me when it launches →</a>
         </div>
       </div>
     </div>
 
   </div>
-</div>
+</section>
 
-<!-- LMS UPSELL -->
+<!-- ═══════════════════════ HOW IT WORKS ═══════════════════════ -->
+<section class="section" style="padding-top:0;">
+  <div class="sec-header">
+    <div class="sec-eyebrow blue">How it works</div>
+    <h2 class="sec-h2">See it first. Pay for what you use.</h2>
+  </div>
+  <div class="steps">
+    <div class="step">
+      <h3>Take the whole course</h3>
+      <p>Every course is free to take in full on this site, so you know exactly what your staff will get. Just your name and email to start.</p>
+    </div>
+    <div class="step">
+      <h3>Pick how to roll it out</h3>
+      <p>No LMS? Staff take it here and you buy a certificate for each one. Have an LMS? License the course file and upload it.</p>
+    </div>
+    <div class="step">
+      <h3>Make it yours</h3>
+      <p>Add your logo and colours, or go further and have your own policies, processes and contacts written into the course.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ PRICING ═══════════════════════ -->
 <div class="divider-grad"></div>
-<div class="section-sm">
-  <div class="card lms-upsell-card">
-    <div class="sec-eyebrow" style="text-align:center;">Need more than one course?</div>
-    <h2 class="sec-h2" style="margin-bottom:12px;">If you need a full LMS, that's a different job, and that's fine.</h2>
-    <p class="sec-sub" style="margin:0 auto 28px;max-width:600px;">Hosting, reporting and admin across a whole team is a different problem to solve than a single course. LearnWorlds is a solid platform for that if you want to self-serve, or we can set the whole thing up for you.</p>
-    <div class="cta-buttons">
-      <a class="btn-secondary" href="https://get.learnworlds.com/oitu4eu6gqiz" target="_blank" rel="noopener sponsored">Check out LearnWorlds</a>
-      <a class="btn-primary" href="mailto:hello@exceleratelearning.co.uk?subject=LMS%20set-up%20enquiry">Talk to us about building yours</a>
+<section class="section" id="pricing">
+  <div class="sec-header" style="text-align:center;">
+    <div class="sec-eyebrow" style="text-align:center;">Pricing</div>
+    <h2 class="sec-h2">Simple prices, per course</h2>
+    <p class="sec-sub" style="margin:0 auto;max-width:640px;">The same four options on every course. Prices exclude VAT.</p>
+  </div>
+
+  <div class="price-grid">
+    <div class="price-card c-yellow">
+      <div class="price-name">Certificate</div>
+      <div class="price-for">No LMS? Your staff take the course here.</div>
+      <div class="price-amount">£10 <small>per learner</small></div>
+      <div class="price-renew">&nbsp;</div>
+      <ul class="price-list">
+        <li>Full course on our site, free to take</li>
+        <li>Certificate of Completion with name, date and score</li>
+        <li>Unique ID anyone can check online</li>
+      </ul>
+      <div class="price-status" style="font-size:12px;">Buy a team pack from each course page</div>
+    </div>
+    <div class="price-card c-green">
+      <div class="price-name">Unbranded licence</div>
+      <div class="price-for">Have an LMS? Get the course file, ready to upload.</div>
+      <div class="price-amount">£300 <small>a year</small></div>
+      <div class="price-renew">Renews at £300 a year</div>
+      <ul class="price-list">
+        <li>SCORM package for any LMS</li>
+        <li>Unlimited learners in your organisation</li>
+        <li>Learner handout and updates</li>
+      </ul>
+    </div>
+    <div class="price-card featured c-pink">
+      <span class="price-flag">Recommended</span>
+      <div class="price-name">Branded licence</div>
+      <div class="price-for">Your organisation's look, so it feels like your own training.</div>
+      <div class="price-amount">£450 <small>first year</small></div>
+      <div class="price-renew">Then £300 a year</div>
+      <ul class="price-list">
+        <li>Everything in unbranded</li>
+        <li>Your logo and brand colours</li>
+        <li>Handout in your branding</li>
+      </ul>
+    </div>
+    <div class="price-card c-blue">
+      <div class="price-name">Bespoke licence</div>
+      <div class="price-for">Your branding plus your own policies and procedures.</div>
+      <div class="price-amount">£800 <small>first year</small></div>
+      <div class="price-renew">Then £300 a year</div>
+      <ul class="price-list">
+        <li>Everything in branded</li>
+        <li>Your policies, processes and contacts added at the right points, as set out in each course's curriculum guide</li>
+      </ul>
     </div>
   </div>
-</div>
+  <p class="price-foot">Buy from each course page. Need an invoice or purchase order? <a href="mailto:hello@exceleratelearning.co.uk?subject=Course%20licence%20-%20invoice%20request">Email us</a>.<br>See our <a href="/learn/terms/">course licence and certificate terms</a>.</p>
+</section>
+
+<!-- ═══════════════════════ FREE EXAMPLES ═══════════════════════ -->
+<div class="divider-grad"></div>
+<section class="section">
+  <div class="sec-header">
+    <div class="sec-eyebrow blue">Free to explore</div>
+    <h2 class="sec-h2">More of our work, open to everyone</h2>
+    <p class="sec-sub">Courses and toolkits from our higher education projects, shared freely.</p>
+  </div>
+  <div class="course-grid">
+    <div class="course-card">
+      <a class="course-thumb-link" href="/learn/community-engaged-learning-toolkit/">
+        <div class="course-thumb">
+          <img src="/learn/community-engaged-learning-toolkit/course/story_content/thumbnail.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+          <span class="course-badge">Toolkit</span>
+        </div>
+      </a>
+      <div class="course-body">
+        <a class="course-title-link" href="/learn/community-engaged-learning-toolkit/"><h3 class="course-title">Community Engaged Learning Toolkit</h3></a>
+        <div class="course-desc">A practical toolkit for embedding community-engaged learning into programme design, covering partnerships, planning and evaluation.</div>
+        <div class="course-rating" data-course-slug="community-engaged-learning-toolkit" data-rating-avg="0" data-rating-count="0"></div>
+        <div class="course-actions"><a class="course-cta-link" href="/learn/community-engaged-learning-toolkit/">Start toolkit →</a></div>
+      </div>
+    </div>
+    <div class="course-card">
+      <a class="course-thumb-link" href="/learn/one-health-course/">
+        <div class="course-thumb">
+          <img src="/learn/one-health-course/thumbnail.jpg" alt="" loading="lazy" onerror="this.style.display='none'">
+          <span class="course-badge">Course</span>
+        </div>
+      </a>
+      <div class="course-body">
+        <a class="course-title-link" href="/learn/one-health-course/"><h3 class="course-title">One Health Course</h3></a>
+        <div class="course-desc">How human, animal and environmental health connect, told through antimicrobial resistance and E. coli. Pick your discipline and work through real case studies.</div>
+        <div class="course-rating" data-course-slug="one-health-course" data-rating-avg="0" data-rating-count="0"></div>
+        <div class="course-actions"><a class="course-cta-link" href="/learn/one-health-course/">Start course →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════ BESPOKE ═══════════════════════ -->
+<section class="section-sm">
+  <div class="card learn-cta">
+    <div class="sec-eyebrow" style="text-align:center;">Need something else?</div>
+    <h2 class="sec-h2" style="margin-bottom:12px;">Can't find the course you need? We'll build it.</h2>
+    <p class="sec-sub" style="margin:0 auto 28px;max-width:600px;">Bespoke courses, learner pathways and full LMS set-up, designed around your people and your processes.</p>
+    <div class="cta-buttons">
+      <a class="btn-primary" href="/bespoke-elearning-uk.html">Bespoke e-learning</a>
+      <a class="btn-secondary" href="/#contact">Talk to us</a>
+    </div>
+  </div>
+</section>
+
+</main>
 
 <!-- FOOTER -->
 <div class="footer">
   <div class="footer-grid">
     <div class="footer-brand">
-      <img src="../assets/eXcelerate_Learning_square.png" alt="eXcelerate Learning" onerror="this.style.display='none'">
+      <img src="/assets/eXcelerate_Learning_square.png" alt="eXcelerate Learning" onerror="this.style.display='none'">
       <div class="footer-wordmark">eXcelerate Learning</div>
       <div class="footer-tagline">Bespoke solutions, remarkable results.</div>
       <div style="font-size:12px;color:var(--fg3);"><a href="mailto:hello@exceleratelearning.co.uk" class="footer-link">hello@exceleratelearning.co.uk</a></div>
@@ -221,8 +298,9 @@
     <div>
       <div class="footer-col-title">For you</div>
       <div class="footer-links">
-        <a class="footer-link" href="../higher-education.html">Higher Education</a>
-        <a class="footer-link" href="../corporate.html">Corporate and SME</a>
+        <a class="footer-link" href="/higher-education.html">Higher Education</a>
+        <a class="footer-link" href="/corporate.html">Corporate and SME</a>
+        <a class="footer-link" href="/learn/">Off-the-shelf courses</a>
         <a class="footer-link" href="/blog/">Blog</a>
       </div>
     </div>
@@ -231,11 +309,12 @@
       <div class="footer-links">
         <a class="footer-link" href="/#services">Services</a>
         <a class="footer-link" href="/#our-work">Our Work</a>
-        <a class="footer-link" href="../about.html">About Us</a>
+        <a class="footer-link" href="/about.html">About Us</a>
         <a class="footer-link" href="/#contact">Contact</a>
         <a class="footer-link" href="/faq.html">FAQs</a>
-        <a class="footer-link" href="../privacy-policy.html">Privacy Policy</a>
-        <a class="footer-link" href="../cookie-policy.html">Cookie Policy</a>
+        <a class="footer-link" href="/learn/terms/">Course licence terms</a>
+        <a class="footer-link" href="/privacy-policy.html">Privacy Policy</a>
+        <a class="footer-link" href="/cookie-policy.html">Cookie Policy</a>
         <a class="footer-link" href="#" onclick="if(window.exlConsent)window.exlConsent.openPrefs();return false;">Cookie settings</a>
       </div>
     </div>
@@ -253,13 +332,12 @@
   </div>
 </div>
 
-<!-- Cookie consent banner -->
-<script src="../consent.js" defer></script>
-<script src="../analytics.js" defer></script>
+<script src="/consent.js" defer></script>
+<script src="/analytics.js" defer></script>
+<script src="/learn/learn-shop.js" defer></script>
 
-<!-- Star rating — reads the live aggregate from Supabase (course_rating_summary   -->
-<!-- view), falls back to "Not yet rated" if the fetch fails or nothing exists yet. -->
-<script src="supabase-config.js"></script>
+<!-- Star ratings from Supabase (course_rating_summary view); falls back to "Not yet rated". -->
+<script src="/learn/supabase-config.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
   function renderRating(el, avg, count) {
@@ -268,51 +346,26 @@
       ? '<span class="rating-avg">' + avg.toFixed(1) + '</span> <span class="rating-count">(' + count + ' rating' + (count === 1 ? '' : 's') + ')</span>'
       : '<span class="rating-count">Not yet rated</span>';
     el.innerHTML =
-      '<span class="stars" aria-hidden="true">' +
-        '<span class="stars-bg">★★★★★</span>' +
-        '<span class="stars-fg" style="width:' + pct + '%">★★★★★</span>' +
-      '</span>' +
+      '<span class="stars" aria-hidden="true"><span class="stars-bg">★★★★★</span><span class="stars-fg" style="width:' + pct + '%">★★★★★</span></span>' +
       '<span>' + label + '</span>';
   }
-
   (function () {
     try {
       var els = document.querySelectorAll('.course-rating[data-course-slug]');
-      console.log('[exl-rating] found', els.length, 'rating element(s) on the page');
       if (!els.length) return;
-
-      // Render the placeholder immediately so there's no layout flash while the
-      // network request is in flight.
-      els.forEach(function (el) {
-        renderRating(el, parseFloat(el.dataset.ratingAvg || '0'), parseInt(el.dataset.ratingCount || '0', 10));
-      });
-      console.log('[exl-rating] placeholder render complete');
-
-      if (!window.supabase) { console.warn('[exl-rating] window.supabase is not defined — supabase-js failed to load (CDN blocked?)'); return; }
-      if (!window.SUPABASE_URL) { console.warn('[exl-rating] window.SUPABASE_URL is not defined — supabase-config.js failed to load'); return; }
+      els.forEach(function (el) { renderRating(el, 0, 0); });
+      if (!window.supabase || !window.SUPABASE_URL) return;
       var client = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
-
       els.forEach(function (el) {
-        var slug = el.dataset.courseSlug;
-        client
-          .from('course_rating_summary')
-          .select('avg_rating, rating_count')
-          .eq('course_slug', slug)
-          .maybeSingle()
+        client.from('course_rating_summary').select('avg_rating, rating_count')
+          .eq('course_slug', el.dataset.courseSlug).maybeSingle()
           .then(function (res) {
-            console.log('[exl-rating] fetch result for', slug, res);
-            if (res.error || !res.data) return; // keep the placeholder on any failure
+            if (res.error || !res.data) return;
             renderRating(el, parseFloat(res.data.avg_rating) || 0, parseInt(res.data.rating_count, 10) || 0);
-          })
-          .catch(function (err) {
-            console.error('[exl-rating] fetch threw for', slug, err);
-          });
+          }, function () {});
       });
-    } catch (err) {
-      console.error('[exl-rating] script error:', err);
-    }
+    } catch (err) {}
   })();
 </script>
-
 </body>
 </html>

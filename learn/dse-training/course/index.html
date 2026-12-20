@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSE: Working Safely with Screens | eXcelerate Learning</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://exceleratelearning.co.uk/learn/dse-training/">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rowdies:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #16162A; --surface: #1E1E38;
+    --pink: #FF00FB; --blue: #02A9EB; --green: #28BAA9; --yellow: #F7D445;
+    --fg1: #FFFFFF; --fg2: #9B9BC4;
+    --border: rgba(255,255,255,0.07);
+  }
+  html, body { height: 100%; background: var(--bg); font-family: 'Open Sans', sans-serif; overflow: hidden; }
+  .bar { display: flex; align-items: center; gap: 14px; height: 56px; padding: 0 20px; background: var(--surface); border-bottom: 1px solid var(--border); }
+  .bar img { height: 28px; }
+  .bar .title { color: var(--fg1); font-size: 14px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .bar .bar-link { margin-left: auto; font-size: 12px; font-weight: 700; color: var(--green); text-decoration: none; border: 1px solid rgba(40,186,169,0.35); border-radius: 999px; padding: 6px 14px; white-space: nowrap; }
+  .bar .bar-link:hover { background: rgba(40,186,169,0.12); }
+  .frame-wrap { position: relative; width: 100%; height: calc(100% - 56px); background: #000; }
+  iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: #fff; }
+  .loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: var(--fg2); font-size: 13px; }
+
+  /* Sign-up gate */
+  .signup-gate { position: absolute; inset: 0; z-index: 20; background: var(--bg); display: flex; align-items: center; justify-content: center; padding: 24px; overflow-y: auto; }
+  .signup-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 36px 32px; max-width: 400px; width: 100%; text-align: center; }
+  .signup-title { font-family: 'Rowdies', cursive; font-size: 22px; color: var(--fg1); margin-bottom: 8px; }
+  .signup-sub { font-size: 13px; color: var(--fg2); line-height: 1.5; margin-bottom: 22px; }
+  .signup-field { margin-bottom: 12px; text-align: left; }
+  .signup-field label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg2); margin-bottom: 6px; }
+  .signup-field input { width: 100%; padding: 11px 14px; border-radius: 10px; font-size: 14px; background: var(--bg); border: 1px solid rgba(255,255,255,0.18); color: var(--fg1); font-family: 'Open Sans', sans-serif; }
+  .signup-field input:focus { outline: 2px solid var(--green); outline-offset: 1px; border-color: var(--green); }
+  .signup-error { color: #FF5C93; font-size: 12px; margin-bottom: 10px; min-height: 16px; text-align: left; }
+  .signup-submit { width: 100%; padding: 13px; border-radius: 999px; border: none; cursor: pointer; background: linear-gradient(135deg, #4FE0C9, #1E8F7E); color: #0D0D1A; font-size: 14px; font-weight: 700; font-family: 'Open Sans', sans-serif; margin-top: 4px; }
+  .signup-submit:focus-visible { outline: 3px solid var(--yellow); outline-offset: 3px; }
+  .signup-submit:disabled { opacity: 0.6; cursor: default; }
+  .signup-privacy { font-size: 11px; color: var(--fg2); margin-top: 14px; line-height: 1.5; }
+  .signup-privacy a { color: #5BAAE7; }
+
+  /* "You passed" bar: slides up after the assessment is passed, never blocks the course */
+  .pass-bar { position: absolute; left: 50%; bottom: 18px; transform: translate(-50%, 140%); z-index: 15; width: min(760px, calc(100% - 32px)); background: var(--surface); border: 1px solid rgba(40,186,169,0.45); border-radius: 18px; padding: 16px 18px 16px 22px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); display: flex; align-items: center; gap: 16px; transition: transform 0.4s ease; }
+  .pass-bar.show { transform: translate(-50%, 0); }
+  .pass-bar-text { flex: 1; font-size: 13px; color: var(--fg2); line-height: 1.5; }
+  .pass-bar-text strong { color: var(--fg1); font-size: 14px; display: block; margin-bottom: 2px; }
+  .pass-bar a { font-size: 13px; font-weight: 700; text-decoration: none; border-radius: 999px; padding: 9px 16px; white-space: nowrap; }
+  .pass-bar .pb-primary { color: #0D0D1A; background: linear-gradient(135deg, #4FE0C9, #1E8F7E); }
+  .pass-bar .pb-close { background: none; border: none; color: var(--fg2); font-size: 20px; cursor: pointer; padding: 4px 6px; line-height: 1; }
+  @media (max-width: 640px) { .pass-bar { flex-direction: column; align-items: stretch; text-align: center; } .bar .title { display: none; } }
+  @media (prefers-reduced-motion: reduce) { .pass-bar { transition: none; } }
+
+  /* End-of-course overlay (on SCORM Terminate) */
+  .exit-overlay { position: absolute; inset: 0; z-index: 25; background: rgba(13,13,26,0.92); backdrop-filter: blur(6px); display: none; align-items: center; justify-content: center; padding: 24px; }
+  .exit-overlay.show { display: flex; }
+  .exit-card { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 36px 32px; max-width: 420px; width: 100%; text-align: center; box-shadow: 0 30px 60px rgba(0,0,0,0.5); }
+  .exit-title { font-family: 'Rowdies', cursive; font-size: 22px; color: var(--fg1); margin-bottom: 8px; }
+  .exit-sub { font-size: 13px; color: var(--fg2); line-height: 1.5; margin-bottom: 20px; }
+  .exit-stars { display: flex; gap: 8px; justify-content: center; margin-bottom: 4px; }
+  .rate-star { font-size: 32px; line-height: 1; color: rgba(255,255,255,0.25); background: none; border: none; cursor: pointer; padding: 0; transition: color 0.15s; }
+  .rate-star:hover, .rate-star:focus-visible { color: var(--yellow); outline: none; }
+  .exit-actions { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
+  .exit-btn { font-size: 14px; font-weight: 700; text-decoration: none; border-radius: 999px; padding: 12px 20px; transition: all 0.2s; }
+  .exit-btn-primary { color: #0D0D1A; background: linear-gradient(135deg, #4FE0C9, #1E8F7E); }
+  .exit-btn-secondary { color: var(--fg1); border: 1px solid rgba(255,255,255,0.18); }
+  .exit-skip { margin-top: 14px; background: none; border: none; color: var(--fg2); font-size: 12px; text-decoration: underline; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <a href="/learn/dse-training/"><img src="/assets/eXcelerate_Learning_white_text_logo.png" alt="eXcelerate Learning: back to the course page"></a>
+  <span class="title">DSE: Working Safely with Screens</span>
+  <a class="bar-link" href="/learn/dse-training/#options" target="_blank" rel="noopener">License this course</a>
+</div>
+
+<div class="frame-wrap">
+  <div class="loading" id="loading" style="display:none;">Loading course&hellip;</div>
+  <iframe id="course-frame" title="DSE: Working Safely with Screens course" allow="autoplay; fullscreen" onload="document.getElementById('loading').style.display='none'"></iframe>
+
+  <!-- Required before the course loads. Details go to Supabase for our own records only. -->
+  <div class="signup-gate" id="signup-gate">
+    <div class="signup-card" role="dialog" aria-labelledby="signup-title">
+      <div class="signup-title" id="signup-title">Before you start</div>
+      <p class="signup-sub">The whole course is free to take. Just a few details so we know who's using it. No password, no account.</p>
+      <form id="signup-form" novalidate>
+        <div class="signup-field">
+          <label for="signup-name">Name</label>
+          <input type="text" id="signup-name" autocomplete="name" required>
+        </div>
+        <div class="signup-field">
+          <label for="signup-email">Work email</label>
+          <input type="email" id="signup-email" autocomplete="email" required>
+        </div>
+        <div class="signup-field">
+          <label for="signup-organisation">Organisation</label>
+          <input type="text" id="signup-organisation" autocomplete="organization" required>
+        </div>
+        <div class="signup-error" id="signup-error" role="alert"></div>
+        <button class="signup-submit" type="submit" id="signup-submit">Start course</button>
+      </form>
+      <div class="signup-privacy">By continuing you agree to our <a href="/privacy-policy.html" target="_blank" rel="noopener">Privacy Policy</a>. We record your progress, and we may email you about this course and rolling it out to your team. You can unsubscribe at any time.</div>
+    </div>
+  </div>
+
+  <!-- Shown once the final assessment is passed. Does not block the course. -->
+  <div class="pass-bar" id="pass-bar" role="status" aria-live="polite">
+    <div class="pass-bar-text">
+      <strong>Well done, you've passed.</strong>
+      <span id="pass-bar-msg">Need evidence for your employer? Get your Certificate of Completion for £10, or free with a team code from your employer.</span>
+    </div>
+    <a class="pb-primary" href="/learn/certificate/?course=dse-training" target="_blank" rel="noopener">Get your certificate</a>
+    <button class="pb-close" type="button" aria-label="Close" onclick="document.getElementById('pass-bar').classList.remove('show')">&times;</button>
+  </div>
+
+  <!-- End-of-course overlay, fired off the SCORM Terminate() call -->
+  <div class="exit-overlay" id="exit-overlay">
+    <div class="exit-card" role="dialog" aria-labelledby="exit-title">
+      <div id="exit-step-rate">
+        <div class="exit-title" id="exit-title">How was this course?</div>
+        <p class="exit-sub">Tap a star to let us know. It only takes a second.</p>
+        <div class="exit-stars" id="exit-stars">
+          <button class="rate-star" type="button" data-value="1" aria-label="1 star">★</button>
+          <button class="rate-star" type="button" data-value="2" aria-label="2 stars">★</button>
+          <button class="rate-star" type="button" data-value="3" aria-label="3 stars">★</button>
+          <button class="rate-star" type="button" data-value="4" aria-label="4 stars">★</button>
+          <button class="rate-star" type="button" data-value="5" aria-label="5 stars">★</button>
+        </div>
+        <button class="exit-skip" type="button" id="exit-skip">Skip</button>
+      </div>
+      <div id="exit-step-actions" style="display:none;">
+        <div class="exit-title">Thanks for taking the course</div>
+        <p class="exit-sub">Passed? Get your Certificate of Completion. Want this for your whole team? See the options for employers.</p>
+        <div class="exit-actions">
+          <a class="exit-btn exit-btn-primary" href="/learn/certificate/?course=dse-training">Get your certificate</a>
+          <a class="exit-btn exit-btn-secondary" href="/learn/dse-training/#options">Options for employers</a>
+          <a class="exit-btn exit-btn-secondary" href="/learn/">Back to Learn</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ✏️ COURSE SOURCE: the one line to change if the course files move to other hosting
+     (e.g. Cloudflare R2 or Supabase Storage). Must be the SCORM launch file. -->
+<script>
+  window.EXL_COURSE = {
+    slug: 'dse-training',
+    src: 'scorm/scormdriver/indexAPI.html'
+  };
+</script>
+
+<!-- scorm-again: SCORM 2004 API so the Rise package runs and we can read completion and pass. -->
+<script src="https://cdn.jsdelivr.net/npm/scorm-again@latest/dist/scorm-again.min.js"></script>
+<script>
+  window.API_1484_11 = new Scorm2004API({ autocommit: false, logLevel: 4 });
+</script>
+<script src="/learn/supabase-config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="/consent.js" defer></script>
+<script src="/analytics.js" defer></script>
+
+<script>
+(function () {
+  'use strict';
+  var C = window.EXL_COURSE;
+  var LEARNER_KEY = 'exl_learner_' + C.slug;
+  var STAGE_KEY = 'exl_stages_' + C.slug;
+  var RATED_KEY = 'exl_rated_' + C.slug;
+
+  var client = null;
+  try {
+    if (window.supabase && window.SUPABASE_URL) {
+      client = window.supabase.createClient(window.SUPABASE_URL, window.SUPABASE_ANON_KEY);
+    }
+  } catch (e) { client = null; }
+
+  function track(name, params) { if (typeof window.exlTrack === 'function') window.exlTrack(name, params); }
+  function getLearner() { try { return JSON.parse(localStorage.getItem(LEARNER_KEY) || 'null'); } catch (e) { return null; } }
+  function getStages() { try { return JSON.parse(localStorage.getItem(STAGE_KEY) || '{}'); } catch (e) { return {}; } }
+
+  // Records each stage once per browser: started, completed, passed.
+  // Writes to the course_progress table (insert-only for the public key).
+  function logStage(stage, extra) {
+    var stages = getStages();
+    if (stages[stage]) return;
+    stages[stage] = new Date().toISOString();
+    try { localStorage.setItem(STAGE_KEY, JSON.stringify(stages)); } catch (e) {}
+    var l = getLearner() || {};
+    track('course_' + stage, { course: C.slug });
+    if (!client) return;
+    var row = { course_slug: C.slug, stage: stage, email: l.email || null, name: l.name || null, organisation: l.organisation || null };
+    if (extra && typeof extra.score === 'number') row.score = extra.score;
+    client.from('course_progress').insert(row).then(function () {}, function () {});
+  }
+
+  /* ---------- Sign-up gate ---------- */
+  var gate = document.getElementById('signup-gate');
+  var frame = document.getElementById('course-frame');
+  var loading = document.getElementById('loading');
+
+  function loadCourse() {
+    gate.style.display = 'none';
+    loading.style.display = 'flex';
+    frame.src = C.src;
+    logStage('started');
+  }
+
+  if (getLearner()) {
+    loadCourse();
+  } else {
+    var form = document.getElementById('signup-form');
+    var errorEl = document.getElementById('signup-error');
+    var submitBtn = document.getElementById('signup-submit');
+    var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var name = document.getElementById('signup-name').value.trim();
+      var email = document.getElementById('signup-email').value.trim();
+      var organisation = document.getElementById('signup-organisation').value.trim();
+      if (!name) { errorEl.textContent = 'Please enter your name.'; return; }
+      if (!EMAIL_RE.test(email)) { errorEl.textContent = 'Please enter a valid email address.'; return; }
+      if (!organisation) { errorEl.textContent = 'Please enter your organisation.'; return; }
+      errorEl.textContent = '';
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Starting…';
+      try { localStorage.setItem(LEARNER_KEY, JSON.stringify({ name: name, email: email, organisation: organisation })); } catch (err) {}
+      if (!client) { loadCourse(); return; } // never trap someone behind a broken network call
+      client.from('course_signups').insert({ course_slug: C.slug, name: name, email: email, organisation: organisation })
+        .then(loadCourse, loadCourse);
+    });
+  }
+
+  /* ---------- Watch the SCORM data for completion and pass ---------- */
+  var api = window.API_1484_11;
+  var passBar = document.getElementById('pass-bar');
+  // Rise may report a pass as success_status "passed", or only as a score plus
+  // "completed" (when published as complete/incomplete). Treat either as a pass.
+  var PASS_MARK = 80;
+  var lastScore = null, completed = false, passed = false;
+  function checkPass() {
+    if (passed) return;
+    if (lastScore !== null && lastScore >= PASS_MARK) {
+      passed = true;
+      logStage('passed', { score: lastScore });
+      passBar.classList.add('show');
+    }
+  }
+  if (api && typeof api.SetValue === 'function') {
+    var originalSet = api.SetValue.bind(api);
+    api.SetValue = function (el, val) {
+      var r = originalSet(el, val);
+      try {
+        if (el === 'cmi.score.scaled') { var s = parseFloat(val); if (!isNaN(s)) lastScore = Math.round(s * 100); }
+        if (el === 'cmi.score.raw' && lastScore === null) { var raw = parseFloat(val); if (!isNaN(raw)) lastScore = Math.round(raw); }
+        if (el === 'cmi.completion_status' && val === 'completed') { completed = true; logStage('completed'); }
+        if (el === 'cmi.success_status' && val === 'passed') {
+          if (lastScore === null) lastScore = PASS_MARK;
+          passed = true;
+          logStage('passed', { score: lastScore });
+          passBar.classList.add('show');
+        }
+        checkPass();
+      } catch (e) {}
+      return r;
+    };
+  }
+
+  /* ---------- End-of-course overlay on Terminate ---------- */
+  var overlay = document.getElementById('exit-overlay');
+  var stepRate = document.getElementById('exit-step-rate');
+  var stepActions = document.getElementById('exit-step-actions');
+  var shown = false;
+  function showActions() { stepRate.style.display = 'none'; stepActions.style.display = 'block'; }
+  function showOverlay() {
+    if (shown) return;
+    shown = true;
+    if (localStorage.getItem(RATED_KEY)) showActions();
+    overlay.classList.add('show');
+  }
+  document.querySelectorAll('#exit-stars .rate-star').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var value = parseInt(btn.getAttribute('data-value'), 10);
+      if (client) client.from('course_ratings').insert({ course_slug: C.slug, rating: value }).then(function () {}, function () {});
+      try { localStorage.setItem(RATED_KEY, '1'); } catch (e) {}
+      showActions();
+    });
+  });
+  document.getElementById('exit-skip').addEventListener('click', showActions);
+  if (api && typeof api.Terminate === 'function') {
+    var originalTerminate = api.Terminate.bind(api);
+    api.Terminate = function (p) { var r = originalTerminate(p); showOverlay(); return r; };
+  }
+})();
+</script>
+</body>
+</html>

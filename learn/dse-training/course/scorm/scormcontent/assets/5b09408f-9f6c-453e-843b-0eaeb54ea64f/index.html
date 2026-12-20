@@ -1,0 +1,77 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Does This Count?</title><style>/* ===== BRAND TOKENS: the only place colours live. White-label = edit these two lines. ===== */
+:root{--primary:#FF00FB;--secondary:#02A9EB;
+--navy:#16162A;--ink:#16162A;--paper:#FFFFFF;--soft:#F4F4F8;--line:#C9C9D6;--ok:#1E7F72;--focus:#02A9EB}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:transparent}
+body{font-family:"Open Sans",Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.55;font-size:17px}
+.wrap{max-width:860px;margin:0 auto;padding:8px 4px 16px}
+h2,h3{font-family:Rowdies,"Open Sans",Arial,sans-serif;font-weight:700;line-height:1.25;margin:0 0 8px}
+h2{font-size:22px}h3{font-size:19px}
+button{font:inherit;min-height:48px;min-width:48px;padding:10px 18px;border-radius:12px;border:2px solid var(--navy);background:var(--paper);color:var(--navy);cursor:pointer;text-align:left}
+button:hover{background:var(--soft)}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.btn-main{background:var(--navy);color:#fff}.btn-main:hover{background:#2a2a48}
+.band{background:var(--navy);color:#fff;border-radius:14px;padding:18px 20px}
+.band .accent{color:var(--primary)}
+.panel{border:2px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--paper)}
+.feedback{border-left:6px solid var(--primary);background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:12px}
+.feedback.good{border-left-color:var(--ok)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:600px){.grid2{grid-template-columns:1fr}body{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+[hidden]{display:none!important}
+
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.tag{display:inline-block;background:var(--primary);color:var(--navy);font-weight:700;border-radius:999px;padding:2px 12px;font-size:14px;margin-bottom:6px}
+.ans{flex:1 1 140px;text-align:center;font-weight:700}.ans[aria-pressed="true"]{background:var(--navy);color:#fff}
+.count{font-size:15px}.small{font-size:15px;padding:6px 12px;min-height:44px}
+.person{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;align-items:start;margin-bottom:8px}
+.person img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--soft)}
+@media (max-width:600px){.person{grid-template-columns:1fr}}
+</style></head><body><div class="wrap">
+<div class="top"><h2>Does This Count?</h2><button class="small" id="chg" aria-expanded="false">Change role</button></div>
+<div class="row" id="pick" hidden></div>
+<div id="stage"></div><p id="live" class="sr" aria-live="polite"></p></div>
+<script>/* ===== Shared library: role store, completion, announcements. No audio, no external requests. ===== */
+var ROLE_KEY='dse_role';
+var ROLES={office:'Office-based',home:'Home or hybrid',hotdesk:'Hot-desker',mobile:'Mobile worker'};
+function getRole(){try{var r=localStorage.getItem(ROLE_KEY);return ROLES[r]?r:null}catch(e){return null}}
+function setRole(r){try{localStorage.setItem(ROLE_KEY,r);return true}catch(e){return false}}
+function onRoleChange(fn){var last=getRole();function c(){var r=getRole();if(r!==last){last=r;fn(r)}}
+ window.addEventListener('storage',function(e){if(e.key===ROLE_KEY)c()});window.addEventListener('focus',c);
+ document.addEventListener('visibilitychange',c);window.addEventListener('pageshow',c);setInterval(c,1500)}
+var _done=false;function complete(){if(_done)return;_done=true;try{window.parent.postMessage({type:'complete'},'*')}catch(e){}}
+function say(t,assertive){var el=document.getElementById(assertive?'alert':'live');if(!el)return;el.textContent='';setTimeout(function(){el.textContent=t},50)}
+function img(src,alt,cls){var i=document.createElement('img');i.src=src;i.alt=alt||'';if(cls)i.className=cls;i.onerror=function(){i.style.display='none'};return i}
+
+var P={office:{n:'Priya',t:'Priya works at her desk on two monitors for most of every day.',a:'yes',r:'Yes. Daily, and well over an hour at a time. Priya is a DSE user.',w:'Priya is a DSE user. She\'s at a screen every day for long stretches, which is exactly who the rules protect.'},
+home:{n:'Sam',t:'Sam works on a laptop at the kitchen table, three days a week at home and two in the office.',a:'yes',r:'Yes. Home and hybrid workers are covered just like office staff. Sam\'s kitchen table counts.',w:'Sam is covered. Splitting time between home and office doesn\'t take you out of the rules. Your home set-up needs the same care.'},
+hotdesk:{n:'Jo',t:'Jo uses a different desk every day and spends around five hours a day on screen.',a:'yes',r:'Yes. Changing desks doesn\'t change the rules. Hot-deskers are users, and they should check each new desk before settling in.',w:'Jo is a DSE user. The desk changes, the screen time doesn\'t. That\'s why a quick check at every new desk matters.'},
+mobile:{n:'Ali',t:'Ali is a field engineer who writes up reports on a laptop for a couple of hours every day, in the van or at client sites.',a:'yes',r:'Yes. Mobile workers are covered too. No fixed desk means Ali has to think harder about where and how he works.',w:'Ali counts. He uses a laptop daily for long stretches, so the rules apply wherever he\'s working.'},
+tom:{n:'Tom',t:'Tom works in a warehouse and checks a stock screen for a minute or two, a few times a shift.',a:'no',r:'Right. Brief, occasional use like Tom\'s isn\'t covered by the DSE rules. His other health and safety protections still apply.',w:'Not this time. The rules are for daily use of an hour or more at a time. A minute here and there doesn\'t make Tom a DSE user.'},
+lena:{n:'Lena',t:'Lena runs a site office. Some weeks she\'s on her laptop for hours at a time; other weeks she hardly opens it.',a:'depends',r:'Good call. Lena\'s use varies, so it depends on her normal pattern of work. If you\'re unsure about your own, ask for a workstation assessment and find out.',w:'It\'s not clear-cut. Whether Lena counts depends on her normal pattern of work. When in doubt, ask for an assessment rather than guess.'}};
+var IMGS={office:'IMG-14a.jpg',home:'IMG-14b.jpg',hotdesk:'IMG-14c.jpg',mobile:'IMG-14d.jpg',tom:'IMG-14e.jpg',lena:'IMG-14f.jpg'};
+var BASE=['office','home','hotdesk','mobile','tom','lena'],LBL={yes:'Yes',no:'No',depends:'It depends'};
+var st=document.getElementById('stage'),pickEl=document.getElementById('pick'),chg=document.getElementById('chg');
+var order,idx,score,role;
+Object.keys(ROLES).forEach(function(k){var b=document.createElement('button');b.className='small';b.textContent=ROLES[k];b.addEventListener('click',function(){setRole(k);togglePick(false);start(k)});pickEl.appendChild(b)});
+function togglePick(o){pickEl.hidden=!o;chg.setAttribute('aria-expanded',o?'true':'false');if(o)pickEl.querySelector('button').focus()}
+chg.addEventListener('click',function(){togglePick(pickEl.hidden)});
+function start(r){role=r;if(!r){st.innerHTML='<div class="panel"><p><strong>Which fits you best?</strong> Choose your role above to start.</p></div>';togglePick(true);return}
+ order=[r].concat(BASE.filter(function(k){return k!==r}));idx=0;score=0;show()}
+function show(){var k=order[idx],p=P[k];st.innerHTML='';var pn=document.createElement('div');pn.className='panel';
+ if(idx===0){var tg=document.createElement('span');tg.className='tag';tg.textContent='Someone like you';pn.appendChild(tg)}
+ var c=document.createElement('p');c.className='count';c.textContent='Person '+(idx+1)+' of 6';pn.appendChild(c);
+ var ps=document.createElement('div');ps.className='person';ps.appendChild(img('images/'+IMGS[k],''));var tx=document.createElement('div');ps.appendChild(tx);pn.appendChild(ps);
+ var h=document.createElement('h3');h.textContent=p.n;tx.appendChild(h);var t=document.createElement('p');t.textContent=p.t;tx.appendChild(t);
+ var q=document.createElement('p');q.innerHTML='<strong>Is '+p.n+' a DSE user?</strong>';tx.appendChild(q);
+ var row=document.createElement('div');row.className='row';['yes','no','depends'].forEach(function(a){var b=document.createElement('button');b.className='ans';b.textContent=LBL[a];b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){answer(a,b,row)});row.appendChild(b)});
+ pn.appendChild(row);st.appendChild(pn);pn.querySelector('h3').setAttribute('tabindex','-1');if(idx>0)pn.querySelector('h3').focus()}
+function answer(a,btn,row){var p=P[order[idx]],ok=a===p.a;if(ok)score++;
+ Array.prototype.forEach.call(row.children,function(b){b.disabled=true});btn.setAttribute('aria-pressed','true');
+ var f=document.createElement('div');f.className='feedback'+(ok?' good':'');f.textContent=(ok?'Correct. ':'Not quite. ')+(ok?p.r:p.w);st.firstChild.appendChild(f);say(f.textContent);
+ var n=document.createElement('button');n.className='btn-main';n.style.marginTop='12px';n.textContent=idx<5?'Next person':'See how you did';n.addEventListener('click',function(){idx++;if(idx<6)show();else finish()});st.firstChild.appendChild(n);n.focus()}
+function finish(){st.innerHTML='<div class="band"><h3>You sorted '+score+' of 6</h3><p>The rule of thumb: every day, an hour or more at a time, wherever you work.</p></div>';var b=document.createElement('button');b.textContent='Try again';b.style.marginTop='12px';b.addEventListener('click',function(){start(role)});st.appendChild(b);say('You sorted '+score+' of 6.');complete()}
+start(getRole());onRoleChange(function(r){if(r&&r!==role)start(r)});
+</script></body></html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Choose your role</title><style>/* ===== BRAND TOKENS: the only place colours live. White-label = edit these two lines. ===== */
+:root{--primary:#FF00FB;--secondary:#02A9EB;
+--navy:#16162A;--ink:#16162A;--paper:#FFFFFF;--soft:#F4F4F8;--line:#C9C9D6;--ok:#1E7F72;--focus:#02A9EB}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:transparent}
+body{font-family:"Open Sans",Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.55;font-size:17px}
+.wrap{max-width:860px;margin:0 auto;padding:8px 4px 16px}
+h2,h3{font-family:Rowdies,"Open Sans",Arial,sans-serif;font-weight:700;line-height:1.25;margin:0 0 8px}
+h2{font-size:22px}h3{font-size:19px}
+button{font:inherit;min-height:48px;min-width:48px;padding:10px 18px;border-radius:12px;border:2px solid var(--navy);background:var(--paper);color:var(--navy);cursor:pointer;text-align:left}
+button:hover{background:var(--soft)}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.btn-main{background:var(--navy);color:#fff}.btn-main:hover{background:#2a2a48}
+.band{background:var(--navy);color:#fff;border-radius:14px;padding:18px 20px}
+.band .accent{color:var(--primary)}
+.panel{border:2px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--paper)}
+.feedback{border-left:6px solid var(--primary);background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:12px}
+.feedback.good{border-left-color:var(--ok)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:600px){.grid2{grid-template-columns:1fr}body{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+[hidden]{display:none!important}
+
+.card{display:flex;flex-direction:column;gap:8px;padding:12px;min-height:120px;width:100%}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:var(--soft)}
+.card strong{font-size:18px}.card[aria-checked="true"]{border-color:var(--primary);border-width:4px;background:var(--soft)}
+</style></head><body><div class="wrap">
+<h2 id="q" class="sr">How do you work most of the time?</h2><p class="sr">You can change this whenever you like, and the course will follow.</p>
+<div class="grid2" role="radiogroup" aria-labelledby="q" id="g"></div>
+<div class="feedback good" id="fb" hidden></div><p id="live" class="sr" aria-live="polite"></p></div>
+<script>/* ===== Shared library: role store, completion, announcements. No audio, no external requests. ===== */
+var ROLE_KEY='dse_role';
+var ROLES={office:'Office-based',home:'Home or hybrid',hotdesk:'Hot-desker',mobile:'Mobile worker'};
+function getRole(){try{var r=localStorage.getItem(ROLE_KEY);return ROLES[r]?r:null}catch(e){return null}}
+function setRole(r){try{localStorage.setItem(ROLE_KEY,r);return true}catch(e){return false}}
+function onRoleChange(fn){var last=getRole();function c(){var r=getRole();if(r!==last){last=r;fn(r)}}
+ window.addEventListener('storage',function(e){if(e.key===ROLE_KEY)c()});window.addEventListener('focus',c);
+ document.addEventListener('visibilitychange',c);window.addEventListener('pageshow',c);setInterval(c,1500)}
+var _done=false;function complete(){if(_done)return;_done=true;try{window.parent.postMessage({type:'complete'},'*')}catch(e){}}
+function say(t,assertive){var el=document.getElementById(assertive?'alert':'live');if(!el)return;el.textContent='';setTimeout(function(){el.textContent=t},50)}
+function img(src,alt,cls){var i=document.createElement('img');i.src=src;i.alt=alt||'';if(cls)i.className=cls;i.onerror=function(){i.style.display='none'};return i}
+
+var D={office:['My own desk at a workplace, usually with a monitor.','Office-based. Your own desk, your own set-up. Let\'s make the most of it.','images/IMG-01.jpg','Office desk with a monitor at eye level and a person sitting upright in a supportive chair.'],
+home:['All or part of my week working from home.','Home or hybrid. The same rules apply at your kitchen table as in any office. Let\'s see what that means.','images/IMG-02.jpg','Kitchen table workspace with a raised laptop, separate keyboard and a cushion supporting the person\'s back.'],
+hotdesk:['A different desk most days.','Hot-desker. Every desk is someone else\'s set-up until you make it yours. We\'ll show you how in two minutes flat.','images/IMG-03.jpg','A person sitting at one of a row of shared desks in an open-plan office.'],
+mobile:['On the move, working on a laptop or tablet wherever I am.','Mobile worker. No fixed desk doesn\'t mean no rules. Let\'s look at working well on the move.','images/IMG-04.jpg','A person working on a laptop with a compact mouse at a train table.']};
+var g=document.getElementById('g'),fb=document.getElementById('fb'),keys=Object.keys(D),btns=[];
+keys.forEach(function(k,i){var b=document.createElement('button');b.className='card';b.setAttribute('role','radio');b.dataset.role=k;
+ b.appendChild(img(D[k][2],D[k][3]));var s=document.createElement('strong');s.textContent=ROLES[k];b.appendChild(s);var p=document.createElement('span');p.textContent=D[k][0];b.appendChild(p);
+ b.addEventListener('click',function(){pick(k,true)});
+ b.addEventListener('keydown',function(e){var d={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(d){e.preventDefault();var n=btns[(i+d+4)%4];n.focus();pick(n.dataset.role,true)}});
+ g.appendChild(b);btns.push(b)});
+function render(r){btns.forEach(function(b,i){var on=b.dataset.role===r;b.setAttribute('aria-checked',on?'true':'false');b.tabIndex=(on||(!r&&i===0))?0:-1});
+ if(r){fb.hidden=false;fb.textContent=D[r][1]}else fb.hidden=true}
+function pick(r,user){setRole(r);render(r);if(user)say(ROLES[r]+' chosen. '+D[r][1]);complete()}
+var r0=getRole();render(r0);if(r0)complete();onRoleChange(function(r){render(r)});
+</script></body></html>

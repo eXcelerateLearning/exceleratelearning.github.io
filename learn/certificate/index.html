@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Certificate of Completion | eXcelerate Learning</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rowdies:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/learn/learn.css">
+<style>
+  .cert-shell { max-width: 980px; margin: 0 auto; padding: 120px 24px 80px; position: relative; z-index: 1; }
+  .panel { background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 32px; }
+  .panel + .panel { margin-top: 20px; }
+  .panel h1 { font-family: 'Rowdies', cursive; font-weight: 400; font-size: clamp(26px, 3vw, 36px); margin-bottom: 10px; }
+  .panel h2 { font-family: 'Rowdies', cursive; font-weight: 400; font-size: 22px; margin-bottom: 8px; }
+  .panel p { color: var(--fg2); line-height: 1.65; font-size: 15px; }
+  .panel p + p { margin-top: 10px; }
+  .eyebrow-sm { font-size: 11px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--green); margin-bottom: 10px; }
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 18px; }
+  .field label { display: block; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: var(--fg2); margin-bottom: 6px; }
+  .field input { width: 100%; padding: 12px 14px; border-radius: 10px; font-size: 15px; background: var(--bg); border: 1px solid rgba(255,255,255,0.18); color: var(--fg1); font-family: 'Open Sans', sans-serif; }
+  .field input:focus { outline: 2px solid var(--green); outline-offset: 1px; }
+  .field .hint { font-size: 12px; color: var(--fg2); margin-top: 6px; }
+  .field.full { grid-column: 1 / -1; }
+  .actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; align-items: center; }
+  .msg { margin-top: 14px; font-size: 14px; min-height: 20px; }
+  .msg.err { color: #FF7AA8; }
+  .msg.ok { color: var(--green); }
+  .total { font-family: 'Rowdies', cursive; font-size: 26px; color: var(--fg1); }
+  .code-box { margin: 18px 0; padding: 20px; border-radius: 14px; border: 1.5px dashed rgba(40,186,169,0.6); background: rgba(40,186,169,0.06); font-family: 'Rowdies', cursive; font-size: clamp(22px, 4vw, 34px); letter-spacing: 2px; text-align: center; color: var(--fg1); user-select: all; }
+  .share { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 16px; font-size: 14px; color: var(--fg1); line-height: 1.6; white-space: pre-wrap; }
+  .usage { font-size: 15px; color: var(--fg1); margin: -4px 0 8px; }
+  .usage-bar { height: 10px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; margin-top: 8px; }
+  .usage-bar span { display: block; height: 100%; background: linear-gradient(90deg, #4FE0C9, #02A9EB); }
+  .claims { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 10px; }
+  .claims th, .claims td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--border); color: var(--fg1); }
+  .claims th { color: var(--fg2); font-size: 12px; text-transform: uppercase; letter-spacing: 0.04em; }
+  .claims a { color: var(--blue); }
+  .hidden { display: none !important; }
+  .spinner { width: 28px; height: 28px; border: 3px solid rgba(255,255,255,0.15); border-top-color: var(--green); border-radius: 50%; animation: spin 0.9s linear infinite; display: inline-block; vertical-align: middle; margin-right: 10px; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
+  @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } .panel { padding: 24px 20px; } }
+
+  /* ---------- The certificate itself ---------- */
+  .cert-wrap { overflow-x: auto; }
+  .cert { width: 1000px; max-width: 100%; aspect-ratio: 297 / 210; margin: 0 auto; background: #fff; color: #16162A; border-radius: 6px; position: relative; padding: 5.5% 7%; box-shadow: 0 30px 60px rgba(0,0,0,0.45); font-family: 'Open Sans', sans-serif; display: flex; flex-direction: column; }
+  .cert::before { content: ''; position: absolute; inset: 2.2%; border: 2px solid #16162A; border-radius: 4px; pointer-events: none; }
+  .cert::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1.6%; background: linear-gradient(90deg, #FF00FB, #02A9EB); border-radius: 6px 6px 0 0; }
+  .cert-top { display: flex; justify-content: space-between; align-items: flex-start; }
+  .cert-logo { width: 22%; }
+  .cert-logo img { width: 100%; display: block; }
+  .cert-id { text-align: right; font-size: clamp(9px, 1.15vw, 12px); color: #4E4E6A; line-height: 1.5; }
+  .cert-id strong { color: #16162A; font-size: 1.1em; letter-spacing: 0.5px; }
+  .cert-title { font-family: 'Rowdies', cursive; font-size: clamp(22px, 4.2vw, 44px); margin-top: 3%; line-height: 1.1; }
+  .cert-title span { color: #C800C4; }
+  .cert-lead { font-size: clamp(10px, 1.5vw, 15px); color: #4E4E6A; margin-top: 2.5%; }
+  .cert-name { font-family: 'Rowdies', cursive; font-size: clamp(22px, 4vw, 42px); margin-top: 1%; border-bottom: 2px solid #DCDCE8; padding-bottom: 1%; }
+  .cert-org { font-size: clamp(10px, 1.5vw, 15px); color: #4E4E6A; margin-top: 1%; min-height: 1em; }
+  .cert-course { font-family: 'Rowdies', cursive; font-size: clamp(16px, 2.6vw, 26px); color: #0279A8; margin-top: 1%; }
+  .cert-meta { display: flex; gap: 6%; margin-top: auto; font-size: clamp(9px, 1.2vw, 13px); color: #4E4E6A; align-items: flex-end; }
+  .cert-meta div strong { display: block; color: #16162A; font-size: 1.15em; }
+  .cert-note { font-size: clamp(7px, 0.95vw, 10px); color: #6B6B85; margin-top: 2%; line-height: 1.45; }
+  .cert-status { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 700; color: var(--green); }
+  .cert-status.bad { color: #FF7AA8; }
+
+  @media print {
+    @page { size: A4 landscape; margin: 0; }
+    body { background: #fff !important; }
+    body::before, .nav, .footer, .no-print, .hero-glow, .exl-consent, [class*="exl-consent"] { display: none !important; }
+    .cert-shell { padding: 0; max-width: none; }
+    .cert-wrap { overflow: visible; }
+    .cert { width: 297mm; height: 210mm; max-width: none; aspect-ratio: auto; border-radius: 0; box-shadow: none; padding: 16mm 20mm; }
+    .cert::after { border-radius: 0; }
+    .cert-title { font-size: 40pt; } .cert-name { font-size: 36pt; } .cert-course { font-size: 22pt; }
+    .cert-lead, .cert-org { font-size: 13pt; } .cert-meta { font-size: 11pt; } .cert-id { font-size: 10pt; } .cert-note { font-size: 8.5pt; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="nav no-print" id="site-nav">
+  <a class="nav-logo" href="/">
+    <img src="/assets/eXcelerate_Learning_white_text_logo.png" alt="eXcelerate Learning" onerror="this.style.display='none'">
+    <span class="nav-logo-text">e<span>X</span>celerate Learning</span>
+  </a>
+  <div class="nav-menu">
+    <a class="nav-link learn active" href="/learn/">Learn</a>
+    <div class="nav-spacer"></div>
+    <a class="nav-cta" href="/#contact">Get in touch</a>
+  </div>
+</nav>
+
+<main class="cert-shell">
+
+  <!-- Loading -->
+  <div class="panel no-print" id="v-loading"><p><span class="spinner" aria-hidden="true"></span><span id="loading-text">Loading&hellip;</span></p></div>
+
+  <!-- Error / not found -->
+  <div class="panel no-print hidden" id="v-error">
+    <h1>Something's not right</h1>
+    <p id="error-text"></p>
+    <div class="actions"><a class="btn-ghost" href="/learn/">Back to Learn</a><a class="btn-ghost" href="mailto:hello@exceleratelearning.co.uk?subject=Certificate%20help">Email us</a></div>
+  </div>
+
+  <!-- CLAIM: learner who passed -->
+  <div class="hidden" id="v-claim">
+    <div class="panel no-print">
+      <div class="eyebrow-sm">Certificate of Completion</div>
+      <h1 id="claim-title">Get your certificate</h1>
+      <p>Your certificate shows your name, organisation, the date and your score, with a unique ID your employer can check online.</p>
+      <div class="form-grid">
+        <div class="field"><label for="c-name">Name as it should appear</label><input id="c-name" autocomplete="name"></div>
+        <div class="field"><label for="c-org">Organisation</label><input id="c-org" autocomplete="organization"></div>
+        <div class="field full"><label for="c-email">Email you used for the course</label><input id="c-email" type="email" autocomplete="email"><div class="hint">This must match the email you signed up with, so we can find your pass.</div></div>
+      </div>
+    </div>
+    <div class="panel no-print">
+      <h2>Pay for your certificate</h2>
+      <p><span class="total" id="single-price">£10</span> &nbsp;Secure card payment with Revolut. Your certificate is ready to download straight after.</p>
+      <div class="actions"><button class="btn-green" type="button" id="btn-pay">Pay and get my certificate</button></div>
+      <div class="msg" id="pay-msg" role="alert"></div>
+    </div>
+    <div class="panel no-print">
+      <h2>Have a team code from your employer?</h2>
+      <p>If your organisation has bought certificates for its staff, enter the code they gave you.</p>
+      <div class="form-grid"><div class="field full"><label for="c-code">Team code</label><input id="c-code" placeholder="e.g. DSE-TEAM-ABCD-2345" autocomplete="off" spellcheck="false"></div></div>
+      <div class="actions"><button class="btn-ghost" type="button" id="btn-redeem">Use team code</button></div>
+      <div class="msg" id="redeem-msg" role="alert"></div>
+    </div>
+  </div>
+
+  <!-- BUY PACK: employer -->
+  <div class="hidden" id="v-buy">
+    <div class="panel no-print">
+      <div class="eyebrow-sm">Certificates for your team</div>
+      <h1 id="buy-title">Buy certificates for your team</h1>
+      <p>Your staff take the course free on our website. You buy the certificates. After payment you'll get one team code to share; each person enters it when they pass, and their certificate is issued straight away.</p>
+      <div class="form-grid">
+        <div class="field"><label for="b-qty">Number of certificates</label><input id="b-qty" type="number" min="2" max="500" value="10" inputmode="numeric"><div class="hint">From 2 to 500. £10 each.</div></div>
+        <div class="field"><label for="b-org">Organisation</label><input id="b-org" autocomplete="organization"></div>
+        <div class="field"><label for="b-name">Your name</label><input id="b-name" autocomplete="name"></div>
+        <div class="field"><label for="b-email">Work email</label><input id="b-email" type="email" autocomplete="email"></div>
+      </div>
+      <p style="margin-top:18px;">Total: <span class="total" id="b-total">£100</span> <span style="font-size:13px;">(ex VAT)</span></p>
+      <div class="actions"><button class="btn-green" type="button" id="btn-buy">Continue to payment</button><a class="btn-ghost" href="mailto:hello@exceleratelearning.co.uk?subject=Certificate%20pack%20-%20invoice%20request">Pay by invoice instead</a></div>
+      <div class="msg" id="buy-msg" role="alert"></div>
+      <p style="margin-top:14px;font-size:13px;">By buying you agree to our <a href="/learn/terms/" style="color:var(--blue);">course licence and certificate terms</a>.</p>
+    </div>
+  </div>
+
+  <!-- PACK PAID: show the code -->
+  <div class="hidden" id="v-pack">
+    <div class="panel">
+      <div class="eyebrow-sm">Payment received, thank you</div>
+      <h1>Your team code</h1>
+      <p id="pack-summary"></p>
+      <div class="code-box" id="pack-code"></div>
+      <div class="usage" id="pack-usage"></div>
+      <div class="actions no-print"><button class="btn-green" type="button" id="btn-copy-code">Copy code</button><button class="btn-ghost" type="button" onclick="window.print()">Print this page</button></div>
+      <h2 style="margin-top:28px;">Send this to your staff</h2>
+      <div class="share" id="share-text"></div>
+      <div class="actions no-print"><button class="btn-ghost" type="button" id="btn-copy-share">Copy message</button></div>
+      <h2 style="margin-top:28px;">Certificates claimed</h2>
+      <p style="font-size:14px;">Your record of who has completed the course. Click an ID to see or download that certificate.</p>
+      <div id="claimed-list"></div>
+      <p style="margin-top:16px;font-size:13px;">Bookmark this page: it always shows your code and an up-to-date list of claims. Need more places? <a href="mailto:hello@exceleratelearning.co.uk?subject=Top%20up%20team%20code" style="color:var(--blue);">Email us</a> and we'll top up the same code. A receipt for your payment comes from Revolut.</p>
+    </div>
+  </div>
+
+  <!-- THE CERTIFICATE -->
+  <div class="hidden" id="v-cert">
+    <div class="panel no-print" style="margin-bottom:24px;">
+      <div class="cert-status" id="cert-status">✓ Genuine certificate</div>
+      <div class="actions">
+        <button class="btn-green" type="button" onclick="window.print()">Download as PDF</button>
+        <button class="btn-ghost" type="button" id="btn-copy-verify">Copy verification link</button>
+        <a class="btn-ghost" href="/learn/">Back to Learn</a>
+      </div>
+      <p style="margin-top:12px;font-size:13px;">To save a PDF, choose "Save as PDF" as the printer. Bookmark this page to get back to your certificate any time.</p>
+    </div>
+    <div class="cert-wrap">
+      <div class="cert" id="cert" role="document" aria-label="Certificate of Completion">
+        <div class="cert-top">
+          <div class="cert-logo"><img src="/assets/eXcelerate_Learning_high_res_trans_logo_new.png" alt="eXcelerate Learning"></div>
+          <div class="cert-id">Certificate ID<br><strong id="k-id"></strong><br>Check at exceleratelearning.co.uk/learn/verify</div>
+        </div>
+        <div class="cert-title">Certificate of <span>Completion</span></div>
+        <div class="cert-lead">This is to certify that</div>
+        <div class="cert-name" id="k-name"></div>
+        <div class="cert-org" id="k-org"></div>
+        <div class="cert-lead">has completed and passed the e-learning course</div>
+        <div class="cert-course" id="k-course"></div>
+        <div class="cert-meta">
+          <div>Date<strong id="k-date"></strong></div>
+          <div id="k-score-wrap">Final assessment<strong id="k-score"></strong></div>
+          <div>Issued by<strong>eXcelerate Learning Ltd</strong></div>
+        </div>
+        <div class="cert-note">This certificate confirms the learner completed the course and passed its final assessment (pass mark 80 per cent). It is not a judgement of the learner's competence, which remains the employer's responsibility.</div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<script src="/learn/supabase-config.js"></script>
+<script src="/learn/certificates.js"></script>
+<script src="/consent.js" defer></script>
+<script src="/analytics.js" defer></script>
+<script>
+(function () {
+  'use strict';
+  var C = window.EXL_CERTS;
+  var q = new URLSearchParams(location.search);
+  var $ = function (id) { return document.getElementById(id); };
+  function show(id) { ['v-loading','v-error','v-claim','v-buy','v-pack','v-cert'].forEach(function (v) { $(v).classList.toggle('hidden', v !== id); }); }
+  function fail(text) { $('error-text').textContent = text; show('v-error'); }
+  function track(n, p) { if (typeof window.exlTrack === 'function') window.exlTrack(n, p); }
+  function setMsg(el, text, ok) { el.textContent = text || ''; el.className = 'msg' + (text ? (ok ? ' ok' : ' err') : ''); }
+  function copy(text, btn) {
+    var done = function () { var t = btn.textContent; btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = t; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, function () {}); else { window.prompt('Copy this:', text); }
+  }
+  function fmtDate(iso) { try { return new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } }
+  var price = C.pricePence / 100;
+  var money = function (n) { return '£' + (Math.round(n * 100) / 100).toLocaleString('en-GB', { minimumFractionDigits: n % 1 ? 2 : 0 }); };
+
+  /* ---------- Show a certificate ---------- */
+  function showCert(id) {
+    $('loading-text').textContent = 'Loading your certificate…';
+    C.call({ action: 'get', id: id }).then(function (r) {
+      if (!r.found) return fail('We couldn\u2019t find a certificate with that ID. Check the link, or email us and we\u2019ll help.');
+      $('k-id').textContent = r.id;
+      $('k-name').textContent = r.learner_name;
+      $('k-org').textContent = r.organisation || '';
+      $('k-course').textContent = r.course_title;
+      $('k-date').textContent = fmtDate(r.issued_at);
+      if (typeof r.score === 'number') $('k-score').textContent = r.score + ' per cent'; else $('k-score-wrap').style.display = 'none';
+      if (!r.valid) { $('cert-status').textContent = 'This certificate has been withdrawn'; $('cert-status').classList.add('bad'); }
+      document.title = 'Certificate of Completion: ' + r.learner_name + ' | eXcelerate Learning';
+      $('btn-copy-verify').onclick = function () { copy(location.origin + '/learn/verify/?id=' + encodeURIComponent(r.id), this); };
+      show('v-cert');
+    }, function (e) { fail(e.message); });
+  }
+
+  /* ---------- Back from Revolut ---------- */
+  function confirmOrder(orderId, attempt) {
+    attempt = attempt || 0;
+    $('loading-text').textContent = 'Checking your payment…';
+    C.call({ action: 'confirm', order: orderId }).then(function (r) {
+      if (r.status === 'paid' && r.kind === 'single' && r.certificate_id) {
+        track('certificate_purchase', { kind: 'single' });
+        location.replace('/learn/certificate/?id=' + encodeURIComponent(r.certificate_id));
+        return;
+      }
+      if (r.status === 'paid' && r.kind === 'pack') {
+        if (!localStorage.getItem('exl_tracked_' + orderId)) { track('certificate_purchase', { kind: 'pack', quantity: r.quantity }); try { localStorage.setItem('exl_tracked_' + orderId, '1'); } catch (e) {} }
+        $('pack-summary').textContent = r.quantity + ' Certificates of Completion for ' + r.course_title + (r.organisation ? ', ' + r.organisation : '') + '.';
+        $('pack-code').textContent = r.pack_code;
+        var msg = 'Hi all,\n\nPlease complete our ' + r.course_title + ' training online:\n' + location.origin + '/learn/' + (r.course_slug || 'dse-training') + '/course/\n\nIt takes about 30 minutes. Sign up with your work email, work through the course and pass the final assessment. At the end, choose "Get your certificate", select "Have a team code", and enter:\n\n' + r.pack_code + '\n\nYour Certificate of Completion is issued straight away. Please download it and send me a copy.\n\nThanks';
+        $('share-text').textContent = msg;
+        var used = r.used || 0, qty = r.quantity || 0, left = Math.max(0, qty - used);
+        $('pack-usage').innerHTML = '<strong>' + used + ' of ' + qty + '</strong> used, ' + left + ' left' +
+          '<div class="usage-bar" role="img" aria-label="' + used + ' of ' + qty + ' certificates used"><span style="width:' + (qty ? Math.round(used / qty * 100) : 0) + '%"></span></div>';
+        var list = $('claimed-list');
+        if (!r.claimed || !r.claimed.length) {
+          list.innerHTML = '<p style="font-size:14px;">No certificates claimed yet.</p>';
+        } else {
+          var esc = function (s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; };
+          list.innerHTML = '<table class="claims"><thead><tr><th scope="col">Name</th><th scope="col">Date</th><th scope="col">Score</th><th scope="col">Certificate</th></tr></thead><tbody>' +
+            r.claimed.map(function (c) {
+              return '<tr><td>' + esc(c.name) + '</td><td>' + esc(fmtDate(c.issued_at)) + '</td><td>' + (typeof c.score === 'number' ? esc(c.score) + '%' : '') + '</td><td><a href="/learn/certificate/?id=' + encodeURIComponent(c.id) + '" target="_blank" rel="noopener">' + esc(c.id) + '</a>' + (c.valid ? '' : ' (withdrawn)') + '</td></tr>';
+            }).join('') + '</tbody></table>';
+        }
+        $('btn-copy-code').onclick = function () { copy(r.pack_code, this); };
+        $('btn-copy-share').onclick = function () { copy(msg, this); };
+        show('v-pack');
+        return;
+      }
+      if ((r.status === 'pending' || r.status === 'processing' || r.status === 'authorised') && attempt < 8) {
+        setTimeout(function () { confirmOrder(orderId, attempt + 1); }, 2500);
+        return;
+      }
+      if (r.status === 'cancelled' || r.status === 'failed' || r.status === 'declined') {
+        return fail('The payment didn\u2019t go through, so you haven\u2019t been charged. You can go back and try again.');
+      }
+      fail('We\u2019re still waiting for the payment to confirm. Refresh this page in a minute. If you\u2019ve been charged and this doesn\u2019t clear, email hello@exceleratelearning.co.uk and we\u2019ll sort it straight away.');
+    }, function (e) { fail(e.message); });
+  }
+
+  /* ---------- Claim (learner) ---------- */
+  function showClaim(course) {
+    var meta = C.courses[course];
+    if (!meta) return fail('Unknown course.');
+    $('claim-title').textContent = 'Get your certificate: ' + meta.title;
+    $('single-price').textContent = money(price);
+    var l = C.learner(course) || {};
+    $('c-name').value = l.name || ''; $('c-email').value = l.email || ''; $('c-org').value = l.organisation || '';
+    function details() {
+      return { name: $('c-name').value.trim(), email: $('c-email').value.trim(), organisation: $('c-org').value.trim() };
+    }
+    if (!C.cardPaymentsLive) {
+      $('btn-pay').textContent = 'Email us for my certificate';
+      $('btn-pay').parentNode.previousElementSibling.innerHTML = '<span class="total">' + money(price) + '</span> &nbsp;Online card payment is coming shortly. For now, email us and we\u2019ll send a secure payment link and issue your certificate the same working day.';
+      $('btn-pay').onclick = function () {
+        var d = details();
+        var body = 'Hello,\n\nI\u2019ve passed ' + meta.title + ' and would like my Certificate of Completion (' + money(price) + ').\n\nName for the certificate: ' + d.name + '\nEmail I used for the course: ' + d.email + '\nOrganisation: ' + d.organisation + '\n\nThanks';
+        track('certificate_request', { course: course, kind: 'single' });
+        location.href = 'mailto:' + C.email + '?subject=' + encodeURIComponent('Certificate request: ' + meta.title) + '&body=' + encodeURIComponent(body);
+      };
+    } else
+    $('btn-pay').onclick = function () {
+      var d = details(), btn = this, m = $('pay-msg');
+      if (!d.name || !d.email) return setMsg(m, 'Please fill in your name and email.');
+      btn.disabled = true; setMsg(m, 'Taking you to secure payment…', true);
+      C.call({ action: 'start-single', course_slug: course, name: d.name, email: d.email, organisation: d.organisation }).then(function (r) {
+        if (r.certificate_id) { location.href = '/learn/certificate/?id=' + encodeURIComponent(r.certificate_id); return; }
+        location.href = r.checkout_url;
+      }, function (e) { btn.disabled = false; setMsg(m, e.message); });
+    };
+    $('btn-redeem').onclick = function () {
+      var d = details(), btn = this, m = $('redeem-msg'), code = $('c-code').value.trim();
+      if (!d.name || !d.email) return setMsg(m, 'Please fill in your name and email above.');
+      if (!code) return setMsg(m, 'Please enter your team code.');
+      btn.disabled = true; setMsg(m, 'Checking your code…', true);
+      C.call({ action: 'redeem', course_slug: course, code: code, name: d.name, email: d.email, organisation: d.organisation }).then(function (r) {
+        track('certificate_redeem', { course: course });
+        location.href = '/learn/certificate/?id=' + encodeURIComponent(r.certificate_id);
+      }, function (e) { btn.disabled = false; setMsg(m, e.message); });
+    };
+    show('v-claim');
+  }
+
+  /* ---------- Buy a team pack (employer) ---------- */
+  function showBuy(course) {
+    var meta = C.courses[course];
+    if (!meta) return fail('Unknown course.');
+    $('buy-title').textContent = 'Buy certificates for your team: ' + meta.title;
+    var upd = function () { var n = parseInt($('b-qty').value, 10) || 0; $('b-total').textContent = money(Math.max(0, n) * price); };
+    $('b-qty').oninput = upd; upd();
+    if (!C.cardPaymentsLive) {
+      $('btn-buy').textContent = 'Request an invoice';
+      var inv = $('btn-buy').nextElementSibling; if (inv) inv.style.display = 'none';
+      $('btn-buy').onclick = function () {
+        var m = $('buy-msg'), n = parseInt($('b-qty').value, 10);
+        var d = { name: $('b-name').value.trim(), email: $('b-email').value.trim(), org: $('b-org').value.trim() };
+        if (!(n >= 2 && n <= 500)) return setMsg(m, 'Choose between 2 and 500 certificates.');
+        if (!d.name || !d.email || !d.org) return setMsg(m, 'Please fill in your name, work email and organisation.');
+        var body = 'Hello,\n\nPlease invoice us for ' + n + ' Certificates of Completion for ' + meta.title + ' (' + money(n * price) + ' ex VAT).\n\nOrganisation: ' + d.org + '\nContact: ' + d.name + '\nEmail: ' + d.email + '\nPurchase order number (if needed):\n\nThanks';
+        track('certificate_request', { course: course, kind: 'pack', quantity: n });
+        setMsg(m, 'Opening your email. Once the invoice is paid we\u2019ll send your team code.', true);
+        location.href = 'mailto:' + C.email + '?subject=' + encodeURIComponent('Certificate team pack: ' + d.org) + '&body=' + encodeURIComponent(body);
+      };
+    } else
+    $('btn-buy').onclick = function () {
+      var btn = this, m = $('buy-msg');
+      var n = parseInt($('b-qty').value, 10);
+      var d = { buyer_name: $('b-name').value.trim(), buyer_email: $('b-email').value.trim(), organisation: $('b-org').value.trim() };
+      if (!(n >= 2 && n <= 500)) return setMsg(m, 'Choose between 2 and 500 certificates.');
+      if (!d.buyer_name || !d.buyer_email || !d.organisation) return setMsg(m, 'Please fill in your name, work email and organisation.');
+      btn.disabled = true; setMsg(m, 'Taking you to secure payment…', true);
+      C.call({ action: 'start-pack', course_slug: course, quantity: n, buyer_name: d.buyer_name, buyer_email: d.buyer_email, organisation: d.organisation }).then(function (r) {
+        location.href = r.checkout_url;
+      }, function (e) { btn.disabled = false; setMsg(m, e.message); });
+    };
+    show('v-buy');
+  }
+
+  if (q.get('id')) showCert(q.get('id'));
+  else if (q.get('order')) confirmOrder(q.get('order'));
+  else if (q.get('buy')) showBuy(q.get('buy'));
+  else if (q.get('course')) showClaim(q.get('course'));
+  else fail('Nothing to show here. Start from a course page.');
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>When it's time for a new assessment</title><style>/* ===== BRAND TOKENS: the only place colours live. White-label = edit these two lines. ===== */
+:root{--primary:#FF00FB;--secondary:#02A9EB;
+--navy:#16162A;--ink:#16162A;--paper:#FFFFFF;--soft:#F4F4F8;--line:#C9C9D6;--ok:#1E7F72;--focus:#02A9EB}
+*{box-sizing:border-box}html,body{margin:0;padding:0;background:transparent}
+body{font-family:"Open Sans",Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.55;font-size:17px}
+.wrap{max-width:860px;margin:0 auto;padding:8px 4px 16px}
+h2,h3{font-family:Rowdies,"Open Sans",Arial,sans-serif;font-weight:700;line-height:1.25;margin:0 0 8px}
+h2{font-size:22px}h3{font-size:19px}
+button{font:inherit;min-height:48px;min-width:48px;padding:10px 18px;border-radius:12px;border:2px solid var(--navy);background:var(--paper);color:var(--navy);cursor:pointer;text-align:left}
+button:hover{background:var(--soft)}
+button:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.btn-main{background:var(--navy);color:#fff}.btn-main:hover{background:#2a2a48}
+.band{background:var(--navy);color:#fff;border-radius:14px;padding:18px 20px}
+.band .accent{color:var(--primary)}
+.panel{border:2px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--paper)}
+.feedback{border-left:6px solid var(--primary);background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:12px}
+.feedback.good{border-left-color:var(--ok)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:600px){.grid2{grid-template-columns:1fr}body{font-size:16px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+[hidden]{display:none!important}
+
+.fc{width:100%;min-height:210px;display:flex;flex-direction:column;gap:8px;align-items:stretch;padding:12px}
+.fc img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:var(--soft)}
+.fc .front{font-family:Rowdies,"Open Sans",sans-serif;font-size:19px;font-weight:700}
+.fc[aria-expanded="true"]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.fc[aria-expanded="true"] img{display:none}.hint{font-size:14px}.done{margin-top:12px}
+</style></head><body><div class="wrap"><p class="hint">Tap each card to turn it over.</p><div class="grid2" id="g"></div><p id="live" class="sr" aria-live="polite"></p><div id="done"></div></div>
+<script>/* ===== Shared library: role store, completion, announcements. No audio, no external requests. ===== */
+var ROLE_KEY='dse_role';
+var ROLES={office:'Office-based',home:'Home or hybrid',hotdesk:'Hot-desker',mobile:'Mobile worker'};
+function getRole(){try{var r=localStorage.getItem(ROLE_KEY);return ROLES[r]?r:null}catch(e){return null}}
+function setRole(r){try{localStorage.setItem(ROLE_KEY,r);return true}catch(e){return false}}
+function onRoleChange(fn){var last=getRole();function c(){var r=getRole();if(r!==last){last=r;fn(r)}}
+ window.addEventListener('storage',function(e){if(e.key===ROLE_KEY)c()});window.addEventListener('focus',c);
+ document.addEventListener('visibilitychange',c);window.addEventListener('pageshow',c);setInterval(c,1500)}
+var _done=false;function complete(){if(_done)return;_done=true;try{window.parent.postMessage({type:'complete'},'*')}catch(e){}}
+function say(t,assertive){var el=document.getElementById(assertive?'alert':'live');if(!el)return;el.textContent='';setTimeout(function(){el.textContent=t},50)}
+function img(src,alt,cls){var i=document.createElement('img');i.src=src;i.alt=alt||'';if(cls)i.className=cls;i.onerror=function(){i.style.display='none'};return i}
+
+var C=[['Someone new starts','A new user needs their workstation assessed when they start, not weeks later.','images/IMG-06a.jpg'],
+['A new workstation','Whenever a new workstation is set up, it gets assessed.','images/IMG-06b.jpg'],
+['Something changes','New kit, a new desk, moving to home working, or a change in how you use your set-up.','images/IMG-06c.jpg'],
+['Something hurts','If you report pain or discomfort, that always calls for a fresh look.','images/IMG-06d.jpg']];
+var g=document.getElementById('g'),seen={};
+C.forEach(function(c,i){var b=document.createElement('button');b.className='fc';b.setAttribute('aria-expanded','false');
+ function draw(open){b.innerHTML='';if(!open){b.appendChild(img(c[2],''));}var f=document.createElement('span');f.className='front';f.textContent=c[0];b.appendChild(f);
+  if(open){var bk=document.createElement('span');bk.textContent=c[1];b.appendChild(bk)}}
+ draw(false);b.addEventListener('click',function(){var o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o?'true':'false');draw(o);
+  if(o){say(c[0]+'. '+c[1]);seen[i]=1;if(Object.keys(seen).length===C.length){document.getElementById('done').innerHTML='<div class="feedback good done">All four seen. Any one of these means it\'s time for a fresh assessment.</div>';complete()}}});
+ g.appendChild(b)});
+</script></body></html>
