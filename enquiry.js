@@ -16,6 +16,11 @@
    Tracking: on a successful send it fires the GA4 event
    "generate_lead" through window.exlTrack (see analytics.js),
    which only sends anything if the visitor accepted analytics.
+
+   Spam (updated 2026-12-20): two hidden trap fields (a checkbox and
+   a text box) plus a minimum fill time. A submission that trips any
+   of them is not sent and not tracked; the visitor still sees the
+   thank-you message, so bots get no signal to retry.
    ============================================================ */
 (function () {
   'use strict';
@@ -25,6 +30,8 @@
 
   var ENDPOINT = 'https://api.web3forms.com/submit';
   var FALLBACK_EMAIL = 'hello@exceleratelearning.co.uk';
+  var MIN_FILL_MS = 4000; // faster than this from page load = almost certainly a bot
+  var loadedAt = Date.now();
 
   if (!ACCESS_KEY || ACCESS_KEY.indexOf('PASTE-') === 0) return;
 
@@ -109,7 +116,9 @@
           '<textarea id="exl-msg" name="message" required></textarea></div>' +
       '</div>' +
       '<div class="exl-hp" aria-hidden="true"><label for="exl-bc">Leave this empty</label>' +
-        '<input id="exl-bc" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></div>' +
+        '<input id="exl-bc" type="checkbox" name="botcheck" tabindex="-1" autocomplete="off">' +
+        '<label for="exl-hp2">Leave this blank too</label>' +
+        '<input id="exl-hp2" type="text" name="exl_confirm_field" tabindex="-1" autocomplete="off" value=""></div>' +
       '<p class="exl-note">We use your details only to reply to your enquiry. See our <a href="/privacy-policy.html">privacy policy</a>.</p>' +
       '<div class="exl-actions"><button type="submit" class="btn-primary">Send enquiry</button></div>' +
       '<div class="exl-status" role="status" aria-live="polite"></div>';
@@ -120,6 +129,23 @@
     if (typeof window.exlTrack === 'function') window.exlTrack(name, params);
   }
 
+  function showThanks(form, name) {
+    var thanks = document.createElement('div');
+    thanks.className = 'exl-thanks';
+    thanks.setAttribute('role', 'status');
+    thanks.setAttribute('tabindex', '-1');
+    thanks.innerHTML = '<strong>Thanks' + (name ? ', ' + esc(name.split(' ')[0]) : '') + '.</strong> Your enquiry has reached us and we’ll be in touch soon.';
+    form.parentNode.replaceChild(thanks, form);
+    thanks.focus();
+  }
+
+  function looksLikeBot(f) {
+    if (f.botcheck && f.botcheck.checked) return true;                 // ticked the hidden checkbox
+    if (f.exl_confirm_field && f.exl_confirm_field.value) return true; // filled the hidden text box
+    if (Date.now() - loadedAt < MIN_FILL_MS) return true;              // filled in impossibly fast
+    return false;
+  }
+
   function onSubmit(e) {
     e.preventDefault();
     var form = e.currentTarget;
@@ -127,7 +153,7 @@
     var button = form.querySelector('button[type="submit"]');
 
     var f = form.elements; // use .elements: form.name would return the form's own name, not the field
-    if (f.botcheck && f.botcheck.checked) return; // bot filled the hidden box
+    if (looksLikeBot(f)) { showThanks(form, ''); return; } // drop quietly: not sent, not tracked
 
     var name = f['name'].value.trim();
     var org = f.organisation.value.trim();
@@ -163,13 +189,7 @@
           project_type: data.project_type,
           budget: data.budget
         });
-        var thanks = document.createElement('div');
-        thanks.className = 'exl-thanks';
-        thanks.setAttribute('role', 'status');
-        thanks.setAttribute('tabindex', '-1');
-        thanks.innerHTML = '<strong>Thanks, ' + esc(name.split(' ')[0]) + '.</strong> Your enquiry has reached us and we’ll be in touch soon.';
-        form.parentNode.replaceChild(thanks, form);
-        thanks.focus();
+        showThanks(form, name);
       })
       .catch(function () {
         button.disabled = false;
