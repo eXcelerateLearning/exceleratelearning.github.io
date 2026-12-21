@@ -148,7 +148,7 @@
         <div class="field"><label for="b-email">Work email</label><input id="b-email" type="email" autocomplete="email"></div>
       </div>
       <p style="margin-top:18px;">Total: <span class="total" id="b-total">£100</span> <span style="font-size:13px;">(ex VAT)</span></p>
-      <div class="actions"><button class="btn-green" type="button" id="btn-buy">Continue to payment</button><a class="btn-ghost" href="mailto:hello@exceleratelearning.co.uk?subject=Certificate%20pack%20-%20invoice%20request">Pay by invoice instead</a></div>
+      <div class="actions"><button class="btn-green" type="button" id="btn-buy">Continue to payment</button><a class="btn-ghost" id="btn-invoice" href="mailto:hello@exceleratelearning.co.uk?subject=Certificate%20pack%20-%20invoice%20request">Pay by invoice instead</a></div>
       <div class="msg" id="buy-msg" role="alert"></div>
       <p style="margin-top:14px;font-size:13px;">By buying you agree to our <a href="/learn/terms/" style="color:var(--blue);">course licence and certificate terms</a>.</p>
     </div>
@@ -209,7 +209,7 @@
 </main>
 
 <script src="/learn/supabase-config.js"></script>
-<script src="/learn/certificates.js"></script>
+<script src="/learn/certificates.js?v=20261221"></script>
 <script src="/consent.js" defer></script>
 <script src="/analytics.js" defer></script>
 <script>
@@ -343,19 +343,23 @@
     $('buy-title').textContent = 'Buy certificates for your team: ' + meta.title;
     var upd = function () { var n = parseInt($('b-qty').value, 10) || 0; $('b-total').textContent = money(Math.max(0, n) * price); };
     $('b-qty').oninput = upd; upd();
+    // Builds a pre-filled invoice request email from the form (used with or without card payments)
+    var requestInvoice = function (e) {
+      if (e) e.preventDefault();
+      var m = $('buy-msg'), n = parseInt($('b-qty').value, 10);
+      var d = { name: $('b-name').value.trim(), email: $('b-email').value.trim(), org: $('b-org').value.trim() };
+      if (!(n >= 2 && n <= 500)) return setMsg(m, 'Choose between 2 and 500 certificates.');
+      if (!d.name || !d.email || !d.org) return setMsg(m, 'Please fill in your name, work email and organisation.');
+      var body = 'Hello,\n\nPlease invoice us for ' + n + ' Certificates of Completion for ' + meta.title + ' (' + money(n * price) + ' ex VAT).\n\nOrganisation: ' + d.org + '\nContact: ' + d.name + '\nEmail: ' + d.email + '\nPurchase order number (if needed):\n\nThanks';
+      track('certificate_request', { course: course, kind: 'pack', quantity: n });
+      setMsg(m, 'Opening your email. Once the invoice is paid we\u2019ll send your team code.', true);
+      location.href = 'mailto:' + C.email + '?subject=' + encodeURIComponent('Certificate team pack: ' + d.org) + '&body=' + encodeURIComponent(body);
+    };
+    if ($('btn-invoice')) $('btn-invoice').onclick = requestInvoice;
     if (!C.cardPaymentsLive) {
       $('btn-buy').textContent = 'Request an invoice';
-      var inv = $('btn-buy').nextElementSibling; if (inv) inv.style.display = 'none';
-      $('btn-buy').onclick = function () {
-        var m = $('buy-msg'), n = parseInt($('b-qty').value, 10);
-        var d = { name: $('b-name').value.trim(), email: $('b-email').value.trim(), org: $('b-org').value.trim() };
-        if (!(n >= 2 && n <= 500)) return setMsg(m, 'Choose between 2 and 500 certificates.');
-        if (!d.name || !d.email || !d.org) return setMsg(m, 'Please fill in your name, work email and organisation.');
-        var body = 'Hello,\n\nPlease invoice us for ' + n + ' Certificates of Completion for ' + meta.title + ' (' + money(n * price) + ' ex VAT).\n\nOrganisation: ' + d.org + '\nContact: ' + d.name + '\nEmail: ' + d.email + '\nPurchase order number (if needed):\n\nThanks';
-        track('certificate_request', { course: course, kind: 'pack', quantity: n });
-        setMsg(m, 'Opening your email. Once the invoice is paid we\u2019ll send your team code.', true);
-        location.href = 'mailto:' + C.email + '?subject=' + encodeURIComponent('Certificate team pack: ' + d.org) + '&body=' + encodeURIComponent(body);
-      };
+      if ($('btn-invoice')) $('btn-invoice').style.display = 'none';
+      $('btn-buy').onclick = requestInvoice;
     } else
     $('btn-buy').onclick = function () {
       var btn = this, m = $('buy-msg');
