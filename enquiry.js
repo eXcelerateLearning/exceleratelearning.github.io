@@ -39,6 +39,9 @@
     'A bespoke course or module',
     'A learning academy or pathway',
     'LMS setup or management',
+    'A toolkit',
+    'An off-the-shelf course or licence',
+    'Fractional L&D support',
     'Video or AI avatar content',
     'Something else, or not sure yet'
   ];
@@ -206,6 +209,14 @@
     injectStyles();
     var form = buildForm();
     form.addEventListener('submit', onSubmit);
+    // Pre-select "What do you need?" from <body data-enquiry="..."> so each service page starts in the right place
+    var pre = document.body.getAttribute('data-enquiry');
+    var sel = form.querySelector('#exl-type');
+    if (pre && sel) {
+      for (var i = 0; i < sel.options.length; i++) {
+        if (sel.options[i].text === pre) { sel.selectedIndex = i; break; }
+      }
+    }
     var buttons = band.querySelector('.cta-buttons');
     var or = document.createElement('p');
     or.className = 'exl-or';
