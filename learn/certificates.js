@@ -11,7 +11,7 @@ window.EXL_CERTS = {
   // API secret key is in Supabase and tested. While false, single certificates
   // and team packs are requested by email (packs are invoiced), and team codes
   // still work as normal.
-  cardPaymentsLive: false,
+  cardPaymentsLive: true, // switched on 21 Dec 2026 after a successful Revolut test order
   email: 'hello@exceleratelearning.co.uk',
   courses: {
     'dse-training': { title: 'DSE: Working Safely with Screens' }
