@@ -34,6 +34,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rowdies:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="/revamp.css">
 
 <style>
   /* Policy-page prose — scoped local styles so we don't have to touch styles.css */
@@ -58,29 +59,41 @@
 <body>
 
 <!-- ═══════════════════════ SHARED NAV ═══════════════════════ -->
-<nav class="nav" id="site-nav">
+<nav class="nav" id="site-nav" aria-label="Main">
   <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('site-nav').classList.toggle('open')">
     <span></span><span></span><span></span>
   </button>
   <a class="nav-logo" href="/">
-    <img src="assets/eXcelerate_Learning_white_text_logo.png" alt="eXcelerate Learning" onerror="this.style.display='none'">
+    <img src="/assets/eXcelerate_Learning_white_text_logo.webp" alt="eXcelerate Learning" width="89" height="46" onerror="this.style.display='none'">
     <span class="nav-logo-text">e<span>X</span>celerate Learning</span>
   </a>
-
   <div class="nav-menu">
-    <a class="nav-link he" href="higher-education.html">Higher Education</a>
-    <a class="nav-link corp" href="corporate.html">Corporate</a>
-    <a class="nav-link learn" href="/learn/">Learn</a>
-    <a class="nav-link blog" href="/blog/">Blog</a>
-    <a class="nav-link" href="/#services">Services</a>
-    <a class="nav-link" href="/#our-work">Our Work</a>
-    <a class="nav-link" href="about.html">About</a>
+    <div class="nav-dd" id="nav-dd-build">
+      <button class="nav-link nav-dd-btn c-pink" type="button" aria-expanded="false" aria-controls="nav-dd-build-panel">What we build <span class="chev" aria-hidden="true"></span></button>
+      <div class="nav-dd-panel" id="nav-dd-build-panel">
+        <div class="nav-dd-label">What we build</div>
+        <a class="nav-dd-item pink" href="/bespoke-elearning-uk.html"><strong>Bespoke e-learning</strong><span>A single module or a full suite, built around your people</span></a>
+        <a class="nav-dd-item blue" href="/learning-academies/"><strong>Learning academies</strong><span>Pathways, courses and community in one branded place</span></a>
+        <a class="nav-dd-item green" href="/learn/"><strong>Off-the-shelf courses</strong><span>Compliance courses, free to try, from £300 a year</span></a>
+        <a class="nav-dd-item yellow" href="/learning-toolkits/"><strong>Toolkits</strong><span>Practical tools people use on the job</span></a>
+        <div class="nav-dd-label">How we work with you</div>
+        <a class="nav-dd-item neutral" href="/fractional-learning-and-development/"><strong>Fractional L&amp;D</strong><span>An experienced L&amp;D lead inside your team</span></a>
+        <a class="nav-dd-item neutral" href="/video-production/"><strong>Video production</strong><span>Filmed and AI avatar video for learning</span></a>
+      </div>
+    </div>
+    <div class="nav-dd" id="nav-dd-where">
+      <button class="nav-link nav-dd-btn c-blue" type="button" aria-expanded="false" aria-controls="nav-dd-where-panel">Where we work <span class="chev" aria-hidden="true"></span></button>
+      <div class="nav-dd-panel nav-dd-panel-sm" id="nav-dd-where-panel">
+        <div class="nav-dd-label">Where we work</div>
+        <a class="nav-dd-item blue" href="/higher-education.html"><strong>Higher Education</strong><span>Universities and colleges</span></a>
+        <a class="nav-dd-item pink" href="/corporate.html"><strong>Corporate and organisations</strong><span>Companies, membership bodies and the public sector</span></a>
+      </div>
+    </div>
+    <a class="nav-link c-yellow" href="/blog/">Blog</a>
+    <a class="nav-link c-green" href="/about.html">About us</a>
     <div class="nav-spacer"></div>
-    <a class="nav-li" href="https://www.linkedin.com/company/105195682" target="_blank" rel="noopener">
-      <svg width="14" height="14" viewBox="0 0 24 24" fill="#5BAAE7"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
-      Follow on LinkedIn
-    </a>
-    <a class="nav-cta" href="mailto:hello@exceleratelearning.co.uk">Get in touch</a>
+    <a class="nav-free" href="/learn/">Free courses</a>
+    <a class="nav-cta" href="/#contact">Get in touch</a>
   </div>
 </nav>
 
@@ -103,7 +116,7 @@
 <div class="section">
   <div class="policy-wrap">
 
-    <div class="policy-meta">Last updated: 20 December 2026</div>
+    <div class="policy-meta">Last updated: 22 December 2026</div>
 
     <p>At eXcelerate Learning, we are committed to protecting and respecting your privacy. This Privacy Policy outlines how we collect, use, store and protect your personal information when you use our website and services.</p>
 
@@ -124,6 +137,7 @@
     <ul>
       <li><strong>Personal information</strong> — when you contact us, enquire about our services, book a call or engage us to deliver work, we may collect your name, email address, phone number, job title, organisation and any other information you provide.</li>
       <li><strong>Course sign-ups</strong>: when you start a free course on our Learn page, we ask for your name, email address and organisation. We also record star ratings for courses and blog posts, and count blog post views. Ratings and view counts are anonymous and are not linked to your name or email.</li>
+      <li><strong>Case study views</strong>: when a case study is opened on our site, we record which one it was, the page it was on, whether it was opened from a link, and the time. This count uses no cookies and holds nothing that identifies you.</li>
       <li><strong>Course progress</strong>: for our off-the-shelf courses, we record when you start, complete and pass a course, and your assessment score, linked to the details you gave at sign-up.</li>
       <li><strong>Purchases</strong>: when you buy a course licence or a Certificate of Completion, our payment provider collects your name, email address and payment details. We receive your name, email address and what you bought. We never see or store your full card details.</li>
       <li><strong>Certificates</strong>: when you buy a Certificate of Completion, we keep a record of the learner's name, organisation, course, date, score and certificate ID, so anyone holding the certificate can check it is genuine on our verification page.</li>
@@ -168,7 +182,8 @@
       <li><strong>Scheduling</strong> — Calendly, if you book a call via the calendar link on this site.</li>
       <li><strong>Enquiry form</strong>: Web3Forms, which passes messages sent through the enquiry form on this site to our inbox.</li>
       <li><strong>Website analytics</strong> — Google Analytics 4 (only if you consent to analytics cookies).</li>
-      <li><strong>Website database</strong>: Supabase, which stores course sign-ups, course progress, certificate records, course and blog ratings, and anonymous blog view counts. Resend sends us a weekly email summary of this activity.</li>
+      <li><strong>Video</strong>: Vimeo, which hosts some of the videos on this site. The Vimeo player only loads when you press play, and Vimeo then receives your IP address and browser details.</li>
+      <li><strong>Website database</strong>: Supabase, which stores course sign-ups, course progress, certificate records, course and blog ratings, and anonymous counts of blog and case study views. Resend sends us a weekly email summary of this activity.</li>
       <li><strong>Online payments</strong>: Revolut Business, which processes card payments and subscriptions for course licences and certificates.</li>
       <li><strong>Hosting</strong> — our website host, which may process minimal server logs for security and reliability.</li>
       <li><strong>Payment processing and accounting</strong> — for clients we invoice.</li>
@@ -228,33 +243,41 @@
 <!-- ============================================================ -->
 <!-- FOOTER                                                        -->
 <!-- ============================================================ -->
-<div class="footer">
-  <div class="footer-grid">
+<footer class="footer">
+  <div class="footer-grid footer-grid-5">
     <div class="footer-brand">
-      <img src="assets/eXcelerate_Learning_square.png" alt="eXcelerate Learning" onerror="this.style.display='none'">
+      <img src="/assets/eXcelerate_Learning_square.png" alt="eXcelerate Learning" onerror="this.style.display='none'">
       <div class="footer-wordmark">eXcelerate Learning</div>
       <div class="footer-tagline">Bespoke solutions, remarkable results.</div>
       <div style="font-size:12px;color:var(--fg3);"><a href="mailto:hello@exceleratelearning.co.uk" class="footer-link">hello@exceleratelearning.co.uk</a></div>
     </div>
     <div>
-      <div class="footer-col-title">For you</div>
+      <div class="footer-col-title">What we build</div>
       <div class="footer-links">
-        <a class="footer-link" href="higher-education.html">Higher Education</a>
-        <a class="footer-link" href="corporate.html">Corporate and SME</a>
-        <a class="footer-link" href="/learn/">Learn</a>
-        <a class="footer-link" href="/blog/">Blog</a>
+        <a class="footer-link" href="/bespoke-elearning-uk.html">Bespoke e-learning</a>
+        <a class="footer-link" href="/learning-academies/">Learning academies</a>
+        <a class="footer-link" href="/learn/">Off-the-shelf courses</a>
+        <a class="footer-link" href="/learning-toolkits/">Toolkits</a>
+        <a class="footer-link" href="/fractional-learning-and-development/">Fractional L&amp;D</a>
+        <a class="footer-link" href="/video-production/">Video production</a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-col-title">Where we work</div>
+      <div class="footer-links">
+        <a class="footer-link" href="/higher-education.html">Higher Education</a>
+        <a class="footer-link" href="/corporate.html">Corporate and organisations</a>
       </div>
     </div>
     <div>
       <div class="footer-col-title">Company</div>
       <div class="footer-links">
-        <a class="footer-link" href="/#services">Services</a>
-        <a class="footer-link" href="/#our-work">Our Work</a>
-        <a class="footer-link" href="about.html">About Us</a>
-        <a class="footer-link" href="/#contact">Contact</a>
+        <a class="footer-link" href="/about.html">About us</a>
+        <a class="footer-link" href="/blog/">Blog</a>
         <a class="footer-link" href="/faq.html">FAQs</a>
-        <a class="footer-link" href="privacy-policy.html">Privacy Policy</a>
-        <a class="footer-link" href="cookie-policy.html">Cookie Policy</a>
+        <a class="footer-link" href="/#contact">Contact</a>
+        <a class="footer-link" href="/privacy-policy.html">Privacy Policy</a>
+        <a class="footer-link" href="/cookie-policy.html">Cookie Policy</a>
         <a class="footer-link" href="#" onclick="if(window.exlConsent)window.exlConsent.openPrefs();return false;">Cookie settings</a>
       </div>
     </div>
@@ -262,8 +285,7 @@
       <div class="footer-col-title">Get in touch</div>
       <div class="footer-links">
         <a class="footer-link" style="color:var(--pink);" href="mailto:hello@exceleratelearning.co.uk">hello@exceleratelearning.co.uk</a>
-        <span class="footer-link">The Hangar, Hadley Park East</span>
-        <span class="footer-link">Telford, TF1 6QJ</span>
+        <span class="footer-link">The Hangar, Hadley Park East, Telford, TF1 6QJ</span>
       </div>
     </div>
   </div>
@@ -272,9 +294,10 @@
     <span>Bespoke solutions, remarkable results.</span>
   </div>
   <p class="footer-legal">eXcelerateLearning Ltd, registered in England and Wales, company number 15780001. Registered office: The Hangar, Hadley Park East, Telford, TF1 6QJ.</p>
-</div>
+</footer>
 
 <!-- Cookie consent banner -->
+<script src="/revamp.js" defer></script>
 <script src="consent.js" defer></script>
 <script src="analytics.js" defer></script>
 

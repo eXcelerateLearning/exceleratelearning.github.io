@@ -10,6 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rowdies:wght@400;700&family=Open+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/revamp.css">
 <link rel="stylesheet" href="/learn/learn.css">
 <style>
   .cert-shell { max-width: 980px; margin: 0 auto; padding: 120px 24px 80px; position: relative; z-index: 1; }
@@ -84,14 +85,40 @@
 </head>
 <body>
 
-<nav class="nav no-print" id="site-nav">
+<nav class="nav no-print" id="site-nav" aria-label="Main">
+  <button class="nav-toggle" aria-label="Menu" onclick="document.getElementById('site-nav').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
   <a class="nav-logo" href="/">
-    <img src="/assets/eXcelerate_Learning_white_text_logo.png" alt="eXcelerate Learning" onerror="this.style.display='none'">
+    <img src="/assets/eXcelerate_Learning_white_text_logo.webp" alt="eXcelerate Learning" width="89" height="46" onerror="this.style.display='none'">
     <span class="nav-logo-text">e<span>X</span>celerate Learning</span>
   </a>
   <div class="nav-menu">
-    <a class="nav-link learn active" href="/learn/">Learn</a>
+    <div class="nav-dd" id="nav-dd-build">
+      <button class="nav-link nav-dd-btn c-pink" type="button" aria-expanded="false" aria-controls="nav-dd-build-panel">What we build <span class="chev" aria-hidden="true"></span></button>
+      <div class="nav-dd-panel" id="nav-dd-build-panel">
+        <div class="nav-dd-label">What we build</div>
+        <a class="nav-dd-item pink" href="/bespoke-elearning-uk.html"><strong>Bespoke e-learning</strong><span>A single module or a full suite, built around your people</span></a>
+        <a class="nav-dd-item blue" href="/learning-academies/"><strong>Learning academies</strong><span>Pathways, courses and community in one branded place</span></a>
+        <a class="nav-dd-item green" href="/learn/" aria-current="page"><strong>Off-the-shelf courses</strong><span>Compliance courses, free to try, from £300 a year</span></a>
+        <a class="nav-dd-item yellow" href="/learning-toolkits/"><strong>Toolkits</strong><span>Practical tools people use on the job</span></a>
+        <div class="nav-dd-label">How we work with you</div>
+        <a class="nav-dd-item neutral" href="/fractional-learning-and-development/"><strong>Fractional L&amp;D</strong><span>An experienced L&amp;D lead inside your team</span></a>
+        <a class="nav-dd-item neutral" href="/video-production/"><strong>Video production</strong><span>Filmed and AI avatar video for learning</span></a>
+      </div>
+    </div>
+    <div class="nav-dd" id="nav-dd-where">
+      <button class="nav-link nav-dd-btn c-blue" type="button" aria-expanded="false" aria-controls="nav-dd-where-panel">Where we work <span class="chev" aria-hidden="true"></span></button>
+      <div class="nav-dd-panel nav-dd-panel-sm" id="nav-dd-where-panel">
+        <div class="nav-dd-label">Where we work</div>
+        <a class="nav-dd-item blue" href="/higher-education.html"><strong>Higher Education</strong><span>Universities and colleges</span></a>
+        <a class="nav-dd-item pink" href="/corporate.html"><strong>Corporate and organisations</strong><span>Companies, membership bodies and the public sector</span></a>
+      </div>
+    </div>
+    <a class="nav-link c-yellow" href="/blog/">Blog</a>
+    <a class="nav-link c-green" href="/about.html">About us</a>
     <div class="nav-spacer"></div>
+    <a class="nav-free" href="/learn/">Free courses</a>
     <a class="nav-cta" href="/#contact">Get in touch</a>
   </div>
 </nav>
@@ -210,6 +237,7 @@
 
 <script src="/learn/supabase-config.js"></script>
 <script src="/learn/certificates.js?v=20261221"></script>
+<script src="/revamp.js" defer></script>
 <script src="/consent.js" defer></script>
 <script src="/analytics.js" defer></script>
 <script>

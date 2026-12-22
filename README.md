@@ -19,7 +19,6 @@ Hosted at **https://exceleratelearning.github.io/** via GitHub Pages. Custom dom
 | `styles.css` | Shared stylesheet for all pages (design tokens, layout, components, responsive breakpoints) |
 | `consent.js` | Self-injecting cookie consent banner — first-party cookie, 12-month expiry, dispatches `exl:consent` event for GA4 |
 | `assets/logos/` | Brand marks (see `assets/logos/README.md`) |
-| `PROJECT_NOTES.md` | Working notes — design system reference, open TODOs, deployment plan, decisions log |
 | `.nojekyll` | Tells GitHub Pages **not** to run Jekyll — important because we use vanilla static HTML |
 | `.gitattributes` | Normalises line endings to LF for web |
 | `.gitignore` | Excludes local backups, OS junk, editor files |
@@ -59,7 +58,6 @@ The repo is named `exceleratelearning.github.io` and lives under the `eXcelerate
 3. In repo Settings → Pages → Custom domain, enter `exceleratelearning.co.uk` and tick "Enforce HTTPS" once DNS propagates (usually <1 hour).
 4. Retire the current Wix site once the new one is confirmed live on the domain.
 
-Full deployment + analytics plan: see `PROJECT_NOTES.md` section 9.
 
 ---
 
@@ -69,7 +67,6 @@ Full deployment + analytics plan: see `PROJECT_NOTES.md` section 9.
 - Each page has a media-placeholder snippet above `.video-ph` and `.case-img` blocks showing how to swap in real video / images.
 - Client logo reels must have each logo duplicated across both `.reel-copy` halves so the scroll loops seamlessly.
 
-See `PROJECT_NOTES.md` for the design system reference, open TODOs, and decisions log.
 
 ---
 
