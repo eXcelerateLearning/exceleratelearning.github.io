@@ -1,13 +1,17 @@
 /* eXcelerate Learning revamp: nav dropdowns and pop-ups (Dec 2026) */
 (function(){
   var dds=[].slice.call(document.querySelectorAll('.nav-dd')); if(!dds.length) return;
-  var hoverMode=window.matchMedia('(hover: hover) and (min-width: 1025px)').matches;
+  var hoverMode=window.matchMedia('(hover: hover) and (min-width: 1101px)').matches;
   function set(dd,o){ dd.classList.toggle('open',o); dd.querySelector('.nav-dd-btn').setAttribute('aria-expanded',o?'true':'false'); }
   function closeAll(except){ dds.forEach(function(d){ if(d!==except) set(d,false); }); }
   dds.forEach(function(dd){
     var btn=dd.querySelector('.nav-dd-btn');
     btn.addEventListener('click',function(e){ e.stopPropagation(); closeAll(dd); set(dd, hoverMode ? true : !dd.classList.contains('open')); });
-    if(hoverMode){ dd.addEventListener('mouseenter',function(){ closeAll(dd); set(dd,true); }); dd.addEventListener('mouseleave',function(){ set(dd,false); }); }
+    if(hoverMode){ /* short delay before closing, so a slow or diagonal move into the panel never shuts it */
+      var t=null;
+      dd.addEventListener('mouseenter',function(){ clearTimeout(t); closeAll(dd); set(dd,true); });
+      dd.addEventListener('mouseleave',function(){ clearTimeout(t); t=setTimeout(function(){ set(dd,false); },350); });
+    }
   });
   document.addEventListener('click',function(e){ dds.forEach(function(d){ if(!d.contains(e.target)) set(d,false); }); });
   document.addEventListener('keydown',function(e){ if(e.key!=='Escape') return; dds.forEach(function(d){ if(d.classList.contains('open')){ set(d,false); d.querySelector('.nav-dd-btn').focus(); } }); });

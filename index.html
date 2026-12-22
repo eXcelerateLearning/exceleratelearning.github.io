@@ -140,7 +140,7 @@
 }
 </script>
 
-<link rel="stylesheet" href="revamp.css">
+<link rel="stylesheet" href="revamp.css?v=20261222b">
 </head>
 <body>
 
@@ -189,7 +189,7 @@
 <!-- ═══════════════════════ PAGE: HOME ═══════════════════════ -->
 
 <!-- HERO (revamp: no avatar) -->
-<div class="hero">
+<div class="hero hero-home">
   <div class="hero-glow pink"></div>
   <div class="hero-glow blue"></div>
   <div class="hero-content">
@@ -206,11 +206,11 @@
           <span>100+ organisations</span><span>15+ years in education</span><span>PGCHE-qualified</span><span>WCAG 2.2 AA as standard</span>
         </div>
       </div>
-      <div class="hero-shots" aria-label="Examples of our work">
-        <a class="shot s-pink" href="bespoke-elearning-uk.html#cs-kio"><img src="assets/case-studies/kio-racism-in-football.webp" alt="Racism in Football, a course in the series built for Kick It Out" width="536" height="470" fetchpriority="high"><span class="shot-tag">Bespoke e-learning · Kick It Out</span></a>
-        <a class="shot s-blue" href="learning-academies/#cs-atomeris"><img src="assets/case-studies/atomeris-pathways.webp" alt="Atomeris Academy career pathways for the nuclear sector" width="1280" height="1244"><span class="shot-tag">Learning academy · Atomeris</span></a>
-        <a class="shot s-yellow" href="higher-education.html#cs-onehealth"><img src="assets/case-studies/seed4-one-health.webp" alt="One Health antimicrobial resistance learning for the 4EU+ European University Alliance" width="1133" height="633"><span class="shot-tag">Toolkit · One Health, 4EU+</span></a>
-        <a class="shot s-green" href="learn/dse-training/"><img src="assets/case-studies/dse-training.webp" alt="Scene from the DSE training course: a worker at a well set-up desk" width="1200" height="675"><span class="shot-tag">Off-the-shelf · DSE training</span></a>
+      <div class="hero-shots" role="group" aria-label="What we build">
+        <a class="shot s-pink" href="bespoke-elearning-uk.html" aria-label="Bespoke e-learning: A course or full suite, built around your people"><img src="assets/case-studies/kio-racism-in-football.webp" alt="" width="536" height="470"><span class="shot-tag">Bespoke e-learning · Kick It Out</span><span class="shot-over"><strong>Bespoke e-learning</strong><span>A course or full suite, built around your people</span><em>See bespoke e-learning →</em></span></a>
+        <a class="shot s-blue" href="learning-academies/" aria-label="Learning academies: Pathways, courses and community in one branded place"><img src="assets/case-studies/atomeris-pathways.webp" alt="" width="1280" height="1244"><span class="shot-tag">Learning academy · Atomeris</span><span class="shot-over"><strong>Learning academies</strong><span>Pathways, courses and community in one branded place</span><em>See learning academies →</em></span></a>
+        <a class="shot s-yellow" href="learning-toolkits/" aria-label="Toolkits: Practical tools people use on the job"><img src="assets/case-studies/seed4-one-health.webp" alt="" width="1133" height="633"><span class="shot-tag">Toolkit · One Health, 4EU+</span><span class="shot-over"><strong>Toolkits</strong><span>Practical tools people use on the job</span><em>See toolkits →</em></span></a>
+        <a class="shot s-green" href="learn/" aria-label="Off-the-shelf courses: Ready-made compliance courses, free to try"><img src="assets/case-studies/dse-training.webp" alt="" width="1200" height="675"><span class="shot-tag">Off-the-shelf · DSE training</span><span class="shot-over"><strong>Off-the-shelf courses</strong><span>Ready-made compliance courses, free to try</span><em>See off-the-shelf courses →</em></span></a>
       </div>
     </div>
   </div>
@@ -898,27 +898,10 @@
 <script src="consent.js" defer></script>
 <script src="analytics.js" defer></script>
 <script src="/enquiry.js" defer></script>
+<script src="/revamp.js?v=20261222b" defer></script>
 <script src="/cs-track.js" defer></script>
 
 
-<script>
-(function(){
-  var dds=document.querySelectorAll('.nav-dd'); if(!dds.length) return;
-  var hoverMode=window.matchMedia('(hover: hover) and (min-width: 1025px)').matches;
-  function set(dd,o){ dd.classList.toggle('open',o); dd.querySelector('.nav-dd-btn').setAttribute('aria-expanded',o?'true':'false'); }
-  function closeAll(except){ dds.forEach(function(d){ if(d!==except) set(d,false); }); }
-  dds.forEach(function(dd){
-    var btn=dd.querySelector('.nav-dd-btn');
-    btn.addEventListener('click',function(e){ e.stopPropagation(); closeAll(dd); set(dd, hoverMode ? true : !dd.classList.contains('open')); });
-    if(hoverMode){
-      dd.addEventListener('mouseenter',function(){ closeAll(dd); set(dd,true); });
-      dd.addEventListener('mouseleave',function(){ set(dd,false); });
-    }
-  });
-  document.addEventListener('click',function(e){ dds.forEach(function(d){ if(!d.contains(e.target)) set(d,false); }); });
-  document.addEventListener('keydown',function(e){ if(e.key!=='Escape') return; dds.forEach(function(d){ if(d.classList.contains('open')){ set(d,false); d.querySelector('.nav-dd-btn').focus(); } }); });
-})();
-</script>
 <script>
 /* Testimonial carousel: auto-rotates, pauses on hover/focus, pause button, reduced motion respected */
 (function(){

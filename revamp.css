@@ -411,3 +411,28 @@
 .cs-modal-video-embed .vimeo-btn{width:52px;height:52px}
 .cs-modal-video-embed .vimeo-btn::after{left:20px;top:16px;border-left-width:16px;border-top-width:10px;border-bottom-width:10px}
 .reel-embed .vimeo-play{align-items:flex-end;padding-bottom:6%}
+
+/* Menu: the gap between button and panel is part of the menu, so the mouse can cross it (22 Dec, post-launch) */
+@media (min-width:1101px){.nav-dd-panel::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}}
+/* Homepage hero: bigger cards that fill with their service colour on hover */
+.hero-home{padding-left:clamp(24px,4vw,72px);padding-right:clamp(24px,4vw,72px)}
+.hero-home .hero-content{max-width:1520px}
+.hero-home .hero-v2-grid{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,4vw,64px)}
+.hero-home .hero-h1{font-size:clamp(36px,3.5vw,58px)}
+.hero-home .hero-sub{margin-bottom:36px}
+.hero-home .hero-shots{gap:20px;padding-bottom:32px}
+.hero-home .shot{border-radius:20px}
+.hero-home .shot-tag{font-size:13px;left:14px;bottom:14px;padding:8px 13px}
+.shot-over{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:clamp(16px,2vw,32px);background:var(--c);color:#16162A;opacity:0;transition:opacity .25s ease}
+.shot-over strong{font-family:'Rowdies',cursive;font-weight:700;font-size:clamp(20px,2.1vw,34px);line-height:1.1}
+.shot-over span{font-size:clamp(13px,1.1vw,17px);font-weight:600;line-height:1.45}
+.shot-over em{font-style:normal;font-weight:700;font-size:clamp(13px,1.05vw,16px);margin-top:6px}
+.shot:focus-visible .shot-over{opacity:1}
+@media (hover:hover){.shot:hover .shot-over{opacity:1}}
+.hero-home .shot:hover,.hero-home .shot:focus-visible{transform:scale(1.04)}
+.hero-home .shot:nth-child(2n):hover,.hero-home .shot:nth-child(2n):focus-visible{transform:translateY(32px) scale(1.04)}
+@media (max-width:1024px){.hero-home .hero-v2-grid{grid-template-columns:1fr}.hero-home .hero-h1{font-size:clamp(36px,6.5vw,58px)}}
+@media (max-width:560px){.hero-home .hero-shots{grid-template-columns:1fr;gap:14px;padding-bottom:0}.hero-home .shot{aspect-ratio:16/10}.hero-home .shot:nth-child(2n),.hero-home .shot:nth-child(2n):hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.shot-over{transition:none}.hero-home .shot:hover,.hero-home .shot:focus-visible{transform:none}.hero-home .shot:nth-child(2n):hover,.hero-home .shot:nth-child(2n):focus-visible{transform:translateY(32px)}}
+.hero-home .shot.s-yellow img{object-position:left top}
+.cs-one-film{margin:20px 0}
